@@ -131,8 +131,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         if (exception instanceof FieldValidationException validation) {
             return parameterError(validation.fieldErrors());
         }
-        Object data = exception.errorCode().httpStatus().is5xxServerError()
-                ? Map.of("requestId", requestId(request)) : null;
+        Object data;
+        if (exception instanceof BusinessDataException withData) {
+            data = withData.data();
+        } else {
+            data = exception.errorCode().httpStatus().is5xxServerError()
+                    ? Map.of("requestId", requestId(request)) : null;
+        }
         return error(exception.errorCode(), data);
     }
 
