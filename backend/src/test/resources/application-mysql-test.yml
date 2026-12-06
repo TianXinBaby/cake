@@ -15,6 +15,10 @@ spring:
     banner-mode: off
 server:
   port: 0
+cake:
+  order:
+    timeout-initial-delay-ms: 3600000
+    timeout-scan-ms: 3600000
 logging:
   level:
     root: WARN
