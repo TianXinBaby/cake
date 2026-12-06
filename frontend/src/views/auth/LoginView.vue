@@ -25,7 +25,7 @@ function homeFor(role) {
   if (role === 'ADMIN') return '/admin/merchants'
   // UI-05 商家订单页尚未交付，先进入已完成的商品管理；不伪造订单入口。
   if (role === 'MERCHANT') return '/merchant/products'
-  return '/'
+  return '/orders/mine'
 }
 
 function safeRedirect(value) {
@@ -56,11 +56,7 @@ async function submit() {
       error.value = '无法识别账号角色，请联系管理员。'
       return
     }
-    if (target === '/') {
-      await router.replace({ path: '/', query: { notice: 'customer-home' } })
-    } else {
-      await router.replace(target)
-    }
+    await router.replace(target)
     ElMessage.success('登录成功')
   } catch (reason) {
     error.value = reason.message
@@ -72,12 +68,7 @@ async function submit() {
 
 onMounted(() => {
   if (store.isAuthenticated && store.user?.role) {
-    const target = safeRedirect(route.query.redirect) || homeFor(store.user.role)
-    if (target === '/') {
-      router.replace({ path: '/', query: { notice: 'customer-home' } })
-    } else {
-      router.replace(target)
-    }
+    router.replace(safeRedirect(route.query.redirect) || homeFor(store.user.role))
   }
 })
 </script>

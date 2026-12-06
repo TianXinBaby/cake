@@ -157,7 +157,8 @@ describe('UI-10 商品详情页', () => {
     expect(document.body.textContent).toContain('当日现做')
     const back = Array.from(document.querySelectorAll('a')).map((link) => link.getAttribute('href'))
     expect(back).toContain('/shop/5')
-    expect(button('去确认订单（订单模块接入后开放）').disabled).toBe(true)
+    expect(button('去确认订单').disabled).toBe(false)
+    expect(document.querySelector('#product-quantity').value).toBe('1')
   })
 
   it('售罄商品禁止下单', async () => {

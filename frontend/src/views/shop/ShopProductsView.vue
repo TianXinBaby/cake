@@ -2,6 +2,7 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { listShopCategories, listShopProducts, getShopMerchant } from '../../api/catalog.js'
+import { useCartStore } from '../../stores/cart.js'
 import { fieldErrorsFrom, keywordError } from '../../catalog/validation.js'
 import ProductImage from '../../components/catalog/ProductImage.vue'
 import AdminPagination from '../../components/admin/AdminPagination.vue'
@@ -9,6 +10,7 @@ import FieldErrors from '../../components/admin/FieldErrors.vue'
 
 const route = useRoute()
 const router = useRouter()
+const cart = useCartStore()
 const merchantId = computed(() => String(route.params.merchantId ?? ''))
 const categories = ref([])
 const records = ref([])
@@ -122,7 +124,11 @@ watch(merchantId, async () => {
   <div class="shop-shell">
     <header class="shop-header">
       <div class="shop-brand"><span class="brand-mark" aria-hidden="true">糕</span><strong>蛋糕店订单管理系统</strong></div>
-      <span class="shop-tag">本店商品</span>
+      <div class="shop-header-actions">
+        <RouterLink v-if="cart.hasItems" class="shop-quiet-link" to="/checkout">选购 {{ cart.count }} 件</RouterLink>
+        <RouterLink class="shop-quiet-link" to="/orders/mine">我的订单</RouterLink>
+        <span class="shop-tag">本店商品</span>
+      </div>
     </header>
 
     <main class="shop-main">

@@ -1,18 +1,23 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { getShopProduct } from '../../api/catalog.js'
 import ProductImage from '../../components/catalog/ProductImage.vue'
+import { useCartStore } from '../../stores/cart.js'
 
 const route = useRoute()
 const router = useRouter()
+const cart = useCartStore()
 const id = computed(() => String(route.params.id ?? ''))
 const product = ref(null)
 const loading = ref(false)
 const error = ref('')
 const errorCode = ref(null)
+const quantity = ref(1)
 
 const soldOut = computed(() => product.value?.stock === 0)
+const maxQuantity = computed(() => Math.min(99, Number(product.value?.stock) || 0))
 const missing = computed(() => errorCode.value === 40401)
 const unavailable = computed(() => errorCode.value === 40404)
 const errorTitle = computed(() => unavailable.value ? '店铺不存在或已停用'
@@ -40,14 +45,34 @@ async function load() {
 }
 
 onMounted(load)
-watch(id, load)
+watch(id, () => { quantity.value = 1; load() })
+
+async function addToCart() {
+  if (!product.value || soldOut.value) return
+  if (cart.hasItems && cart.merchantId !== String(product.value.merchantId)) {
+    try {
+      await ElMessageBox.confirm('切换店铺会清空当前选购，是否继续？', '切换店铺', {
+        confirmButtonText: '清空并继续', cancelButtonText: '取消', type: 'warning',
+      })
+    } catch {
+      return
+    }
+  }
+  if (cart.add(product.value, quantity.value)) {
+    ElMessage.success('已加入选购')
+    await router.push('/checkout')
+  }
+}
 </script>
 
 <template>
   <div class="shop-shell">
     <header class="shop-header">
       <div class="shop-brand"><span class="brand-mark" aria-hidden="true">糕</span><strong>蛋糕店订单管理系统</strong></div>
-      <span class="shop-tag">商品详情</span>
+      <div class="shop-header-actions">
+        <RouterLink class="shop-quiet-link" to="/orders/mine">我的订单</RouterLink>
+        <span class="shop-tag">商品详情</span>
+      </div>
     </header>
 
     <main class="shop-main">
@@ -84,9 +109,14 @@ watch(id, load)
             </p>
             <p v-if="product.description" class="product-detail-description">{{ product.description }}</p>
             <p v-else class="product-detail-description muted">该商品暂无详细介绍。</p>
+            <div v-if="!soldOut" class="product-quantity">
+              <label for="product-quantity">购买数量</label>
+              <input id="product-quantity" v-model.number="quantity" type="number" min="1" :max="maxQuantity">
+              <span>最多 {{ maxQuantity }} 件</span>
+            </div>
             <div class="product-detail-actions">
-              <button type="button" class="primary-button" disabled>
-                {{ soldOut ? '已售罄，无法下单' : '去确认订单（订单模块接入后开放）' }}
+              <button type="button" class="primary-button" :disabled="soldOut" @click="addToCart">
+                {{ soldOut ? '已售罄，无法下单' : '去确认订单' }}
               </button>
               <RouterLink class="shop-link-button" :to="`/shop/${encodeURIComponent(product.merchantId)}`">返回本店商品</RouterLink>
             </div>
