@@ -2,9 +2,9 @@
 
 面向校园周边及社区的多商家蛋糕订购平台，设置平台管理员（ADMIN）、商家（MERCHANT）和顾客（CUSTOMER）三类角色。完整需求覆盖选店、商品浏览、下单、模拟支付、商家接单、配送或自提及销售统计。
 
-**当前代码已包含基础工程、六表数据库方案、认证与权限、统一参数错误处理、平台商家和顾客管理、商品分类库存模块，以及 UI-01 登录页与公开商家接口。现有阶段记录为 Phase 5 已交付、待审核（UI-01/API-33/34 由成员二协助补齐，待成员一评审）。** 顾客下单、订单、支付、履约和统计仍待后续阶段实现。
+**当前代码已包含基础工程、六表数据库方案、认证与权限、统一参数错误处理、平台商家和顾客管理、商品分类库存模块、UI-01 登录页与公开商家接口，以及成员三的顾客下单、订单查询、模拟支付、取消与超时处理（API-06/23/24/25/26，UI-09、UI-03）。现有阶段记录为 Phase 5、Phase 6/7 已交付、待审核。** 商家接单与履约、统计及其余页面仍待后续阶段实现。
 
-README 更新日期：2026-11-28（Asia/Shanghai）。本次更新补充成员二（Phase 5）的商品分类库存、真实照片与演示数据、UI-01 登录页及公开商家接口；历史阶段结论保留。
+README 更新日期：2026-12-06（Asia/Shanghai）。本次更新补充成员三（顾客订单与支付）的下单、查询、支付、取消、超时扫描及两个顾客页面；历史阶段结论保留。
 
 ## 当前功能与阶段状态
 
@@ -12,13 +12,14 @@ README 更新日期：2026-11-28（Asia/Shanghai）。本次更新补充成员�
 | --- | --- | --- |
 | 基础工程 | Spring Boot / Vue 工程、统一响应与异常、ID/金额/时间序列化、Axios 请求层 | Phase 1 交付，历史遗留的参数错误结构已在 Phase 3.1 补齐 |
 | 数据库 | 六张核心表、74 个字段及索引、唯一键、外键、CHECK；独立初始化工具 | Phase 2 交付；正式管理员和演示商家种子仍暂缓 |
-| 认证与本人资料 | 注册、登录、退出、查询本人、修改昵称、修改密码；JWT、BCrypt、失败锁定及令牌失效 | Phase 3 交付；前端已有 API 和 Pinia 集成，登录/注册/个人中心页面未实现 |
+| 认证与本人资料 | 注册、登录、退出、查询本人、修改昵称、修改密码；JWT、BCrypt、失败锁定及令牌失效 | Phase 3 交付；UI-01 登录页已实现（成员二协助补齐，待成员一评审），注册页与个人中心未实现 |
 | 参数错误 | `data.fieldErrors` 字段到字符串数组的错误映射 | Phase 3.1 交付；无法可靠定位时 `data=null` |
 | 平台管理 | ADMIN 商家查询、创建、编辑、启停；CUSTOMER 查询和启停；两个管理页面 | Phase 4 报告记录已验证、待审核，范围为 MERCH-01、USER-05、API-35～40、UI-14/15 |
 | 商品、分类与库存 | 公开分类/商品分页与详情；商家本店商品、分类、上下架、库存增减；四个页面 | Phase 5 报告记录已验证、待审核，范围为 PROD-01～04、API-02～05/15～22/29～31、UI-02/04/10/11 |
 | UI-01 登录与 API-33/34 | 三角色登录、按角色跳转；公开商家列表/详情 | 成员二协助补齐，待成员一评审；解开商家页与店铺电话/地址的演示阻塞 |
+| 顾客订单与支付 | 下单（幂等、整单事务、防超卖）、本人订单分页与详情、模拟支付、取消、30 分钟超时扫描；确认订单页与我的订单页 | Phase 6/7 报告记录已验证、待审核，范围为 ORDER-01/02/04/05/06 顾客侧、API-06/23/24/25/26、UI-03/09 |
 | 演示数据 | 奶油星球、4 个分类、8 个商品、真实蛋糕照片 | `database/seed/` 为可提交种子（无明文密码）；`database/demo/` 为本地临时数据，不提交 |
-| 后续业务 | 公开商家页面（UI-12/13）、订单、模拟支付、履约、统计及其余页面 | 尚未实现，不计入当前交付 |
+| 后续业务 | 公开商家页面（UI-12/13）、商家接单与履约（API-07/08/27/28/41）、统计及其余页面 | 尚未实现，不计入当前交付 |
 
 实施和验收证据见 [Phase 4 报告](reports/PHASE_4_REPORT.md)、[项目状态](PROJECT_STATUS.md)和[待办事项](TODO.md)。阶段报告保留当时结论；后续开发须按用户明确授权执行。
 
@@ -34,7 +35,7 @@ V1.1 范围为 20 项功能、45 项 API、17 个页面、46 个验收场景和�
 | MERCHANT | 仅维护本店经营资源、处理本店订单；账号与店铺由平台创建 |
 | CUSTOMER | 公开注册固定为 CUSTOMER；仅维护本人资料、访问本人订单 |
 
-后端独立校验 JWT、数据库当前角色、账号启停状态、令牌版本及资源归属；前端守卫用于页面访问控制。商品和订单相关归属校验须随对应业务模块实现。
+后端独立校验 JWT、数据库当前角色、账号启停状态、令牌版本及资源归属；前端守卫用于页面访问控制。商品归属已在本店商品/分类接口校验，订单归属已在顾客订单接口按 `user_id` 校验；商家订单与平台订单接口尚未实现，届时须补本店隔离与只读边界。
 
 核心表固定为 `sys_user`、`cake_merchant`、`cake_category`、`cake_product`、`cake_order`、`cake_order_item`。范围不包含真实支付、退款审批、外部物流、优惠券、配送费、SKU 组合、跨店合单或库存流水表。
 
@@ -49,12 +50,12 @@ V1.1 范围为 20 项功能、45 项 API、17 个页面、46 个验收场景和�
 | Spring Security / JWT | Boot 管理的 Spring Security、Nimbus JOSE JWT；HS256、2 小时有效期 |
 | Maven | 官方 Maven Wrapper 3.3.4 / Maven 3.9.11（ENV-03） |
 | MyBatis-Plus / Connector/J | 3.5.18 / 8.4.0 |
-| MySQL | 测试断言与 DatabaseTool 已放宽为 8.0.x；Phase 5 在 8.0.46 全量通过，不强制全组重装 8.0.19 |
-| Node.js / npm | ENV-01 基线 24.20.0 / 11.19.0；Phase 5 实测本机 22.23.1 / 10.9.8，按用户决定待全组升级后复跑 |
+| MySQL | 测试断言与 DatabaseTool 已放宽为 8.0.x；Phase 6/7 在 8.0.46 全量 468 项通过，不强制全组重装 8.0.19 |
+| Node.js / npm | ENV-01 基线 24.20.0 / 11.19.0；Phase 6/7 实测本机 22.23.1 / 10.9.8，按用户决定待全组升级后复跑 |
 | Vue / Vue Router / Pinia | 3.5.46 / 4.6.5 / 3.0.4 |
 | Element Plus / Axios | 2.14.8 / 1.21.1 |
 | Vite / Vitest | 7.3.8 / 4.1.12 |
-| Git | 当前工作区已有 Git 仓库，实查分支为 `qxy-dev`；历史文档中的“非 Git 仓库”为当时记录 |
+| Git | 当前工作区已有 Git 仓库，实查分支为 `ydy-dev`（自 `qxy-dev` 切出）；历史文档中的“非 Git 仓库”与“`qxy-dev`”为当时记录 |
 
 Phase 0 历史转录中的 JDK 17 / Node.js 18 环境行与后续确认的 ENV-01～03 区分保留，当前工程按上表执行。排序规则 `utf8mb4_0900_as_cs` 区分大小写和重音，已由用户确认。
 
@@ -76,20 +77,20 @@ backend/
   src/main/resources/         dev / prod 配置
   src/test/                   单元测试和隔离 MySQL 集成测试
 frontend/
-  src/api/                    Axios、认证、本人资料、平台管理与商品分类 API
-  src/stores/                 Pinia 内存认证状态
-  src/router/                 路由、管理员守卫与商家守卫
+  src/api/                    Axios、认证、本人资料、平台管理、商品分类与顾客订单 API
+  src/stores/                 Pinia 内存认证状态与购物车状态
+  src/router/                 路由、管理员守卫、商家守卫与顾客守卫
   src/layouts/、components/    后台布局、商家布局及管理/商品组件
   src/views/admin/            商家管理、顾客管理页面
   src/views/auth/             UI-01 登录页
-  src/views/shop/             本店商品、商品详情页面
+  src/views/shop/             本店商品、商品详情、确认订单与我的订单页面
   src/views/merchant/         商家商品管理、分类管理页面
-  src/styles/                 基础、商品与登录页样式
+  src/styles/                 基础、商品、登录页与订单页样式
   public/images/              真实蛋糕照片与加载失败占位图
 database/                     六表 DDL、索引、约束、种子模板及独立 Java 工具
   seed/                       可提交演示种子（奶油星球、4 分类、8 商品）
   demo/                       本地临时演示数据（含演示密码，不提交）
-docs/                         需求、架构、阶段计划、数据库、安全及管理说明
+docs/                         需求、架构、阶段计划、数据库、安全及业务说明
 reports/                      各阶段报告
 ```
 
@@ -253,7 +254,7 @@ curl.exe --include --max-time 5 http://127.0.0.1:5173/api/users/me
 
 ## 已实现接口
 
-以下 29 项为当前已有控制器和服务的业务接口。请求字段、错误码和事务边界见[认证设计](docs/security/AUTHENTICATION_DESIGN.md)、[平台管理说明](docs/admin/PLATFORM_MANAGEMENT.md)及[商品分类库存说明](docs/catalog/CATALOG_MANAGEMENT.md)。
+以下 34 项为当前已有控制器和服务的业务接口。请求字段、错误码和事务边界见[认证设计](docs/security/AUTHENTICATION_DESIGN.md)、[平台管理说明](docs/admin/PLATFORM_MANAGEMENT.md)、[商品分类库存说明](docs/catalog/CATALOG_MANAGEMENT.md)、[顾客订单与支付说明](docs/order/ORDER_MANAGEMENT.md)；阶段证据见[Phase 6 报告](reports/PHASE_6_REPORT.md)、[Phase 7 报告](reports/PHASE_7_REPORT.md)。
 
 | 编号 | 方法与路径 | 功能与访问范围 |
 | --- | --- | --- |
@@ -262,6 +263,11 @@ curl.exe --include --max-time 5 http://127.0.0.1:5173/api/users/me
 | API-03 | `POST /api/merchant/products` | MERCHANT 新增本店商品，默认下架 |
 | API-04 | `PUT /api/merchant/products/{id}` | MERCHANT 编辑本店商品基本信息，不改库存/状态/归属 |
 | API-05 | `DELETE /api/merchant/products/{id}` | MERCHANT 删除无历史订单引用的商品 |
+| API-06 | `POST /api/orders` | CUSTOMER 本人下单；首次 201、同请求号同内容重放 200 |
+| API-23 | `GET /api/orders` | CUSTOMER 分页查询本人订单，按状态/方式/订单号/时间筛选 |
+| API-24 | `GET /api/orders/{id}` | CUSTOMER 查看本人订单详情（全部下单快照） |
+| API-25 | `POST /api/orders/{id}/payment` | CUSTOMER 模拟支付本人待付款订单，成功后进入待接单 |
+| API-26 | `POST /api/orders/{id}/cancel` | CUSTOMER 取消本人待付款订单，取消与全量回补同一事务 |
 | API-10 | `POST /api/auth/register` | 公开注册，固定 CUSTOMER |
 | API-11 | `POST /api/auth/logout` | 已登录账号退出，使该账号旧 JWT 失效 |
 | API-12 | `GET /api/users/me` | 查询本人公开资料 |
@@ -288,6 +294,8 @@ curl.exe --include --max-time 5 http://127.0.0.1:5173/api/users/me
 | API-40 | `PATCH /api/admin/users/{id}/status` | ADMIN 启停 CUSTOMER，状态变化时递增令牌版本 |
 
 商品接口强制登录商家的本店归属，公开接口只返回启用店铺、启用分类和上架商品；库存调整使用 `delta + expectedStock` 条件更新，不接收直接覆盖。金额为两位小数字符串，商品与分类 ID 为十进制字符串。
+
+订单接口只接受 `requestId`、`merchantId`、`items`、`orderType`、`receiver`、`phone`、`address`、`remark` 等白名单字段，价格、金额、状态与事件时间一律由后端计算；同 `user_id + request_id` 且内容一致时重放原订单（HTTP 200，`replayed=true`），内容不一致返回 40907。下单按「商家 → 分类 → 商品」顺序加锁并以 `stock=stock-数量` 条件更新防超卖；付款截止为数据库写入的 `create_time + 30 分钟`，超时由后台每 60 秒扫描取消并回补库存。`allowedActions` 由后端按角色、状态与截止时间计算，前端只负责渲染。
 
 公共响应保持 `code/msg/data`。ID 使用十进制字符串，避免前端整数精度丢失；时间采用 `+08:00` ISO 8601 毫秒字符串。密码使用 BCrypt；登录连续失败第 5 次锁定 10 分钟。退出、改密和顾客账号状态变化使用令牌版本使旧 JWT 失效。
 
@@ -328,20 +336,19 @@ npm.cmd test
 npm.cmd run build
 ```
 
-最近一次阶段验证记录如下，来源为 2026-11-28 的 [Phase 5 报告](reports/PHASE_5_REPORT.md)；Phase 4 的历史结果保留在对应报告：
+最近一次阶段验证记录如下，来源为 2026-12-06 的 [Phase 6 报告](reports/PHASE_6_REPORT.md)与[Phase 7 报告](reports/PHASE_7_REPORT.md)；Phase 4/5 的历史结果保留在对应报告：
 
-| 检查 | Phase 5 报告中的结果 |
+| 检查 | Phase 6/7 报告中的结果 |
 | --- | --- |
-| 后端新增契约测试 | 54 项 Catalog + 13 项公开商家，失败/错误/跳过 0 |
-| 后端新增真实 MySQL 测试 | 19 项 Catalog + 3 项公开商家（隔离临时 MySQL 8.0.46） |
-| 后端全量套件 | 452 项在 MySQL 8.0.46 通过，失败/错误/跳过 0 |
-| 后端打包 | 在完整测试后以 `-DskipTests package` 打包成功 |
-| JAR 真实联调 | 连接隔离临时库，28 项 HTTP 检查全部通过；另验证奶油星球登录、7/8 件商品与 API-33/34 |
-| 前端测试 | 11 个文件、151 项通过（原 85 + 新增 66，含登录页 11） |
+| 后端新增契约测试 | 9 项订单请求契约（含幂等哈希、字段白名单、查询参数） |
+| 后端新增真实 MySQL 测试 | 7 项（隔离临时 MySQL 8.0.46）：下单/重放、四类拒绝、本人分页、支付、取消、超时、停店 |
+| 后端全量套件 | 468 项在 MySQL 8.0.46 通过，失败/错误/跳过 0 |
+| 后端打包 | 在完整测试后以 `-DskipTests package` 打包成功（约 33 MB） |
+| 前端测试 | 12 个文件、157 项通过（原 151 + 新增 6：UI-09 三项、UI-03 三项） |
 | 前端构建 | 成功；保留主 chunk 超过 500 kB 的体积提示 |
-| 浏览器截图 | Chrome 158；UI-01、UI-02、UI-10、UI-04、UI-11、两个表单与 1440×1000 / 390×844，使用真实照片与真实登录 |
+| 未覆盖 | TC-15 并发抢库存、TC-25～28 商家履约未执行；UI-03/UI-09 尚未重拍浏览器截图 |
 
-这些结果仅覆盖已交付阶段，全部 46 个验收场景、17 个页面、订单支付履约流程及生产部署仍待对应阶段验收。后端测试 XML 位于 `backend/target/surefire-reports/`；Phase 5 证据位于 `backend/target/phase5-evidence/` 和 `backend/target/phase5-browser/`。
+这些结果仅覆盖已交付阶段，全部 46 个验收场景、17 个页面、商家接单履约流程及生产部署仍待对应阶段验收。后端测试 XML 位于 `backend/target/surefire-reports/`；Phase 5 证据位于 `backend/target/phase5-evidence/` 和 `backend/target/phase5-browser/`。
 
 ## 文档导航与后续事项
 
@@ -357,8 +364,9 @@ npm.cmd run build
 | [密码安全](docs/security/PASSWORD_SECURITY.md)、[认证测试](docs/security/AUTH_API_TESTS.md) | BCrypt、失败锁定、测试与安全复现 |
 | [平台管理说明](docs/admin/PLATFORM_MANAGEMENT.md) | 六管理接口、事务、权限及两页面 |
 | [商品分类库存说明](docs/catalog/CATALOG_MANAGEMENT.md)、[成员二报告材料](docs/catalog/MEMBER_2_REPORT_CONTENT.md) | 15 个商品分类库存接口、四页面、事务并发及报告/答辩素材 |
+| [顾客订单与支付说明](docs/order/ORDER_MANAGEMENT.md) | 五个顾客订单接口、状态机与 allowedActions、幂等、锁序扣库、超时取消及两页面 |
 | [可提交演示种子](database/seed/README.md) | 奶油星球、4 个分类、8 个商品；账号 `13900000001`，密码单独提供 |
 | [本地临时演示数据](database/demo/README.md) | 旧的本机脚本，含明文密码、不提交，仅作本地参考 |
-| [Phase 0](reports/PHASE_0_REPORT.md)、[Phase 1](reports/PHASE_1_REPORT.md)、[Phase 2](reports/PHASE_2_REPORT.md)、[Phase 3](reports/PHASE_3_REPORT.md)、[Phase 3.1](reports/PHASE_3_1_REPORT.md)、[Phase 4](reports/PHASE_4_REPORT.md)、[Phase 5](reports/PHASE_5_REPORT.md) | 各阶段当时的实施与验证证据 |
+| [Phase 0](reports/PHASE_0_REPORT.md)、[Phase 1](reports/PHASE_1_REPORT.md)、[Phase 2](reports/PHASE_2_REPORT.md)、[Phase 3](reports/PHASE_3_REPORT.md)、[Phase 3.1](reports/PHASE_3_1_REPORT.md)、[Phase 4](reports/PHASE_4_REPORT.md)、[Phase 5](reports/PHASE_5_REPORT.md)、[Phase 6](reports/PHASE_6_REPORT.md)、[Phase 7](reports/PHASE_7_REPORT.md) | 各阶段当时的实施与验证证据 |
 
 当前待办包括 Phase 4 审核、正式账号种子及后续页面流程，以及商家账号禁用来源、支付超时与停店优先级、库存回补溢出、排行商家名称快照和密码 Unicode 长度口径等需求问题，详见 TODO。未经明确授权，不进入下一阶段，不自动执行种子、提交或推送。

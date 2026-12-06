@@ -9,6 +9,8 @@ import MerchantsView from '../views/admin/MerchantsView.vue'
 import UsersView from '../views/admin/UsersView.vue'
 import ShopProductsView from '../views/shop/ShopProductsView.vue'
 import ProductDetailView from '../views/shop/ProductDetailView.vue'
+import CheckoutView from '../views/shop/CheckoutView.vue'
+import MyOrdersView from '../views/shop/MyOrdersView.vue'
 import MerchantProductsView from '../views/merchant/ProductsView.vue'
 import MerchantCategoriesView from '../views/merchant/CategoriesView.vue'
 
@@ -19,7 +21,9 @@ const notices = {
   'merchant-login': '请先使用商家账号登录后访问商家中心。',
   'merchant-forbidden': '无权限访问商家中心，请使用商家账号。',
   'merchant-unavailable': '暂时无法确认账号权限，请稍后重试。',
-  'customer-home': '顾客选店与下单页面将在后续阶段开放，当前可浏览公开店铺商品。',
+  'customer-login': '请先使用顾客账号登录后查看订单。',
+  'customer-forbidden': '无权限访问顾客订单，请使用顾客账号。',
+  'customer-unavailable': '暂时无法确认账号权限，请稍后重试。',
 }
 
 const FoundationOutlet = {
@@ -52,6 +56,16 @@ export function createAppRouter(history = createWebHistory(import.meta.env.BASE_
         component: ProductDetailView,
       },
       {
+        path: '/checkout',
+        component: CheckoutView,
+        meta: { requiresCustomer: true },
+      },
+      {
+        path: '/orders/mine',
+        component: MyOrdersView,
+        meta: { requiresCustomer: true },
+      },
+      {
         path: '/admin',
         component: AdminLayout,
         meta: { requiresAdmin: true },
@@ -74,9 +88,10 @@ export function createAppRouter(history = createWebHistory(import.meta.env.BASE_
     ],
   })
   router.beforeEach(async (to) => {
-    const role = to.meta.requiresAdmin ? 'ADMIN' : to.meta.requiresMerchant ? 'MERCHANT' : null
+    const role = to.meta.requiresAdmin ? 'ADMIN'
+      : to.meta.requiresMerchant ? 'MERCHANT' : to.meta.requiresCustomer ? 'CUSTOMER' : null
     if (!role) return true
-    const prefix = role === 'ADMIN' ? 'admin' : 'merchant'
+    const prefix = role === 'ADMIN' ? 'admin' : role === 'MERCHANT' ? 'merchant' : 'customer'
     const store = useAuthStore()
     const token = store.token
     const login = () => to.fullPath && to.fullPath !== '/'

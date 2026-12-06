@@ -115,15 +115,21 @@ describe('UI-01 登录页', () => {
     expect(store.user.role).toBe('MERCHANT')
   })
 
-  it('顾客登录后回公开入口并提示后续页面', async () => {
+  it('顾客登录后进入我的订单页', async () => {
     role = 'CUSTOMER'
+    server = (config) => config.url === '/auth/login'
+      ? ok(config, { token: 'token', tokenType: 'Bearer', expiresAt: '2026-12-06T18:00:00.000+08:00',
+        user: { id: '3', username: '13800138002', nickname: '顾客', phone: '13800138002', role: 'CUSTOMER', status: 1 } })
+      : config.url === '/users/me'
+        ? ok(config, { id: '3', username: '13800138002', nickname: '顾客', phone: '13800138002', role: 'CUSTOMER', status: 1 })
+        : config.url === '/orders'
+          ? ok(config, { records: [], total: 0, page: 1, size: 10 })
+          : defaultServer(config)
     await setup()
     await input('#login-username', '13800138002')
     await input('#login-password', 'test-pass')
     await submit()
-    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/'))
-    expect(router.currentRoute.value.query.notice).toBe('customer-home')
-    expect(document.body.textContent).toContain('顾客选店与下单页面将在后续阶段开放')
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/orders/mine'))
     expect(store.user.role).toBe('CUSTOMER')
   })
 
