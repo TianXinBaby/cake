@@ -28,3 +28,25 @@ export function payMyOrder(id, result = 'success') {
 export function cancelMyOrder(id, reason) {
   return http.post(`/orders/${encodeURIComponent(id)}/cancel`, { reason })
 }
+
+export function listMerchantOrders(params = {}) {
+  return http.get('/merchant/orders', {
+    params: query(params, ['page', 'size', 'orderNo', 'status', 'orderType', 'startTime', 'endTime', 'userId']),
+  })
+}
+
+export function getMerchantOrder(id) {
+  return http.get(`/merchant/orders/${encodeURIComponent(id)}`)
+}
+
+export function acceptMerchantOrder(id, expectedStatus) {
+  return http.post(`/merchant/orders/${encodeURIComponent(id)}/accept`, { expectedStatus })
+}
+
+export function cancelMerchantOrder(id, reason) {
+  return http.post(`/merchant/orders/${encodeURIComponent(id)}/cancel`, { reason })
+}
+
+export function updateMerchantOrderStatus(id, { expectedStatus, status }) {
+  return http.patch(`/merchant/orders/${encodeURIComponent(id)}/status`, { expectedStatus, status })
+}

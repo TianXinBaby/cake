@@ -34,6 +34,7 @@ async function signOut() {
         <nav aria-label="商家导航">
           <RouterLink to="/merchant/products">商品管理</RouterLink>
           <RouterLink to="/merchant/categories">分类管理</RouterLink>
+          <RouterLink to="/merchant/orders">订单管理</RouterLink>
         </nav>
       </aside>
       <main class="admin-main"><RouterView /></main>

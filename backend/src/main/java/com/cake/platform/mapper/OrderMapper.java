@@ -8,6 +8,7 @@ import com.cake.platform.dto.OrderRequests;
 import com.cake.platform.entity.AccountState;
 import com.cake.platform.entity.IdempotencyRecord;
 import com.cake.platform.entity.MerchantOrderState;
+import com.cake.platform.entity.MerchantOrderLockRecord;
 import com.cake.platform.entity.OrderItemRecord;
 import com.cake.platform.entity.OrderLockRecord;
 import com.cake.platform.entity.OrderRecord;
@@ -144,4 +145,61 @@ public interface OrderMapper {
     @Select("SELECT id FROM cake_order WHERE status=0 AND expire_time<=CURRENT_TIMESTAMP(3)"
             + " ORDER BY expire_time,id LIMIT 500")
     List<BigInteger> timeoutCandidates();
+
+    @Select("SELECT id FROM cake_merchant WHERE user_id=#{userId,jdbcType=DECIMAL}")
+    BigInteger merchantIdOfUser(@Param("userId") BigInteger userId);
+
+    String MERCHANT_ORDER_FILTER = " WHERE o.merchant_id=#{merchantId,jdbcType=DECIMAL}"
+            + "<if test='userId != null'> AND o.user_id=#{userId,jdbcType=DECIMAL}</if>"
+            + "<if test='q.orderNo != null'> AND o.order_no=#{q.orderNo}</if>"
+            + "<if test='q.status != null'> AND o.status=#{q.status}</if>"
+            + "<if test='q.orderType != null'> AND o.order_type=#{q.orderType}</if>"
+            + "<if test='q.startTime != null'> AND o.create_time &gt;= #{q.startTime}</if>"
+            + "<if test='q.endTime != null'> AND o.create_time &lt; #{q.endTime}</if>";
+
+    @Select("<script>SELECT " + ORDER_COLUMNS + ORDER_JOIN + MERCHANT_ORDER_FILTER
+            + " ORDER BY o.create_time DESC,o.id DESC LIMIT #{q.size} OFFSET #{offset}</script>")
+    List<OrderRecord> merchantOrders(@Param("merchantId") BigInteger merchantId,
+            @Param("userId") BigInteger userId, @Param("q") OrderRequests.OrderQuery query,
+            @Param("offset") long offset);
+
+    @Select("<script>SELECT COUNT(*) FROM cake_order o" + MERCHANT_ORDER_FILTER + "</script>")
+    long merchantOrderCount(@Param("merchantId") BigInteger merchantId,
+            @Param("userId") BigInteger userId, @Param("q") OrderRequests.OrderQuery query);
+
+    @Select("SELECT " + ORDER_COLUMNS + ORDER_JOIN + " WHERE o.id=#{id,jdbcType=DECIMAL}"
+            + " AND o.merchant_id=#{merchantId,jdbcType=DECIMAL}")
+    OrderRecord merchantOrder(@Param("id") BigInteger id, @Param("merchantId") BigInteger merchantId);
+
+    @Select("SELECT id,merchant_id,status,order_type FROM cake_order WHERE id=#{id,jdbcType=DECIMAL}"
+            + " AND merchant_id=#{merchantId,jdbcType=DECIMAL} FOR UPDATE")
+    MerchantOrderLockRecord lockOrderForMerchant(@Param("id") BigInteger id,
+            @Param("merchantId") BigInteger merchantId);
+
+    @Update("UPDATE cake_order SET status=1,accept_time=CURRENT_TIMESTAMP(3),update_time=CURRENT_TIMESTAMP(3)"
+            + " WHERE id=#{id,jdbcType=DECIMAL} AND merchant_id=#{merchantId,jdbcType=DECIMAL}"
+            + " AND status=7 AND accept_time IS NULL")
+    int acceptForMerchant(@Param("id") BigInteger id, @Param("merchantId") BigInteger merchantId);
+
+    @Update("UPDATE cake_order SET status=4,cancel_time=CURRENT_TIMESTAMP(3),cancel_reason=#{reason},"
+            + "update_time=CURRENT_TIMESTAMP(3) WHERE id=#{id,jdbcType=DECIMAL}"
+            + " AND merchant_id=#{merchantId,jdbcType=DECIMAL} AND status=#{expectedStatus}"
+            + " AND status IN (0,7,1) AND cancel_time IS NULL")
+    int cancelForMerchant(@Param("id") BigInteger id, @Param("merchantId") BigInteger merchantId,
+            @Param("expectedStatus") int expectedStatus, @Param("reason") String reason);
+
+    @Update("<script>UPDATE cake_order SET status=#{target},update_time=CURRENT_TIMESTAMP(3),"
+            + "<choose><when test='target == 5'>start_time=CURRENT_TIMESTAMP(3)</when>"
+            + "<when test='target == 2'>delivery_time=CURRENT_TIMESTAMP(3)</when>"
+            + "<when test='target == 6'>ready_time=CURRENT_TIMESTAMP(3)</when>"
+            + "<otherwise>complete_time=CURRENT_TIMESTAMP(3)</otherwise></choose>"
+            + " WHERE id=#{id,jdbcType=DECIMAL} AND merchant_id=#{merchantId,jdbcType=DECIMAL}"
+            + " AND status=#{expectedStatus} AND ("
+            + "(#{expectedStatus}=1 AND #{target}=5 AND start_time IS NULL)"
+            + " OR (#{expectedStatus}=5 AND #{target}=2 AND order_type=1 AND delivery_time IS NULL)"
+            + " OR (#{expectedStatus}=5 AND #{target}=6 AND order_type=2 AND ready_time IS NULL)"
+            + " OR (#{expectedStatus}=2 AND #{target}=3 AND order_type=1 AND complete_time IS NULL)"
+            + " OR (#{expectedStatus}=6 AND #{target}=3 AND order_type=2 AND complete_time IS NULL))</script>")
+    int advanceForMerchant(@Param("id") BigInteger id, @Param("merchantId") BigInteger merchantId,
+            @Param("expectedStatus") int expectedStatus, @Param("target") int target);
 }

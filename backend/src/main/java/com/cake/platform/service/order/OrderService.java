@@ -17,11 +17,9 @@ import com.cake.platform.entity.OrderLockRecord;
 import com.cake.platform.entity.OrderRecord;
 import com.cake.platform.entity.ProductOrderRecord;
 import com.cake.platform.entity.ProductSkeleton;
-import com.cake.platform.entity.RestockRecord;
 import com.cake.platform.exception.BusinessDataException;
 import com.cake.platform.exception.BusinessException;
 import com.cake.platform.exception.CatalogErrorCode;
-import com.cake.platform.exception.CommonErrorCode;
 import com.cake.platform.exception.FieldValidationException;
 import com.cake.platform.exception.OrderErrorCode;
 import com.cake.platform.mapper.OrderMapper;
@@ -240,12 +238,8 @@ public class OrderService {
         if (mapper.cancel(order.id(), reason) != 1) {
             throw new BusinessException(OrderErrorCode.STATUS_NOT_ALLOWED);
         }
-        // Only the transaction that changed 0 to 4 reaches this restore; every original line is restored once.
-        for (RestockRecord item : mapper.restockItems(order.id())) {
-            if (mapper.restock(item.productId(), item.quantity()) != 1) {
-                throw new BusinessException(CommonErrorCode.INTERNAL_ERROR);
-            }
-        }
+        // Only the transaction that changed 0 to 4 reaches this restore.
+        OrderInventoryRestorer.restore(mapper, order.id());
     }
 
     private List<String> customerActions(OrderRecord row, LocalDateTime now) {

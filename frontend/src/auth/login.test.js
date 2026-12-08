@@ -29,7 +29,7 @@ function defaultServer(config) {
   if (config.url === '/auth/login') return ok(config, session())
   if (config.url === '/users/me') return ok(config, role === 'ADMIN' ? admin : role === 'MERCHANT' ? merchant : customer)
   if (config.url === '/admin/merchants') return ok(config, { records: [], total: 0, page: 1, size: 10 })
-  if (config.url === '/merchant/products') return ok(config, { records: [], total: 0, page: 1, size: 10 })
+  if (config.url === '/merchant/products' || config.url === '/merchant/orders') return ok(config, { records: [], total: 0, page: 1, size: 10 })
   if (config.url === '/merchant/categories') return ok(config, [])
   return ok(config, null)
 }
@@ -105,13 +105,13 @@ describe('UI-01 登录页', () => {
     expect(ElMessage.success).toHaveBeenCalledWith('登录成功')
   })
 
-  it('商家登录后进入本店商品管理', async () => {
+  it('商家登录后进入本店订单管理', async () => {
     role = 'MERCHANT'
     await setup()
     await input('#login-username', '13800138001')
     await input('#login-password', 'test-pass')
     await submit()
-    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/merchant/products'))
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/merchant/orders'))
     expect(store.user.role).toBe('MERCHANT')
   })
 
@@ -198,6 +198,6 @@ describe('UI-01 登录页', () => {
     await input('#login-username', '13800138001')
     await input('#login-password', 'test-pass')
     await submit()
-    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/merchant/products'))
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/merchant/orders'))
   })
 })

@@ -148,12 +148,12 @@ describe('商家中心路由守卫', () => {
     expect(requests.map((item) => item.url)).toEqual(['/users/me'])
   })
 
-  it('真实商家进入并显示两个经营导航', async () => {
+  it('真实商家进入并显示已实现的经营导航', async () => {
     await setup()
     await ready(offShelf.name)
     expect(router.currentRoute.value.path).toBe('/merchant/products')
     expect(Array.from(document.querySelectorAll('aside a')).map((link) => link.getAttribute('href')))
-      .toEqual(['/merchant/products', '/merchant/categories'])
+      .toEqual(['/merchant/products', '/merchant/categories', '/merchant/orders'])
   })
 
   it('鉴权401清理会话并跳转登录页', async () => {

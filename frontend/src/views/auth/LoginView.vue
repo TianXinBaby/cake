@@ -23,8 +23,7 @@ const fields = computed(() => [
 
 function homeFor(role) {
   if (role === 'ADMIN') return '/admin/merchants'
-  // UI-05 商家订单页尚未交付，先进入已完成的商品管理；不伪造订单入口。
-  if (role === 'MERCHANT') return '/merchant/products'
+  if (role === 'MERCHANT') return '/merchant/orders'
   return '/orders/mine'
 }
 

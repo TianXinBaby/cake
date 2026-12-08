@@ -13,6 +13,7 @@ import CheckoutView from '../views/shop/CheckoutView.vue'
 import MyOrdersView from '../views/shop/MyOrdersView.vue'
 import MerchantProductsView from '../views/merchant/ProductsView.vue'
 import MerchantCategoriesView from '../views/merchant/CategoriesView.vue'
+import MerchantOrdersView from '../views/merchant/OrdersView.vue'
 
 const notices = {
   'admin-login': '请先使用管理员账号登录后访问后台管理。',
@@ -79,10 +80,11 @@ export function createAppRouter(history = createWebHistory(import.meta.env.BASE_
         path: '/merchant',
         component: MerchantLayout,
         meta: { requiresMerchant: true },
-        redirect: '/merchant/products',
+        redirect: '/merchant/orders',
         children: [
           { path: 'products', component: MerchantProductsView },
           { path: 'categories', component: MerchantCategoriesView },
+          { path: 'orders', component: MerchantOrdersView },
         ],
       },
     ],
