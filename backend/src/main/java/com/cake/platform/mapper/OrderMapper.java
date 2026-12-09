@@ -138,9 +138,13 @@ public interface OrderMapper {
             + " ORDER BY product_id FOR UPDATE")
     List<RestockRecord> restockItems(@Param("orderId") BigInteger orderId);
 
+    @Select("SELECT stock FROM cake_product WHERE id=#{productId,jdbcType=DECIMAL} FOR UPDATE")
+    Integer lockStockForRestoration(@Param("productId") BigInteger productId);
+
     @Update("UPDATE cake_product SET stock=stock+#{quantity},update_time=CURRENT_TIMESTAMP(3)"
-            + " WHERE id=#{productId,jdbcType=DECIMAL}")
-    int restock(@Param("productId") BigInteger productId, @Param("quantity") int quantity);
+            + " WHERE id=#{productId,jdbcType=DECIMAL} AND #{quantity}>0"
+            + " AND stock+#{quantity} BETWEEN 0 AND 2147483647")
+    int restock(@Param("productId") BigInteger productId, @Param("quantity") long quantity);
 
     @Select("SELECT id FROM cake_order WHERE status=0 AND expire_time<=CURRENT_TIMESTAMP(3)"
             + " ORDER BY expire_time,id LIMIT 500")

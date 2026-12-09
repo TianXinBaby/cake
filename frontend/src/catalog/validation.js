@@ -16,9 +16,11 @@ function text(errors, name, value, max, label, required = true) {
   return current
 }
 
-function integer(value) {
-  const text = typeof value === 'string' ? value.trim() : String(value ?? '')
-  return /^(0|[1-9][0-9]*)$/.test(text) ? Number(text) : null
+function integer(value, signed = false) {
+  const text = typeof value === 'string' ? value.trim() : typeof value === 'number' ? String(value) : ''
+  const pattern = signed ? /^-?(0|[1-9][0-9]*)$/ : /^(0|[1-9][0-9]*)$/
+  const result = pattern.test(text) ? Number(text) : null
+  return Number.isSafeInteger(result) ? result : null
 }
 
 export function keywordError(value) {
@@ -61,9 +63,9 @@ export function categoryInput(form) {
 
 export function stockInput(form) {
   const errors = {}
-  const delta = integer(form.delta)
+  const delta = integer(form.delta, true)
   const expectedStock = integer(form.expectedStock)
-  if (delta === null || delta === 0 || delta > MAX_STOCK) errors.delta = ['增减量必须为非零整数']
+  if (delta === null || delta === 0 || delta < -MAX_STOCK || delta > MAX_STOCK) errors.delta = ['增减量必须为非零整数']
   if (expectedStock === null || expectedStock > MAX_STOCK) errors.expectedStock = ['原库存必须为非负整数']
   if (!errors.delta && !errors.expectedStock) {
     const adjusted = expectedStock + delta

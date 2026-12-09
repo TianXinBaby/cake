@@ -21,20 +21,27 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import com.cake.platform.exception.BusinessException;
+import com.cake.platform.dto.CatalogRequests;
+import com.cake.platform.mapper.CatalogMapper;
 import com.cake.platform.mapper.OrderMapper;
 import com.cake.platform.security.AuthFailure;
 import com.cake.platform.security.AuthPrincipal;
 import com.cake.platform.security.JwtService;
 import com.cake.platform.service.order.MerchantOrderService;
+import com.cake.platform.service.catalog.MerchantCatalogService;
 import com.cake.platform.service.order.OrderService;
+import com.cake.platform.service.order.OrderTimeoutService;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrint;
@@ -50,6 +57,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import static org.assertj.core.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -73,8 +81,10 @@ class MerchantOrderHttpMySqlTests {
     @Autowired JdbcTemplate jdbc;
     @Autowired JwtService jwt;
     @Autowired OrderService customerOrders;
+    @Autowired OrderTimeoutService timeouts;
     @Autowired MerchantOrderService merchantOrders;
     @Autowired OrderMapper mapper;
+    @Autowired CatalogMapper catalogMapper;
     @Autowired PlatformTransactionManager transactions;
 
     private final List<BigInteger> ownedShops = new ArrayList<>();
@@ -298,13 +308,245 @@ class MerchantOrderHttpMySqlTests {
     @Test void secondLineRestockOverflowRollsBackCancellationReasonTimesAndFirstLineStock() throws Exception {
         Fixture f = fixture(1, 1);
         JsonNode original = detail(f);
-        // An actual INT overflow on the second product proves real transaction rollback after line one.
+        // The second product exceeds INT capacity after the first product has actually been updated.
         update("UPDATE cake_product SET stock=2147483647 WHERE id=?", f.second());
-        request(bearer(post("/api/merchant/orders/" + f.order() + "/cancel"), f.shop().principal()),
+        AtomicBoolean firstUpdated = new AtomicBoolean();
+        OrderMapper observing = delegate((method, arguments, value) -> {
+            if (method.equals("restock") && arguments[0].equals(f.first()) && Integer.valueOf(1).equals(value)) {
+                firstUpdated.set(true);
+            }
+        });
+        BusinessException failure = catchThrowableOfType(() -> new MerchantOrderService(observing, transactions)
+                .cancel(f.shop().principal(), f.order(), "先更新后失败"), BusinessException.class);
+        assertThat(failure.errorCode().code()).isEqualTo(50001);
+        assertThat(firstUpdated).as("a real MySQL update preceded the later overflow").isTrue();
+        JsonNode response = request(bearer(post("/api/merchant/orders/" + f.order() + "/cancel"), f.shop().principal()),
                 Map.of("reason", "回补故障回滚"), 500, 50001);
+        assertOverflowResponse(response);
         assertThat(detail(f)).isEqualTo(original);
         assertThat(stock(f.first())).isEqualTo(8);
         assertThat(stock(f.second())).isEqualTo(Integer.MAX_VALUE);
+    }
+
+    @ParameterizedTest @ValueSource(ints = {0, 7, 1})
+    void exactIntLimitRestorationSucceedsForEveryMerchantCancellableState(int initial) throws Exception {
+        Fixture f = fixture(1, initial);
+        JsonNode original = detail(f);
+        adjust(f, f.first(), Integer.MAX_VALUE - 2 - 8, 8, 200, 200);
+        adjust(f, f.second(), Integer.MAX_VALUE - 1 - 9, 9, 200, 200);
+        JsonNode cancelled = request(bearer(post("/api/merchant/orders/" + f.order() + "/cancel"), f.shop().principal()),
+                Map.of("reason", "精确回补至上限"), 200, 200).path("data");
+        assertThat(cancelled.path("status").asInt()).isEqualTo(4);
+        assertThat(cancelled.path("payTime")).isEqualTo(original.path("payTime"));
+        assertThat(cancelled.path("acceptTime")).isEqualTo(original.path("acceptTime"));
+        assertThat(stock(f.first())).isEqualTo(Integer.MAX_VALUE);
+        assertThat(stock(f.second())).isEqualTo(Integer.MAX_VALUE);
+        request(bearer(post("/api/merchant/orders/" + f.order() + "/cancel"), f.shop().principal()),
+                Map.of("reason", "重复取消"), 409, 40905);
+        assertThat(stock(f.first())).isEqualTo(Integer.MAX_VALUE);
+    }
+
+    @Test void singleProductNormalAndExactUpperBoundaryRestoreWithoutDuplicateStock() throws Exception {
+        Merchant shop = merchant();
+        AuthPrincipal customer = account("CUSTOMER");
+        BigInteger category = insert("INSERT INTO cake_category(merchant_id,name,status) VALUES(?,'单商品回补',1)", shop.id());
+        BigInteger product = product(shop.id(), category, "单商品蛋糕");
+        for (boolean upperBoundary : List.of(false, true)) {
+            BigInteger order = create(customer, shop, List.of(Map.of("productId", product.toString(), "quantity", 2)), 2);
+            if (upperBoundary) {
+                request(bearer(patch("/api/merchant/products/" + product + "/stock"), shop.principal()),
+                        Map.of("delta", Integer.MAX_VALUE - 2 - 8, "expectedStock", 8), 200, 200);
+            }
+            request(bearer(post("/api/orders/" + order + "/cancel"), customer),
+                    Map.of("reason", "单商品顾客取消"), 200, 200);
+            int restored = upperBoundary ? Integer.MAX_VALUE : 10;
+            assertThat(stock(product)).isEqualTo(restored);
+            request(bearer(post("/api/orders/" + order + "/cancel"), customer),
+                    Map.of("reason", "重复取消"), 409, 40905);
+            assertThat(stock(product)).isEqualTo(restored);
+        }
+    }
+
+    @Test void realApi29AdjustmentAllowsRetryOnlyWhenEveryProductHasEnoughCapacity() throws Exception {
+        Fixture f = fixture(1, 1);
+        JsonNode original = detail(f);
+        adjust(f, f.first(), Integer.MAX_VALUE - 8, 8, 200, 200);
+        for (int expected : List.of(Integer.MAX_VALUE, Integer.MAX_VALUE - 1)) {
+            JsonNode failure = request(bearer(post("/api/merchant/orders/" + f.order() + "/cancel"), f.shop().principal()),
+                    Map.of("reason", "不足容量仍需拒绝"), 500, 50001);
+            assertOverflowResponse(failure);
+            assertThat(detail(f)).isEqualTo(original);
+            assertThat(stock(f.first())).isEqualTo(expected);
+            assertThat(stock(f.second())).isEqualTo(9);
+            // These adjustments model independently verified fixture inventory corrections.
+            adjust(f, f.first(), -1, expected, 200, 200);
+        }
+        JsonNode cancelled = request(bearer(post("/api/merchant/orders/" + f.order() + "/cancel"), f.shop().principal()),
+                Map.of("reason", "实际库存复核后重新取消"), 200, 200).path("data");
+        assertThat(cancelled.path("status").asInt()).isEqualTo(4);
+        assertThat(cancelled.path("payTime")).isEqualTo(original.path("payTime"));
+        assertThat(cancelled.path("acceptTime")).isEqualTo(original.path("acceptTime"));
+        assertThat(stock(f.first())).isEqualTo(Integer.MAX_VALUE);
+        assertThat(stock(f.second())).isEqualTo(10);
+        request(bearer(post("/api/merchant/orders/" + f.order() + "/cancel"), f.shop().principal()),
+                Map.of("reason", "重复取消"), 409, 40905);
+        assertThat(stock(f.first())).isEqualTo(Integer.MAX_VALUE);
+    }
+
+    @Test void atomicRestockStatementRejectsOverflowEvenWithoutJavaPrecheck() throws Exception {
+        Fixture f = fixture(2, 0);
+        adjust(f, f.first(), Integer.MAX_VALUE - 8, 8, 200, 200);
+        new TransactionTemplate(transactions).executeWithoutResult(status -> {
+            assertThat(mapper.restock(f.first(), 1L)).isZero();
+            assertThat(mapper.restock(f.first(), 0L)).isZero();
+            assertThat(mapper.restock(f.first(), -1L)).isZero();
+        });
+        assertThat(stock(f.first())).isEqualTo(Integer.MAX_VALUE);
+        assertThat(detail(f).path("status").asInt()).isZero();
+    }
+
+    @Test void cancellationHoldsLockedStockAgainstConcurrentApi29AndLaterAdjustmentGets40911() throws Exception {
+        Fixture f = fixture(1, 0);
+        CountDownLatch stockLocked = new CountDownLatch(1);
+        CountDownLatch resume = new CountDownLatch(1);
+        OrderMapper gated = delegate((method, arguments, value) -> {
+            if (method.equals("lockStockForRestoration") && arguments[0].equals(f.first())) {
+                stockLocked.countDown();
+                if (!resume.await(10, TimeUnit.SECONDS)) { throw new IllegalStateException("stock lock synchronization timeout"); }
+            }
+        });
+        var executor = Executors.newFixedThreadPool(2);
+        try {
+            var cancellation = executor.submit(() -> new OrderService(gated, transactions)
+                    .cancel(f.customer(), f.order(), "并发回补"));
+            assertThat(stockLocked.await(10, TimeUnit.SECONDS)).isTrue();
+            CountDownLatch updateAttempt = new CountDownLatch(1);
+            CatalogMapper observedCatalog = (CatalogMapper) Proxy.newProxyInstance(CatalogMapper.class.getClassLoader(),
+                    new Class<?>[]{CatalogMapper.class}, (proxy, method, arguments) -> {
+                        if (method.getName().equals("updateStock")) { updateAttempt.countDown(); }
+                        try { return method.invoke(catalogMapper, arguments); }
+                        catch (InvocationTargetException failure) { throw failure.getCause(); }
+                    });
+            var adjustment = executor.submit(() -> {
+                try {
+                    new MerchantCatalogService(observedCatalog, transactions).stock(f.shop().principal(), f.first(),
+                            new CatalogRequests.StockAdjustment(1, 8));
+                    return 200;
+                } catch (BusinessException failure) { return failure.errorCode().code(); }
+            });
+            assertThat(updateAttempt.await(10, TimeUnit.SECONDS)).isTrue();
+            assertThatThrownBy(() -> adjustment.get(200, TimeUnit.MILLISECONDS)).isInstanceOf(TimeoutException.class);
+            resume.countDown();
+            assertThat(cancellation.get(15, TimeUnit.SECONDS).status()).isEqualTo(4);
+            assertThat(adjustment.get(15, TimeUnit.SECONDS)).isEqualTo(40911);
+        } finally { resume.countDown(); executor.shutdownNow(); }
+        assertThat(stock(f.first())).isEqualTo(10);
+        assertThat(stock(f.second())).isEqualTo(10);
+    }
+
+    @Test void concurrentCommittedStockIncreaseIsReadAfterProductLockAndCancellationRollsBack() throws Exception {
+        Fixture f = fixture(1, 0);
+        JsonNode original = detail(f);
+        CountDownLatch adjusted = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        var executor = Executors.newFixedThreadPool(2);
+        try {
+            // An outer real transaction deliberately keeps API-29's product lock until cancellation competes.
+            var adjustment = executor.submit(() -> new TransactionTemplate(transactions).execute(status -> {
+                try {
+                    adjust(f, f.second(), Integer.MAX_VALUE - 9, 9, 200, 200);
+                    adjusted.countDown();
+                    if (!release.await(10, TimeUnit.SECONDS)) { throw new IllegalStateException("adjustment synchronization timeout"); }
+                    return true;
+                } catch (Exception failure) { throw new RuntimeException(failure); }
+            }));
+            assertThat(adjusted.await(10, TimeUnit.SECONDS)).isTrue();
+            CountDownLatch firstRestored = new CountDownLatch(1);
+            CountDownLatch secondLockAttempt = new CountDownLatch(1);
+            OrderMapper observing = delegate((method, arguments, value) -> {
+                if (method.equals("lockStockForRestoration") && arguments[0].equals(f.second())) { secondLockAttempt.countDown(); }
+            }, (method, arguments, value) -> {
+                if (method.equals("restock") && arguments[0].equals(f.first())) { firstRestored.countDown(); }
+            });
+            var cancellation = executor.submit(() -> {
+                try {
+                    new OrderService(observing, transactions).cancel(f.customer(), f.order(), "竞争增库");
+                    return 200;
+                } catch (BusinessException failure) { return failure.errorCode().code(); }
+            });
+            assertThat(firstRestored.await(10, TimeUnit.SECONDS)).isTrue();
+            assertThat(secondLockAttempt.await(10, TimeUnit.SECONDS)).isTrue();
+            assertThatThrownBy(() -> cancellation.get(200, TimeUnit.MILLISECONDS)).isInstanceOf(TimeoutException.class);
+            release.countDown();
+            assertThat(adjustment.get(15, TimeUnit.SECONDS)).isTrue();
+            assertThat(cancellation.get(15, TimeUnit.SECONDS)).isEqualTo(50001);
+        } finally { release.countDown(); executor.shutdownNow(); }
+        assertThat(detail(f)).isEqualTo(original);
+        assertThat(stock(f.first())).isEqualTo(8);
+        assertThat(stock(f.second())).isEqualTo(Integer.MAX_VALUE);
+    }
+
+    @ParameterizedTest @ValueSource(strings = {"customer", "timeout", "timeoutPayment", "disabledShopPayment"})
+    void sharedCancellationPathsRejectOverflowAndPreserveTheirExistingSuccessfulOutcomes(String path) throws Exception {
+        Fixture f = fixture(2, 0);
+        adjust(f, f.second(), Integer.MAX_VALUE - 9, 9, 200, 200);
+        if (path.contains("imeout")) { expire(f); }
+        if (path.equals("disabledShopPayment")) { update("UPDATE cake_merchant SET status=0 WHERE id=?", f.shop().id()); }
+        JsonNode original = detail(f);
+        if (path.equals("timeout")) {
+            BusinessException failure = catchThrowableOfType(() -> customerOrders.cancelTimeout(f.order()), BusinessException.class);
+            assertThat(failure.errorCode().code()).isEqualTo(50001);
+        } else {
+            String action = path.equals("customer") ? "cancel" : "payment";
+            Object input = path.equals("customer") ? Map.of("reason", "顾客取消") : Map.of("result", "success");
+            assertOverflowResponse(request(bearer(post("/api/orders/" + f.order() + "/" + action), f.customer()),
+                    input, 500, 50001));
+        }
+        assertThat(detail(f)).isEqualTo(original);
+        assertThat(stock(f.first())).isEqualTo(8);
+        assertThat(stock(f.second())).isEqualTo(Integer.MAX_VALUE);
+        adjust(f, f.second(), -1, Integer.MAX_VALUE, 200, 200);
+        if (path.equals("timeout")) {
+            assertThat(customerOrders.cancelTimeout(f.order())).isTrue();
+            assertThat(customerOrders.cancelTimeout(f.order())).isFalse();
+        } else {
+            String action = path.equals("customer") ? "cancel" : "payment";
+            Object input = path.equals("customer") ? Map.of("reason", "顾客复核后取消") : Map.of("result", "success");
+            int code = path.equals("customer") ? 200 : path.equals("timeoutPayment") ? 40908 : 40915;
+            request(bearer(post("/api/orders/" + f.order() + "/" + action), f.customer()), input,
+                    code == 200 ? 200 : 409, code);
+        }
+        JsonNode cancelled = detail(f);
+        assertThat(cancelled.path("status").asInt()).isEqualTo(4);
+        assertThat(cancelled.path("payTime")).isEqualTo(original.path("payTime"));
+        if (path.contains("imeout")) { assertThat(cancelled.path("cancelReason").asText()).isEqualTo(OrderService.TIMEOUT_REASON); }
+        if (path.equals("disabledShopPayment")) {
+            assertThat(cancelled.path("cancelReason").asText()).isEqualTo(OrderService.MERCHANT_UNAVAILABLE_REASON);
+        }
+        assertThat(stock(f.first())).isEqualTo(10);
+        assertThat(stock(f.second())).isEqualTo(Integer.MAX_VALUE);
+    }
+
+    @Test void timeoutScanDefersOnlyOverflowingOrderAndCanRetryAfterLegalInventoryCorrection() throws Exception {
+        Fixture overflowing = fixture(2, 0);
+        Fixture normal = fixture(2, 0);
+        adjust(overflowing, overflowing.second(), Integer.MAX_VALUE - 9, 9, 200, 200);
+        expire(overflowing);
+        expire(normal);
+        JsonNode original = detail(overflowing);
+        assertThat(timeouts.scan()).isGreaterThanOrEqualTo(1);
+        assertThat(detail(overflowing)).isEqualTo(original);
+        assertThat(stock(overflowing.first())).isEqualTo(8);
+        assertThat(stock(overflowing.second())).isEqualTo(Integer.MAX_VALUE);
+        assertThat(detail(normal).path("status").asInt()).isEqualTo(4);
+        assertThat(stock(normal.first())).isEqualTo(10);
+        assertThat(stock(normal.second())).isEqualTo(10);
+        adjust(overflowing, overflowing.second(), -1, Integer.MAX_VALUE, 200, 200);
+        assertThat(timeouts.scan()).isGreaterThanOrEqualTo(1);
+        assertThat(detail(overflowing).path("status").asInt()).isEqualTo(4);
+        assertThat(stock(overflowing.first())).isEqualTo(10);
+        assertThat(stock(overflowing.second())).isEqualTo(Integer.MAX_VALUE);
+        assertThat(timeouts.scan()).isZero();
     }
 
     @Test void writeTransactionRechecksCurrentAccountStateRoleVersionAndBinding() throws Exception {
@@ -435,16 +677,63 @@ class MerchantOrderHttpMySqlTests {
     }
 
     private BigInteger create(AuthPrincipal customer, Merchant shop, BigInteger first, BigInteger second, int type) throws Exception {
+        return create(customer, shop, List.of(Map.of("productId", first.toString(), "quantity", 2),
+                Map.of("productId", second.toString(), "quantity", 1)), type);
+    }
+
+    private BigInteger create(AuthPrincipal customer, Merchant shop, List<Map<String, Object>> items, int type) throws Exception {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("requestId", UUID.randomUUID().toString());
         body.put("merchantId", shop.id().toString());
-        body.put("items", List.of(Map.of("productId", first.toString(), "quantity", 2), Map.of("productId", second.toString(), "quantity", 1)));
+        body.put("items", items);
         body.put("orderType", type);
         body.put("receiver", "测试顾客");
         body.put("phone", "13800138000");
         body.put("address", type == 1 ? "订单测试地址1号" : null);
         body.put("remark", "请核对原始商品快照");
         return new BigInteger(request(bearer(post("/api/orders"), customer), body, 201, 200).path("data").path("id").asText());
+    }
+
+    private JsonNode adjust(Fixture f, BigInteger product, int delta, int expectedStock, int http, int code) throws Exception {
+        return request(bearer(patch("/api/merchant/products/" + product + "/stock"), f.shop().principal()),
+                Map.of("delta", delta, "expectedStock", expectedStock), http, code);
+    }
+
+    private void expire(Fixture f) {
+        update("UPDATE cake_order SET create_time=DATE_SUB(CURRENT_TIMESTAMP(3), INTERVAL 31 MINUTE),"
+                + "expire_time=DATE_SUB(CURRENT_TIMESTAMP(3), INTERVAL 1 MINUTE) WHERE id=?", f.order());
+    }
+
+    private void assertOverflowResponse(JsonNode response) {
+        assertThat(response.path("msg").asText()).isEqualTo(
+                "库存回补超出系统允许范围，本次取消未执行，订单及库存均未发生变化，请核实实际库存后重新尝试。");
+        JsonNode data = response.path("data");
+        assertThat(data.isObject()).isTrue();
+        assertThat(data.size()).isEqualTo(1);
+        assertThat(data.path("requestId").isTextual()).isTrue();
+        String requestId = data.path("requestId").asText();
+        assertThat(UUID.fromString(requestId).toString()).isEqualTo(requestId);
+        assertThat(response.toString()).doesNotContain("SQL", "Exception", "stackTrace");
+    }
+
+    private OrderMapper delegate(MapperObservation observation) {
+        return delegate((method, arguments, value) -> { }, observation);
+    }
+
+    private OrderMapper delegate(MapperObservation before, MapperObservation after) {
+        return (OrderMapper) Proxy.newProxyInstance(OrderMapper.class.getClassLoader(),
+                new Class<?>[]{OrderMapper.class}, (proxy, method, arguments) -> {
+                    before.after(method.getName(), arguments, null);
+                    Object value;
+                    try { value = method.invoke(mapper, arguments); }
+                    catch (InvocationTargetException failure) { throw failure.getCause(); }
+                    after.after(method.getName(), arguments, value);
+                    return value;
+                });
+    }
+
+    @FunctionalInterface private interface MapperObservation {
+        void after(String method, Object[] arguments, Object value) throws Exception;
     }
 
     private JsonNode detail(Fixture f) throws Exception {

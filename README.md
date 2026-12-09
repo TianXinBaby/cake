@@ -2,9 +2,9 @@
 
 面向校园周边及社区的多商家蛋糕订购平台，设置平台管理员（ADMIN）、商家（MERCHANT）和顾客（CUSTOMER）三类角色。完整需求覆盖选店、商品浏览、下单、模拟支付、商家接单、配送或自提及销售统计。
 
-**当前代码已包含基础工程、六表数据库方案、认证与权限、平台管理、商品分类库存、顾客订单与支付，以及本次 Phase 8 商家订单管理与履约（API-07/08/27/28/41、UI-05）。** 本轮只实现本店订单查询、接单、拒单、取消、制作、配送和自提，不包含统计及平台订单管理。
+**当前代码已包含基础工程、六表数据库方案、认证与权限、平台管理、商品分类库存、顾客订单与支付、Phase 8 商家订单管理与履约，以及 Phase 8.2 库存边界修复。** Phase 8.2 已落实获批方案 A 的库存回补溢出整单回滚规则及 UI-04 合法负数 delta 修复，复用既有业务，不包含统计及平台订单管理。本轮 Phase 8 Final Acceptance 仅复核历史证据并同步授权文档。
 
-README 更新日期：2026-12-08（Asia/Shanghai）。唯一开发目录为 `D:\study\cake`。本轮名称按用户授权记为“Phase 8 商家订单管理与履约”，对应原计划 Phase 6/7/11 的相关部分；原阶段计划及历史报告保留，正式计划中的销售统计尚未实施。验收证据和边界见 [Phase 8 报告](reports/PHASE_8_REPORT.md)。
+README 更新日期：2026-12-09（Asia/Shanghai）。唯一开发目录为 `D:\study\cake`，当前分支 `lihaideyonghu-dev`。Phase 8 商家专项当前状态为 **PASS（Codex 验收建议，待负责人最终确认）**，Phase 8.2 技术交付完成，当前决定与验收边界见[最终验收报告](reports/PHASE_8_FINAL_ACCEPTANCE.md)。[Phase 8.2 技术报告](reports/PHASE_8_2_REPORT.md)、[Phase 8.2.1 原始审计](reports/PHASE_8_2_1_DEVIATION_AUDIT.md)、[Phase 8 历史报告](reports/PHASE_8_REPORT.md)与 [Phase 8.1 提案](reports/PHASE_8_1_PROPOSAL.md)保持原状；原阶段计划编号保留，销售统计尚未实施。
 
 ## 当前功能与阶段状态
 
@@ -51,12 +51,12 @@ V1.1 范围为 20 项功能、45 项 API、17 个页面、46 个验收场景和�
 | Spring Security / JWT | Boot 管理的 Spring Security、Nimbus JOSE JWT；HS256、2 小时有效期 |
 | Maven | 官方 Maven Wrapper 3.3.4 / Maven 3.9.11（ENV-03） |
 | MyBatis-Plus / Connector/J | 3.5.18 / 8.4.0 |
-| MySQL | 接受 8.0.x；本次在隔离 8.0.19 全量 486 项通过，Phase 6/7 的 8.0.46 结果保留，不强制全组统一补丁版本 |
-| Node.js / npm | ENV-01 基线及本次实测均为 24.20.0 / 11.19.0；Phase 6/7 的 22.23.1 / 10.9.8 属历史记录 |
+| MySQL | 接受 8.0.x；Phase 8 历史验证在隔离 8.0.19 全量 486 项通过，Phase 6/7 的 8.0.46 结果保留，不强制全组统一补丁版本；本轮未重跑 |
+| Node.js / npm | ENV-01 基线及 Phase 8 / 8.2 历史实测均为 24.20.0 / 11.19.0；Phase 6/7 的 22.23.1 / 10.9.8 属历史记录，本轮未重跑 |
 | Vue / Vue Router / Pinia | 3.5.46 / 4.6.5 / 3.0.4 |
 | Element Plus / Axios | 2.14.8 / 1.21.1 |
 | Vite / Vitest | 7.3.8 / 4.1.12 |
-| Git | 当前分支 `ydy-dev`；本轮获授权 fetch 后安全快进至 `origin/main` 的 `8b842a8`，保留仓库及分支，无自动提交或推送；历史 Git 状态保留在原报告 |
+| Git | 当前分支 `lihaideyonghu-dev`，HEAD `7b40745e7877b8e05d30bce5e2d99a87f0e952b4`；本轮仅只读核对，不执行 Git 写操作；历史 Git 状态保留在原报告 |
 
 Phase 0 历史转录中的 JDK 17 / Node.js 18 环境行与后续确认的 ENV-01～03 区分保留，当前工程按上表执行。排序规则 `utf8mb4_0900_as_cs` 区分大小写和重音，已由用户确认。
 
@@ -140,7 +140,7 @@ spring:
 
 
 
-分别为 JDK `18.0.2.1`、Node.js `v24.20.0`、npm `11.19.0`。后端使用项目内的 Maven Wrapper，无需另装全局 Maven。若版本不符，先确认环境，不自动切换或修改系统配置；本轮实测已为 Node 24.20.0 / npm 11.19.0，前端全量测试与构建在该版本执行。
+分别为 JDK `18.0.2.1`、Node.js `v24.20.0`、npm `11.19.0`。后端使用项目内的 Maven Wrapper，无需另装全局 Maven。若版本不符，先确认环境，不自动切换或修改系统配置；Phase 8 / 8.2 历史实测为 Node 24.20.0 / npm 11.19.0，当时前端全量测试与构建在该版本执行，本轮未重跑。
 
 ### 2. 确认 MySQL 和前端依赖
 
@@ -343,7 +343,7 @@ npm.cmd test
 npm.cmd run build
 ```
 
-本次 2026-12-08 商家专项验证如下，完整证据见 [Phase 8 报告](reports/PHASE_8_REPORT.md)。阶段结论为 **PARTIAL，待审核**：功能、测试、构建及浏览器通过，库存 INT 上界后的成功全量回补规则仍未决，当前证明溢出时安全回滚。
+以下保留 2026-12-08 Phase 8 商家专项的历史验证，完整证据见 [Phase 8 报告](reports/PHASE_8_REPORT.md)。当时结论为 **PARTIAL，待审核**：功能、测试、构建及浏览器通过，库存 INT 上界处理仍未决。方案 A 的历史技术验证及 Phase 8.2.3 当前决定见末尾记录，历史结果不回写，本轮未重跑。
 
 | 检查 | 本次结果 |
 | --- | --- |
@@ -385,4 +385,14 @@ npm.cmd run build
 | [本地临时演示数据](database/demo/README.md) | 旧的本机脚本，含明文密码、不提交，仅作本地参考 |
 | [Phase 0](reports/PHASE_0_REPORT.md)、[Phase 1](reports/PHASE_1_REPORT.md)、[Phase 2](reports/PHASE_2_REPORT.md)、[Phase 3](reports/PHASE_3_REPORT.md)、[Phase 3.1](reports/PHASE_3_1_REPORT.md)、[Phase 4](reports/PHASE_4_REPORT.md)、[Phase 5](reports/PHASE_5_REPORT.md)、[Phase 6](reports/PHASE_6_REPORT.md)、[Phase 7](reports/PHASE_7_REPORT.md) | 各阶段当时的实施与验证证据 |
 
-当前待办包括本次 Phase 8 商家专项及历史成果审核、正式账号种子和后续页面，以及商家账号禁用来源、支付超时与停店优先级、库存回补溢出、排行商家名称快照和密码 Unicode 长度口径等问题，详见 TODO。原计划销售统计与平台订单尚未实施。停止在本次 Phase 8 审核交付，不进入 Phase 9，不自动执行种子、提交或推送。
+当前待办包括负责人最终确认本次专项验收建议、正式账号种子和后续页面，以及商家账号禁用来源、排行商家名称快照和密码 Unicode 长度口径等问题，详见 TODO。REQ-Q04 已确认：付款超时与店铺停用或商家账号禁用同时发生时，超时优先，取消提交后返回现有 40908；若库存回补使事务无法提交，保留现有 50001，支付代码不变。方案 A 保持任一商品超 INT 上限时取消失败、订单及全部库存整单回滚，不丢弃、不截断、不伪造损耗、不绕过约束。长期库存容量不足为已接受的非阻断已知业务边界，长期处置尚未解决。原计划销售统计与平台订单尚未实施。本轮结束停止，等待负责人审核，不进入 Phase 9，不自动执行种子、提交、推送或合并。
+
+## Phase 8 商家专项最终验收与 Phase 8.2 技术交付
+
+**Phase 8 商家专项：PASS（Codex 验收建议，待负责人最终确认）；Phase 8.2 技术交付完成。** Phase 8.2 已落实 DEC-01：共享恢复器沿原事务和升序锁增加 long 容量计算、商品行锁及原子 SQL 范围条件；超限取消失败并整单回滚。UI-04 支持合法负数，UI-05 只透传获批安全提示，HTTP500/50001 与原 data.requestId 诊断契约保留。API-29 后端及六表设计未变。
+
+Phase 8.2 历史技术验证已完成：最终后端 test 和 package 均执行503项、失败/错误/跳过0；前端14文件250项通过、构建成功；Chrome/Edge最终各69项真实检查通过。夹具精确清理后六表0行，验证服务正常停止，证据见 [Phase 8.2 报告](reports/PHASE_8_2_REPORT.md)。以上为历史验证及收尾记录，本轮仅文档核对，未运行测试、构建或数据库操作。
+
+Phase 8.2.1 执行偏差审计已完成，Phase 8.2.2 负责人决策已确认，Phase 8.2.3 已归档：负责人接受且不要求回滚的范围，仅为 `127.0.0.1:3319/cake_order_system_phase8_2_test` 中追查的 11 条 ALTER TABLE（原设计 8 个外键、29 个 CHECK，未改变字段定义）。原审计分类 A 也仅针对这 11 条；没有证据表明它们作用于原开发库或正式数据库。执行偏差事实和历史报告保留，不描述为完全符合原执行禁令，不扩大到 `CREATE DATABASE`、`CREATE TABLE`、`CREATE INDEX` 或 `ALTER USER`；其他初始化操作按原审计单独说明。REQ-Q04 已确认；长期库存容量不足现已接受为已知业务边界，不作为 Phase 8 最终验收阻断项，长期处置尚未解决。历史[决策归档报告](reports/PHASE_8_2_3_DECISION_ARCHIVE.md)中的当时状态保留，最新结论见[最终验收报告](reports/PHASE_8_FINAL_ACCEPTANCE.md)。
+
+自动取消保持现有默认 60 秒 fixedDelay、每轮最多 500 笔、按原 `expire_time ASC, id ASC` 排序、单笔失败回滚与后续扫描重试；不保证长期容量不足订单最终取消或每笔必定在 60 秒内取消。不新增异常状态、数据库表、API、管理员页面、复杂调度或独立库存审计模块，不再要求 Phase 8.4 额外异常处理开发。前端既有大于 500 kB 的 chunk 体积提示保留；本轮未重跑测试、构建、浏览器验证或连接数据库，专项 PASS 不覆盖统计、平台订单、完整 46 场景、全 17 页及 Phase 13 性能验收，Phase 9 计划不变。

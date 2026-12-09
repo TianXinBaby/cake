@@ -112,6 +112,26 @@ describe('Axios 唯一请求实例', () => {
     expect(messageSpy).toHaveBeenCalledExactlyOnceWith('操作失败，请稍后重试')
   })
 
+  it('50001仅透传已确认的库存回补溢出安全提示，保留公共响应契约', async () => {
+    const message = '库存回补超出系统允许范围，本次取消未执行，订单及库存均未发生变化，请核实实际库存后重新尝试。'
+    const data = { requestId: 'c8ea84da-63bf-4797-ad75-dfb2c610c41c' }
+    rejectHttp({ code: 50001, msg: message, data }, 500)
+
+    await expect(http.post('/merchant/orders/77/cancel', { reason: '无法履约' })).rejects.toMatchObject({
+      code: 50001, message, data, status: 500,
+    })
+    expect(messageSpy).toHaveBeenCalledExactlyOnceWith(message)
+  })
+
+  it('库存回补提示中混入内部文本时仍使用通用系统提示', async () => {
+    rejectHttp({ code: 50001, msg: '库存回补超出系统允许范围 SQL private stack', data: null }, 500)
+
+    await expect(http.post('/merchant/orders/77/cancel', {})).rejects.toMatchObject({
+      code: 50001, message: '操作失败，请稍后重试', data: null,
+    })
+    expect(messageSpy).toHaveBeenCalledExactlyOnceWith('操作失败，请稍后重试')
+  })
+
   it('非 2xx 的非法错误体不显示服务器 HTML 或内部异常', async () => {
     rejectHttp('<html>SQL internal exception</html>', 502)
 

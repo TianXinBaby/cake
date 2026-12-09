@@ -364,7 +364,7 @@ onMounted(loadCategories)
               <label for="stock-delta">增减量<span class="required-mark" aria-hidden="true"> *</span></label>
               <input id="stock-delta" v-model="stockForm.delta" type="number" step="1" :disabled="stockBusy"
                 :aria-invalid="Boolean(stockErrors.delta)" aria-describedby="stock-delta-errors">
-              <small class="field-hint">正数增加、负数减少，不能为 0。</small>
+              <small class="field-hint">正数增加、负数减少，不能为 0；调整后库存须为 0～2147483647。</small>
               <FieldErrors id="stock-delta-errors" :messages="stockErrors.delta" />
             </div>
             <div class="form-field">

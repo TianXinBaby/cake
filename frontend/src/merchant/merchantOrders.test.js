@@ -415,6 +415,51 @@ describe('UI-05 商家订单操作', () => {
     await submit(); await ready()
     expect(row().textContent).toContain('已取消')
   })
+
+  it.each([0, 7, 1])('状态%s库存回补溢出时保留订单和详情、解除加载并允许重试', async (status) => {
+    setStatus(orders[0], status)
+    const original = structuredClone(orders[0])
+    const message = '库存回补超出系统允许范围，本次取消未执行，订单及库存均未发生变化，请核实实际库存后重新尝试。'
+    let rejectRequest
+    await setup(); await ready()
+    row().querySelector('[data-action="detail"]').click()
+    await vi.waitFor(() => expect(document.querySelector('.merchant-order-detail')).not.toBeNull())
+    const detailBefore = document.querySelector('.merchant-order-detail').textContent
+    server = (config) => config.url.endsWith('/cancel')
+      ? new Promise((resolve, reject) => {
+        rejectRequest = () => reject(new AxiosError('private', 'ERR_BAD_RESPONSE', config, null, {
+          data: { code: 50001, msg: message, data: { requestId: 'c8ea84da-63bf-4797-ad75-dfb2c610c41c' } }, status: 500, headers: {}, config,
+        }))
+      }) : defaultServer(config)
+    await openAction('cancel')
+    await input('#merchant-order-reason', '核实后仍需取消')
+    await submit(); await submit()
+    await vi.waitFor(() => expect(writes()).toHaveLength(1))
+    expect(document.querySelector('[data-confirm-action]').disabled).toBe(true)
+    expect(row().querySelector('[data-action="cancel"]').disabled).toBe(true)
+    expect(ElMessage.success).not.toHaveBeenCalled()
+    rejectRequest(); await ready()
+    expect(document.querySelector('.merchant-order-confirm').textContent).toContain(message)
+    expect(document.querySelector('#merchant-order-reason').value).toBe('核实后仍需取消')
+    expect(document.querySelector('[data-confirm-action]').disabled).toBe(false)
+    expect(button('返回').disabled).toBe(false)
+    expect(row().textContent).toContain(statusNames[status])
+    expect(row().textContent).not.toContain('已取消')
+    expect(document.querySelector('.merchant-order-detail').textContent).toBe(detailBefore)
+    expect(orders[0]).toEqual(original)
+    expect(lists()).toHaveLength(2)
+    expect(requests.filter((config) => config.url === '/merchant/orders/77')).toHaveLength(3)
+    expect(ElMessage.success).not.toHaveBeenCalled()
+    expect(ElMessage.error).toHaveBeenCalledExactlyOnceWith(message)
+
+    server = defaultServer
+    await submit(); await ready()
+    expect(writes()).toHaveLength(2)
+    expect(document.querySelector('.merchant-order-confirm')).toBeNull()
+    expect(row().textContent).toContain('已取消')
+    expect(document.querySelector('.merchant-order-detail').textContent).toContain('核实后仍需取消')
+    expect(ElMessage.success).toHaveBeenCalledExactlyOnceWith(status === 7 ? '拒单成功' : '取消订单成功')
+  })
 })
 
 describe('UI-05 商家路由权限', () => {

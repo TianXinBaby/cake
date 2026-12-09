@@ -284,6 +284,115 @@ describe('UI-04 商家商品管理', () => {
     expect(document.querySelector('#stock-expected').value).toBe('7')
   })
 
+  it.each([[10, 110], [-10, 90], [-100, 0]])('库存100调整%s后显示服务器真实库存%s', async (delta, stock) => {
+    let actualStock = 100
+    server = (config) => {
+      if (config.url === '/merchant/products' && config.method === 'get') {
+        return ok(config, paged([{ ...offShelf, stock: actualStock }]))
+      }
+      if (config.url === '/merchant/products/21/stock' && config.method === 'patch') {
+        actualStock = stock
+        return ok(config, { id: '21', stock: actualStock, updateTime: '2026-12-08T11:00:00.000+08:00' })
+      }
+      return defaultServer(config)
+    }
+    await setup(); await ready(offShelf.name)
+    rowButton(offShelf.name, '库存').click()
+    await vi.waitFor(() => expect(document.querySelector('.stock-dialog')).not.toBeNull())
+    expect(document.querySelector('#stock-delta').hasAttribute('min')).toBe(false)
+    expect(document.querySelector('.stock-dialog').textContent).toContain('正数增加、负数减少')
+    expect(document.querySelector('.stock-dialog').textContent).toContain('0～2147483647')
+    await input('#stock-delta', String(delta)); await submit('.stock-dialog form')
+    await vi.waitFor(() => expect(document.querySelector('.stock-dialog')).toBeNull())
+    await vi.waitFor(() => expect(document.querySelector('.admin-table tbody tr').textContent).toContain(`${stock} 件`))
+    const patch = requests.find((item) => item.url.endsWith('/stock'))
+    expect(patch).toMatchObject({ method: 'patch', url: '/merchant/products/21/stock' })
+    expect(body(patch)).toEqual({ delta, expectedStock: 100 })
+    expect(ElMessage.success).toHaveBeenCalledExactlyOnceWith(`库存已更新为 ${stock} 件`)
+    expect(requests.filter((item) => item.url === '/merchant/products' && item.method === 'get')).toHaveLength(2)
+  })
+
+  it.each([
+    [100, '-101', '调整后库存不能为负数'], [100, '0', '增减量必须为非零整数'],
+    [100, '1.5', '增减量必须为非零整数'], [100, '', '增减量必须为非零整数'],
+    [2147483647, '1', '调整后库存超出上限'], [0, '2147483648', '增减量必须为非零整数'],
+    [-1, '1', '原库存必须为非负整数'],
+  ])('原库存%s增减%s无效时阻止请求并保留库存', async (stock, delta, message) => {
+    server = (config) => config.url === '/merchant/products' && config.method === 'get'
+      ? ok(config, paged([{ ...offShelf, stock }])) : defaultServer(config)
+    await setup(); await ready(offShelf.name)
+    rowButton(offShelf.name, '库存').click()
+    await vi.waitFor(() => expect(document.querySelector('.stock-dialog')).not.toBeNull())
+    await input('#stock-delta', delta); await submit('.stock-dialog form')
+    expect(document.querySelector('.stock-dialog').textContent).toContain(message)
+    expect(document.querySelector('#stock-expected').value).toBe(String(stock))
+    expect(requests.filter((item) => item.url.endsWith('/stock'))).toHaveLength(0)
+    expect(ElMessage.success).not.toHaveBeenCalled()
+  })
+
+  it('合法减库遇40911时保留增减量，以刷新后的expectedStock重试', async () => {
+    let conflict = true
+    let actualStock = 3
+    server = (config) => {
+      if (config.url === '/merchant/products/21/stock') {
+        if (conflict) {
+          actualStock = 7
+          return fail(config, 40911, 409, null, '库存已变化，请刷新后重试')
+        }
+        actualStock = 5
+        return ok(config, { id: '21', stock: actualStock })
+      }
+      if (config.url === '/merchant/products/21' && config.method === 'get') return ok(config, { ...offShelf, stock: actualStock })
+      if (config.url === '/merchant/products' && config.method === 'get') return ok(config, paged([{ ...offShelf, stock: actualStock }]))
+      return defaultServer(config)
+    }
+    await setup(); await ready(offShelf.name)
+    rowButton(offShelf.name, '库存').click()
+    await vi.waitFor(() => expect(document.querySelector('.stock-dialog')).not.toBeNull())
+    await input('#stock-delta', '-2'); await submit('.stock-dialog form')
+    await ready('当前库存 7 件，已刷新，请确认后重试')
+    await vi.waitFor(() => expect(button('确认调整').disabled).toBe(false))
+    expect(document.querySelector('#stock-delta').value).toBe('-2')
+    expect(document.querySelector('#stock-expected').value).toBe('7')
+    expect(document.querySelector('.admin-table tbody tr').textContent).toContain('3 件')
+    expect(ElMessage.success).not.toHaveBeenCalled()
+    conflict = false
+    await submit('.stock-dialog form')
+    await vi.waitFor(() => expect(document.querySelector('.stock-dialog')).toBeNull())
+    expect(requests.filter((item) => item.url.endsWith('/stock')).map(body)).toEqual([
+      { delta: -2, expectedStock: 3 }, { delta: -2, expectedStock: 7 },
+    ])
+    await vi.waitFor(() => expect(document.querySelector('.admin-table tbody tr').textContent).toContain('5 件'))
+  })
+
+  it('减库等待网络结果期间防重复提交，失败后保留输入和原库存并允许重试', async () => {
+    let rejectRequest
+    server = (config) => config.url.endsWith('/stock')
+      ? new Promise((resolve, reject) => { rejectRequest = () => reject(new AxiosError('private', 'ERR_NETWORK', config)) })
+      : defaultServer(config)
+    await setup(); await ready(offShelf.name)
+    rowButton(offShelf.name, '库存').click()
+    await vi.waitFor(() => expect(document.querySelector('.stock-dialog')).not.toBeNull())
+    await input('#stock-delta', '-1')
+    await submit('.stock-dialog form'); await submit('.stock-dialog form')
+    await vi.waitFor(() => expect(requests.filter((item) => item.url.endsWith('/stock'))).toHaveLength(1))
+    expect(button('正在提交…').disabled).toBe(true)
+    expect(button('取消').disabled).toBe(true)
+    expect(document.querySelector('#stock-delta').disabled).toBe(true)
+    rejectRequest()
+    await ready('网络连接异常，请稍后重试')
+    await vi.waitFor(() => expect(button('确认调整').disabled).toBe(false))
+    expect(document.querySelector('#stock-delta').value).toBe('-1')
+    expect(document.querySelector('#stock-expected').value).toBe('3')
+    expect(rowButton(offShelf.name, '库存').closest('tr').textContent).toContain('3 件')
+    expect(ElMessage.success).not.toHaveBeenCalled()
+    server = defaultServer
+    await submit('.stock-dialog form')
+    await vi.waitFor(() => expect(document.querySelector('.stock-dialog')).toBeNull())
+    expect(requests.filter((item) => item.url.endsWith('/stock'))).toHaveLength(2)
+    expect(ElMessage.success).toHaveBeenCalledExactlyOnceWith('库存已更新为 2 件')
+  })
+
   it('上下架需确认，分类禁用时显示40913且不假报成功', async () => {
     await setup()
     await ready(offShelf.name)

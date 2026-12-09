@@ -6,6 +6,7 @@ import { useAuthStore } from '../stores/auth.js'
 const SYSTEM_MESSAGE = '操作失败，请稍后重试'
 const NETWORK_MESSAGE = '网络连接异常，请稍后重试'
 const TIMEOUT_MESSAGE = '请求超时，请稍后重试'
+const STOCK_RESTORE_OVERFLOW_MESSAGE = '库存回补超出系统允许范围，本次取消未执行，订单及库存均未发生变化，请核实实际库存后重新尝试。'
 
 // 这是前端本地错误类型，不增加后端响应字段或改变 data 内部结构。
 export class RequestError extends Error {
@@ -31,8 +32,9 @@ function responseError(body, status) {
     return new RequestError(SYSTEM_MESSAGE, { status })
   }
 
-  // 系统错误始终显示需求规定的安全提示，不显示内部异常文本。
-  const message = body.code === 50001 ? SYSTEM_MESSAGE : body.msg || SYSTEM_MESSAGE
+  // 50001 仅放行已确认的库存回补提示，其余系统异常仍隐藏内部文本。
+  const message = body.code === 50001 && body.msg !== STOCK_RESTORE_OVERFLOW_MESSAGE
+    ? SYSTEM_MESSAGE : body.msg || SYSTEM_MESSAGE
   return new RequestError(message, { code: body.code, data: body.data, status })
 }
 
