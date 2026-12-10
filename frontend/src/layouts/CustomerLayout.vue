@@ -12,7 +12,7 @@ defineProps({
 })
 
 // 只列已存在的路由；店铺入口依赖实际 merchantId，由业务页面提供。
-const navigation = [{ to: '/orders/mine', label: '我的订单' }]
+const navigation = [{ to: '/merchants', label: '商家列表' }, { to: '/orders/mine', label: '我的订单' }, { to: '/profile', label: '个人中心' }]
 const store = useAuthStore()
 const { leaving, signOutError, signOut } = useSignOut()
 </script>
@@ -22,9 +22,11 @@ const { leaving, signOutError, signOut } = useSignOut()
     <div class="cake-customer-session" aria-label="顾客会话">
       <template v-if="store.isAuthenticated">
         <span class="cake-session-name">{{ store.user?.nickname || store.user?.username }}</span>
+        <RouterLink to="/merchants">商家列表</RouterLink>
+        <RouterLink to="/profile">个人中心</RouterLink>
         <button type="button" :disabled="leaving" :aria-busy="leaving" @click="signOut">{{ leaving ? '正在退出…' : '退出登录' }}</button>
       </template>
-      <RouterLink v-else class="cake-login-link" to="/login">账号登录</RouterLink>
+      <template v-else><RouterLink to="/merchants">商家列表</RouterLink><RouterLink class="cake-login-link" to="/login">账号登录</RouterLink></template>
     </div>
     <p v-if="signOutError" class="cake-signout-error" role="alert">{{ signOutError }}</p>
     <slot><RouterView /></slot>

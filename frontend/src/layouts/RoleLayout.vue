@@ -59,6 +59,7 @@ watch(() => route.fullPath, async () => {
         >{{ navigationOpen ? '收起导航' : '展开导航' }}</button>
         <template v-if="store.isAuthenticated">
           <span class="cake-session-name">{{ store.user?.nickname || store.user?.username }}</span>
+          <RouterLink to="/profile">个人中心</RouterLink>
           <button type="button" :disabled="leaving" :aria-busy="leaving" @click="signOut">{{ leaving ? '正在退出…' : '退出登录' }}</button>
         </template>
         <RouterLink v-else class="cake-login-link" to="/login">账号登录</RouterLink>

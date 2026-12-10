@@ -21,7 +21,7 @@ afterEach(() => {
 
 async function mountLayout(Layout, { role = 'ADMIN', props = {}, slots = {} } = {}) {
   const pinia = createPinia()
-  const routes = ['/', '/login', '/orders/mine', '/admin/merchants', '/admin/users', '/merchant/products', '/merchant/categories', '/merchant/orders']
+  const routes = ['/', '/login', '/merchants', '/profile', '/orders/mine', '/admin/merchants', '/admin/users', '/merchant/products', '/merchant/categories', '/merchant/orders']
     .map((path) => ({ path, component: { render: () => h('p', '路由内容') } }))
   const router = createRouter({ history: createMemoryHistory(), routes })
   const store = useAuthStore(pinia)
@@ -39,7 +39,7 @@ describe('Phase 9 三角色公共布局', () => {
   it.each([
     [AdminLayout, 'ADMIN', ['/admin/merchants', '/admin/users'], '平台管理导航'],
     [MerchantLayout, 'MERCHANT', ['/merchant/products', '/merchant/categories', '/merchant/orders'], '商家导航'],
-    [CustomerLayout, 'CUSTOMER', ['/orders/mine'], '顾客导航'],
+    [CustomerLayout, 'CUSTOMER', ['/merchants', '/orders/mine', '/profile'], '顾客导航'],
   ])('%s 只提供本角色已存在的菜单和公共退出', async (Layout, role, paths, label) => {
     await mountLayout(Layout, { role })
     expect(Array.from(document.querySelectorAll('aside a')).map((link) => link.getAttribute('href'))).toEqual(paths)

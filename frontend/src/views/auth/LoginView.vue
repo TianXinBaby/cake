@@ -24,12 +24,12 @@ const fields = computed(() => [
 function homeFor(role) {
   if (role === 'ADMIN') return '/admin/merchants'
   if (role === 'MERCHANT') return '/merchant/orders'
-  return '/orders/mine'
+  return '/merchants'
 }
 
 function safeRedirect(value) {
   if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return null
-  if (value === '/login' || value.startsWith('/login?')) return null
+  if (/^\/(login|register)(?:[?#]|$)/.test(value)) return null
   return value
 }
 
@@ -83,6 +83,8 @@ onMounted(() => {
         </div>
       </header>
       <p class="login-intro">三类角色共用此入口，登录后由账号角色决定可访问的页面。</p>
+      <p v-if="route.query.registered === '1'" class="login-intro" role="status">注册成功，请使用手机号和密码登录。</p>
+      <p v-if="route.query.passwordChanged === '1'" class="login-intro" role="status">密码修改成功，请重新登录。</p>
 
       <form class="login-form" novalidate autocomplete="on" @submit.prevent="submit">
         <div v-for="field in fields" :key="field.name" class="login-field">
@@ -99,6 +101,8 @@ onMounted(() => {
           {{ submitting ? '正在登录…' : '登录' }}
         </button>
       </form>
+
+      <p class="login-intro">还没有顾客账号？<RouterLink to="/register">注册顾客账号</RouterLink></p>
 
       <p class="login-note">商家账号由平台创建；公开注册的用户账号固定为顾客角色。登录状态仅保存在当前页面内存，刷新后需要重新登录。</p>
     </section>

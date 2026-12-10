@@ -115,21 +115,21 @@ describe('UI-01 登录页', () => {
     expect(store.user.role).toBe('MERCHANT')
   })
 
-  it('顾客登录后进入我的订单页', async () => {
+  it('顾客登录后进入商家列表', async () => {
     role = 'CUSTOMER'
     server = (config) => config.url === '/auth/login'
       ? ok(config, { token: 'token', tokenType: 'Bearer', expiresAt: '2026-12-06T18:00:00.000+08:00',
         user: { id: '3', username: '13800138002', nickname: '顾客', phone: '13800138002', role: 'CUSTOMER', status: 1 } })
       : config.url === '/users/me'
         ? ok(config, { id: '3', username: '13800138002', nickname: '顾客', phone: '13800138002', role: 'CUSTOMER', status: 1 })
-        : config.url === '/orders'
+        : config.url === '/merchants'
           ? ok(config, { records: [], total: 0, page: 1, size: 10 })
           : defaultServer(config)
     await setup()
     await input('#login-username', '13800138002')
     await input('#login-password', 'test-pass')
     await submit()
-    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/orders/mine'))
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/merchants'))
     expect(store.user.role).toBe('CUSTOMER')
   })
 
@@ -144,6 +144,18 @@ describe('UI-01 登录页', () => {
     expect(router.currentRoute.value.path).toBe('/login')
     expect(store.isAuthenticated).toBe(false)
     expect(document.querySelector('#login-password').value).toBe('wrong-pass')
+  })
+
+  it('提供顾客注册入口并显示注册及改密后的登录提示', async () => {
+    await setup('/login?registered=1&passwordChanged=1')
+    expect(document.querySelector('a[href="/register"]').textContent).toContain('注册顾客账号')
+    expect(document.body.textContent).toContain('注册成功')
+    expect(document.body.textContent).toContain('密码修改成功，请重新登录')
+  })
+
+  it.each(['/login#form', '/register', '/register?from=shop'])('忽略认证页面重定向 %s，按角色进入首页', async (redirect) => {
+    await setup(`/login?redirect=${encodeURIComponent(redirect)}`, { authenticated: true })
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/admin/merchants'))
   })
 
   it.each([

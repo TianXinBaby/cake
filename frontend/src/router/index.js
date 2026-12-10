@@ -2,6 +2,13 @@ import { h } from 'vue'
 import { createRouter, createWebHistory, useRoute } from 'vue-router'
 import { useAuthStore } from '../stores/auth.js'
 import { getCurrentUser } from '../api/users.js'
+import { getShopProduct } from '../api/catalog.js'
+import { useCartStore } from '../stores/cart.js'
+import { ElMessageBox } from 'element-plus'
+import RegisterView from '../views/auth/RegisterView.vue'
+import ProfileView from '../views/profile/ProfileView.vue'
+import PublicMerchantsView from '../views/shop/MerchantsView.vue'
+import MerchantDetailView from '../views/shop/MerchantDetailView.vue'
 import AdminLayout from '../layouts/AdminLayout.vue'
 import MerchantLayout from '../layouts/MerchantLayout.vue'
 import CustomerLayout from '../layouts/CustomerLayout.vue'
@@ -42,6 +49,7 @@ function customerPage(component) {
 }
 
 export function createAppRouter(history = createWebHistory(import.meta.env.BASE_URL)) {
+  let navigationVersion = 0
   const router = createRouter({
     history,
     routes: [
@@ -49,6 +57,10 @@ export function createAppRouter(history = createWebHistory(import.meta.env.BASE_
         path: '/login',
         component: LoginView,
       },
+      { path: '/register', component: RegisterView },
+      { path: '/profile', component: ProfileView, meta: { requiresAuthentication: true } },
+      { path: '/merchants', component: customerPage(PublicMerchantsView) },
+      { path: '/merchants/:id', component: customerPage(MerchantDetailView) },
       {
         path: '/',
         // 已授权的管理页面退回此出口；登录页为 UI-01。
@@ -95,10 +107,29 @@ export function createAppRouter(history = createWebHistory(import.meta.env.BASE_
       },
     ],
   })
-  router.beforeEach(async (to) => {
+  router.beforeEach(async (to, from) => {
+    const version = ++navigationVersion
+    const cart = useCartStore()
+    if (cart.hasItems && to.fullPath !== from.fullPath) {
+      const cartSnapshot = JSON.stringify(cart.$state)
+      let destination = to.path.match(/^\/shop\/(\d+)$/)?.[1] || to.path.match(/^\/merchants\/(\d+)$/)?.[1]
+      if (/^\/shop\/products\/\d+$/.test(to.path) && !cart.items.some((item) => item.productId === to.params.id)) {
+        try { destination = String((await getShopProduct(to.params.id)).merchantId) } catch { /* 页面显示不可用错误。 */ }
+      }
+      if (destination && destination !== cart.merchantId) {
+        try {
+          await ElMessageBox.confirm('切换店铺会清空当前选购，是否继续？', '切换店铺', {
+            confirmButtonText: '清空并切换', cancelButtonText: '保留原店铺', type: 'warning',
+          })
+        } catch { return false }
+        if (version !== navigationVersion || JSON.stringify(cart.$state) !== cartSnapshot) return false
+        cart.clear()
+      }
+    }
+    if (version !== navigationVersion) return false
     const role = to.meta.requiresAdmin ? 'ADMIN'
       : to.meta.requiresMerchant ? 'MERCHANT' : to.meta.requiresCustomer ? 'CUSTOMER' : null
-    if (!role) return true
+    if (!role && !to.meta.requiresAuthentication) return true
     const prefix = role === 'ADMIN' ? 'admin' : role === 'MERCHANT' ? 'merchant' : 'customer'
     const store = useAuthStore()
     const token = store.token
@@ -108,8 +139,9 @@ export function createAppRouter(history = createWebHistory(import.meta.env.BASE_
     try {
       // 每次进入保护路由都读取服务器当前账号，内存中的角色不能代替此校验。
       const user = await getCurrentUser()
+      if (version !== navigationVersion) return false
       if (store.token !== token || !store.isAuthenticated) return login()
-      if (user.role !== role || user.status !== 1) return { path: '/', query: { notice: `${prefix}-forbidden` } }
+      if ((role && user.role !== role) || user.status !== 1) return { path: '/', query: { notice: `${prefix}-forbidden` } }
       return true
     } catch (error) {
       if ((error.status === 401 || error.code === 40102) && store.token === token) store.clearAuthentication()

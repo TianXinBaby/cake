@@ -8,7 +8,12 @@ function query(params, names) {
 }
 
 export function createOrder(input) {
-  return http.post('/orders', input)
+  // 请求契约白名单，展示价格与服务器管理字段不进入请求。
+  const { requestId, merchantId, orderType, receiver, phone, address, remark } = input
+  return http.post('/orders', {
+    requestId, merchantId, orderType, receiver, phone, address, remark,
+    items: input.items.map(({ productId, quantity }) => ({ productId, quantity })),
+  })
 }
 
 export function listMyOrders(params = {}) {

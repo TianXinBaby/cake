@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { createOrder } from '../../api/orders.js'
@@ -17,9 +17,11 @@ const error = ref('')
 const submitting = ref(false)
 const requestId = ref(newRequestId())
 let lastSignature = ''
+let active = true
+onBeforeUnmount(() => { active = false })
 
 const delivery = computed(() => Number(form.orderType) === 1)
-const total = computed(() => cart.totalAmount.toFixed(2))
+const total = computed(() => cart.totalAmount)
 
 function newRequestId() {
   if (globalThis.crypto?.randomUUID) return globalThis.crypto.randomUUID()
@@ -44,9 +46,15 @@ function signature() {
 function validate() {
   const errors = {}
   if (!cart.hasItems) error.value = '选购内容为空，请从店铺重新选择商品。'
+  if (!/^\d+$/.test(String(cart.merchantId)) || cart.items.some((item) => item.merchantId !== cart.merchantId)) {
+    errors.items = ['选购内容包含不同店铺，请返回店铺重新选购']
+  }
+  if (cart.items.length > 20 || cart.items.some((item) => !Number.isInteger(item.quantity)
+    || item.quantity < 1 || item.quantity > Math.min(99, item.stock))) errors.items = ['商品数量或库存无效，请重新选购']
+  if (![1, 2].includes(Number(form.orderType))) errors.orderType = ['请选择配送或到店自提']
   const length = (value) => Array.from(value.trim()).length
   if (length(form.receiver) < 1 || length(form.receiver) > 30) errors.receiver = ['联系人须为1～30个字符']
-  if (length(form.phone) < 1 || length(form.phone) > 20) errors.phone = ['联系电话须为1～20个字符']
+  if (!/^1[3-9]\d{9}$/.test(form.phone.trim())) errors.phone = ['请输入有效的大陆手机号']
   if (delivery.value && (length(form.address) < 1 || length(form.address) > 120)) {
     errors.address = ['配送地址须为1～120个字符']
   }
@@ -61,10 +69,12 @@ async function submit() {
   if (!validate()) return
   const current = signature()
   if (current !== lastSignature) {
-    requestId.value = newRequestId()
+    requestId.value = cart.checkoutAttempt?.signature === current ? cart.checkoutAttempt.requestId : newRequestId()
     lastSignature = current
+    cart.checkoutAttempt = { signature: current, requestId: requestId.value }
   }
   submitting.value = true
+  const token = auth.token
   try {
     const order = await createOrder({
       requestId: requestId.value,
@@ -76,15 +86,18 @@ async function submit() {
       address: delivery.value ? form.address.trim() : null,
       remark: form.remark.trim() || null,
     })
+    if (!active || auth.token !== token || signature() !== current) return
     cart.clear()
     ElMessage.success('订单已提交，请完成模拟支付')
     await router.replace({ path: '/orders/mine', query: { created: order.id } })
   } catch (reason) {
+    if (!active || auth.token !== token) return
     error.value = reason.message
     fieldErrors.value = fieldErrorsFrom(reason, ['receiver', 'phone', 'address', 'remark', 'items', 'orderType'])
     if (reason.code === 40907) {
       requestId.value = newRequestId()
       lastSignature = ''
+      cart.checkoutAttempt = null
     }
   } finally {
     submitting.value = false
@@ -111,7 +124,7 @@ onMounted(() => {
       <section v-if="!cart.hasItems" class="shop-panel shop-empty">
         <h1>还没有选购商品</h1>
         <p>请先选择店铺和商品，再进入确认订单页。</p>
-        <RouterLink class="shop-link-button" to="/">返回系统入口</RouterLink>
+        <RouterLink class="shop-link-button" to="/merchants">返回商家列表</RouterLink>
       </section>
 
       <template v-else>
@@ -127,6 +140,8 @@ onMounted(() => {
         <div class="checkout-grid">
           <section class="checkout-card" aria-labelledby="checkout-items-title">
             <h2 id="checkout-items-title">商品明细</h2>
+            <FieldErrors id="checkout-items-errors" :messages="fieldErrors.items" />
+            <fieldset :disabled="submitting" style="border:0;padding:0;min-width:0">
             <div v-for="item in cart.items" :key="item.productId" class="checkout-item">
               <div>
                 <strong>{{ item.name }}</strong>
@@ -140,15 +155,18 @@ onMounted(() => {
               <button type="button" class="checkout-remove" @click="cart.remove(item.productId)">移除</button>
             </div>
             <p class="checkout-total">合计 <strong>¥{{ total }}</strong></p>
+            </fieldset>
           </section>
 
           <form class="checkout-card" novalidate @submit.prevent="submit">
+            <fieldset :disabled="submitting" style="border:0;padding:0;min-width:0">
             <h2>履约与联系信息</h2>
             <fieldset class="checkout-type">
               <legend>履约方式</legend>
               <label><input v-model.number="form.orderType" type="radio" :value="1"> 配送</label>
               <label><input v-model.number="form.orderType" type="radio" :value="2"> 到店自提</label>
             </fieldset>
+            <FieldErrors id="checkout-type-errors" :messages="fieldErrors.orderType" />
 
             <div class="checkout-field">
               <label for="checkout-receiver">联系人<span class="required-mark"> *</span></label>
@@ -180,6 +198,7 @@ onMounted(() => {
             <button type="submit" class="primary-button checkout-submit" :disabled="submitting">
               {{ submitting ? '正在提交…' : `提交订单 · ¥${total}` }}
             </button>
+            </fieldset>
           </form>
         </div>
       </template>

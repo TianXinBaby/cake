@@ -1,5 +1,13 @@
 # 项目当前状态
 
+## Phase 10 当前授权（2026-12-10）
+
+负责人已正式接受 Phase 8、Phase 9.1、文档基线同步及原计划 Phase 9 为 PASS，历史报告原始结论保留。本轮正式执行原计划 Phase 10 的九个用户端及共用页面，不进入 Phase 11。入场只读检查为 `lihaideyonghu-dev`、HEAD `25b17e1a05046597e35a797788e1a8d4a6a2826b`、工作区干净；修改前 `npm.cmd test` 为 19 文件、339 项通过，与 Phase 9 一致。以下旧文首及章节中的“本轮”指历史 Phase 9，当前结果以后续 [Phase 10 报告](reports/PHASE_10_REPORT.md)为准。
+
+Phase 10 已新增 UI-07/08/12/13，保留并补齐 UI-01/02/03/09/10；九页源码及模拟 API 覆盖完成。最终前端 **22 文件、417 项通过**，比基线净增 78 项，生产构建成功（既有大 chunk 提示仍在）；Chrome/Edge 在 1366×768、390×844 各 122 项模拟 API 浏览器检查通过，各 30 张最终截图。真实隔离 MySQL 使用正常鉴权和 TLS 连接探测，提供的凭据返回 1045，未执行业务 SQL、夹具或真实 HTTP 流程，未访问 3306。故本阶段建议 **PARTIAL**，等待可用隔离连接及负责人审核；完整命令、证据和后端手机号 DTO 静态差异见 [Phase 10 报告](reports/PHASE_10_REPORT.md)。本轮没有修改后端、原 DOCX、SQL/DDL、依赖或历史报告，也没有 Git 写操作。完成后停止，不进入 Phase 11。
+
+## Phase 9 历史状态快照
+
 - 检查日期：2026-12-10（Asia/Shanghai），唯一开发目录 `D:\study\cake`；现场只读检查当前分支 `lihaideyonghu-dev`，实际 HEAD `ecc526c190a884c45da4ea4973c9ada2038b7509`，与指定基线一致。工作区已有未提交文档、后端代码及未跟踪的 Phase 9.1 源码、测试和报告，不按干净工作区处理，全部保留。
 - 当前授权：**原计划 Phase 9——前端视觉规范与公共组件体系**。负责人本轮正式接受 Phase 8、Phase 9.1 为 PASS 并授权 Phase 9；此前文档同步限制和待审核表述属于上轮历史语境，原 AGENTS、README 与历史报告保持。
 - 当前交付：设计 Tokens、三角色公共布局/导航/退出、12 个 UI 组件、8 个业务基础组件和规范已完成，**PASS 建议，等待负责人审核**。现有分页/确认框及布局实际接入公共基础，顾客四个既有路由以 embedded 布局补齐会话栏，不改业务 View、API 或后端。完整前端 19 文件 339 项通过，生产构建成功；Chrome/Edge 各 182 项检查通过。详见 [Phase 9 报告](reports/PHASE_9_REPORT.md)和[视觉规范](docs/frontend/DESIGN_SYSTEM.md)。

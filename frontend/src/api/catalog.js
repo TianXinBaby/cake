@@ -30,6 +30,10 @@ export function getShopMerchant(id) {
   return http.get(`/merchants/${encodeURIComponent(id)}`)
 }
 
+export function listShopMerchants(params = {}) {
+  return http.get('/merchants', { params: query(params, ['page', 'size', 'keyword']) })
+}
+
 export function listProducts(params) {
   return http.get('/merchant/products', { params: query(params, ['page', 'size', 'categoryId', 'keyword', 'status']) })
 }
