@@ -4,6 +4,7 @@ import { useAuthStore } from '../stores/auth.js'
 import { getCurrentUser } from '../api/users.js'
 import AdminLayout from '../layouts/AdminLayout.vue'
 import MerchantLayout from '../layouts/MerchantLayout.vue'
+import CustomerLayout from '../layouts/CustomerLayout.vue'
 import LoginView from '../views/auth/LoginView.vue'
 import MerchantsView from '../views/admin/MerchantsView.vue'
 import UsersView from '../views/admin/UsersView.vue'
@@ -35,6 +36,11 @@ const FoundationOutlet = {
   },
 }
 
+// 现有顾客页保留自身 shop-header/main；布局仅补共用会话栏。
+function customerPage(component) {
+  return { name: `CustomerPage${component.name || ''}`, render: () => h(CustomerLayout, { embedded: true }, { default: () => h(component) }) }
+}
+
 export function createAppRouter(history = createWebHistory(import.meta.env.BASE_URL)) {
   const router = createRouter({
     history,
@@ -50,20 +56,20 @@ export function createAppRouter(history = createWebHistory(import.meta.env.BASE_
       },
       {
         path: '/shop/:merchantId',
-        component: ShopProductsView,
+        component: customerPage(ShopProductsView),
       },
       {
         path: '/shop/products/:id',
-        component: ProductDetailView,
+        component: customerPage(ProductDetailView),
       },
       {
         path: '/checkout',
-        component: CheckoutView,
+        component: customerPage(CheckoutView),
         meta: { requiresCustomer: true },
       },
       {
         path: '/orders/mine',
-        component: MyOrdersView,
+        component: customerPage(MyOrdersView),
         meta: { requiresCustomer: true },
       },
       {

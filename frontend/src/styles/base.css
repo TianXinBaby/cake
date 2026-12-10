@@ -1,7 +1,10 @@
+@import './tokens.css';
+@import './foundation.css';
+
 :root {
-  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
-  color: #303133;
-  background: #ffffff;
+  font-family: var(--cake-font-family);
+  color: var(--cake-color-text);
+  background: var(--cake-color-surface);
   font-synthesis: none;
 }
 

@@ -1,0 +1,144 @@
+/* 新公共基础使用 cake-* 前缀；保留现有业务页面选择器和视觉结构。 */
+:root :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--cake-color-focus);
+  outline-offset: 3px;
+}
+.cake-role-shell, .cake-role-shell .admin-header, .cake-role-shell .admin-sidebar {
+  color: var(--cake-color-text);
+  background: var(--cake-color-surface);
+}
+.cake-role-shell { background: var(--cake-color-bg); }
+.cake-role-shell .admin-workspace { background: var(--cake-color-bg); }
+.cake-role-shell .admin-header { border-color: var(--cake-color-border-soft); }
+.cake-role-shell .admin-sidebar { border-color: var(--cake-color-border-soft); }
+.cake-role-shell .admin-sidebar a { color: var(--cake-color-text-muted); overflow-wrap: anywhere; }
+.cake-role-shell .admin-sidebar a.router-link-active { color: var(--cake-color-primary); background: var(--cake-color-primary-soft); }
+.cake-role-shell .cake-nav-toggle { display: none; }
+.cake-layout-brand, .cake-role-shell .admin-session, .cake-layout-content { min-width: 0; }
+.cake-layout-brand strong, .cake-session-name { overflow-wrap: anywhere; }
+.cake-session-name { max-width: 220px; }
+.cake-customer-session { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--cake-space-3); min-height: 52px; padding: 8px clamp(18px, 5vw, 64px); border-bottom: 1px solid var(--cake-color-border-soft); background: var(--cake-color-surface-soft); color: var(--cake-color-text-muted); font-size: var(--cake-font-size-sm); }
+.cake-customer-session button { min-height: 36px; padding: 7px 14px; border: 1px solid var(--cake-color-border); border-radius: var(--cake-radius-sm); background: var(--cake-color-surface); color: var(--cake-color-primary); font: inherit; cursor: pointer; }
+.cake-customer-session button:hover:not(:disabled) { border-color: var(--cake-color-primary); background: var(--cake-color-primary-soft); }
+.cake-customer-session button:disabled { opacity: .6; cursor: not-allowed; }
+.cake-role-shell .admin-session button, .cake-customer-session button { border-color: var(--cake-color-control-border); }
+.cake-role-shell .admin-session { flex-wrap: wrap; }
+.cake-role-shell .admin-main { width: 100%; }
+.cake-layout-content { width: 100%; }
+.customer-shell .admin-main { max-width: var(--cake-content-max); }
+.customer-shell .brand-mark { background: var(--cake-color-brand); }
+.customer-shell .admin-badge { color: var(--cake-color-primary); background: var(--cake-color-primary-soft); }
+.cake-login-link { color: var(--cake-color-primary); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.cake-page-heading { flex-wrap: wrap; }
+.cake-page-heading > div { min-width: 0; }
+.cake-page-heading h1, .cake-page-heading p { overflow-wrap: anywhere; }
+.cake-page-heading .eyebrow { margin: 0; color: var(--cake-color-text-muted); }
+.cake-page-actions { display: flex; flex-wrap: wrap; gap: var(--cake-space-2); }
+.cake-skip-link { position: absolute; top: -100px; left: 16px; padding: 12px 16px; z-index: var(--cake-z-toast); background: var(--cake-color-surface); color: var(--cake-color-primary); border: 2px solid currentColor; border-radius: var(--cake-radius-sm); }
+.cake-skip-link:focus { top: 12px; }
+.cake-signout-error { margin: 0; padding: 12px 32px; background: var(--cake-color-danger-soft); color: var(--cake-color-danger); font-size: var(--cake-font-size-md); overflow-wrap: anywhere; }
+.cake-button.el-button { min-height: var(--cake-control-height); height: auto; padding: 8px 16px; border: 1px solid var(--el-button-border-color); border-radius: var(--cake-radius-sm); background: var(--el-button-bg-color); color: var(--el-button-text-color); font: inherit; font-size: var(--cake-font-size-md); line-height: 1.4; white-space: normal; }
+.cake-button.el-button + .cake-button.el-button { margin-left: 0; }
+.cake-button.el-button.cake-button--default { --el-button-border-color: var(--cake-color-control-border); --el-button-hover-border-color: var(--cake-color-primary); }
+.cake-button.el-button:not(.cake-button--default) { --el-button-hover-bg-color: color-mix(in srgb, var(--el-button-bg-color) 90%, black); --el-button-hover-border-color: var(--el-button-hover-bg-color); --el-button-hover-text-color: #fff; }
+.cake-button.el-button:hover:not(:disabled) { background: var(--el-button-hover-bg-color); border-color: var(--el-button-hover-border-color); color: var(--el-button-hover-text-color); }
+.cake-button.el-button.is-disabled { opacity: .6; cursor: not-allowed; }
+.cake-card.el-card { min-width: 0; border-color: var(--cake-color-border-soft); border-radius: var(--cake-radius-lg); background: var(--cake-color-surface); color: var(--cake-color-text); }
+.cake-card-title { margin: 0; font-size: var(--cake-font-size-xl); overflow-wrap: anywhere; }
+.cake-form { display: grid; gap: var(--cake-space-4); }
+.cake-form-actions, .cake-state-actions { display: flex; flex-wrap: wrap; gap: var(--cake-space-3); }
+.cake-field { min-width: 0; }
+.cake-field-label { display: block; margin-bottom: var(--cake-space-2); color: var(--cake-color-text-muted); font-size: var(--cake-font-size-sm); line-height: 1.5; overflow-wrap: anywhere; }
+.cake-field-hint { margin: var(--cake-space-2) 0 0; color: var(--cake-color-text-muted); font-size: var(--cake-font-size-xs); line-height: var(--cake-line-height); overflow-wrap: anywhere; }
+.cake-field .cake-field-errors { color: var(--cake-color-danger); }
+.cake-input { --el-input-border-color: var(--cake-color-control-border); --el-input-hover-border-color: var(--cake-color-control-border); --el-input-focus-border-color: var(--cake-color-focus); }
+.cake-select { --el-border-color: var(--cake-color-control-border); --el-border-color-hover: var(--cake-color-control-border); }
+.cake-input .el-input__wrapper, .cake-select .el-select__wrapper { min-height: var(--cake-control-height); border-radius: var(--cake-radius-sm); background: var(--cake-color-surface); box-shadow: 0 0 0 1px var(--cake-color-control-border) inset; }
+.cake-input .el-input__inner, .cake-select .el-select__input { min-height: 0; padding: 0; border: 0; background: transparent; color: var(--cake-color-text); font-size: var(--cake-font-size-md); }
+.cake-input .el-input__inner { height: calc(var(--cake-control-height) - 2px); }
+.cake-field .cake-select { width: 100%; }
+.cake-field[data-invalid="true"] :is(.el-input__wrapper, .el-select__wrapper) { box-shadow: 0 0 0 1px var(--cake-color-danger) inset; }
+.cake-field :is(.el-input__wrapper.is-focus, .el-select__wrapper.is-focused) { box-shadow: 0 0 0 2px var(--cake-color-focus) inset; }
+.cake-table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; font-size: var(--cake-font-size-md); color: var(--cake-color-text); }
+.cake-table th { padding: var(--cake-space-4); background: var(--cake-color-surface-soft); color: var(--cake-color-text-muted); font-weight: var(--cake-font-weight-medium); }
+.cake-table td { padding: var(--cake-space-4); vertical-align: top; border-top: 1px solid var(--cake-color-border-soft); line-height: var(--cake-line-height); overflow-wrap: anywhere; max-width: 360px; }
+.cake-table td :is(p, h3) { margin: 0 0 var(--cake-space-2); }
+.cake-status-tag.el-tag { max-width: 100%; height: auto; min-height: 26px; padding: 4px 10px; border: 0; border-radius: var(--cake-radius-pill); font-size: var(--cake-font-size-xs); line-height: 1.4; white-space: normal; }
+.cake-status-tag--neutral.el-tag { color: var(--cake-color-text-muted); background: #eef1f5; }
+.cake-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--cake-space-3); min-height: 160px; padding: var(--cake-space-6); text-align: center; color: var(--cake-color-text-muted); overflow-wrap: anywhere; }
+.cake-state p { margin: 0; }
+.cake-state-title { color: var(--cake-color-text); font-size: var(--cake-font-size-lg); font-weight: var(--cake-font-weight-medium); }
+.cake-state-description { max-width: 560px; font-size: var(--cake-font-size-sm); line-height: var(--cake-line-height); }
+.cake-state-mark { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid var(--cake-color-border); border-radius: 50%; font-size: var(--cake-font-size-xl); }
+.cake-error-state .cake-state-mark { color: var(--cake-color-danger); background: var(--cake-color-danger-soft); border-color: currentColor; }
+.cake-loading-indicator { width: 24px; height: 24px; border: 3px solid var(--cake-color-border-soft); border-top-color: var(--cake-color-primary); border-radius: 50%; animation: cake-spin 1s linear infinite; }
+@keyframes cake-spin { to { transform: rotate(360deg); } }
+.cake-overlay.admin-overlay { z-index: var(--cake-z-overlay); background: var(--cake-color-overlay); }
+.cake-dialog.admin-dialog { position: relative; z-index: var(--cake-z-dialog); color: var(--cake-color-text); background: var(--cake-color-surface); border-radius: var(--cake-radius-lg); box-shadow: var(--cake-shadow-lg); }
+.cake-dialog.admin-dialog button, .cake-pagination.admin-pagination :is(button, select) { border-color: var(--cake-color-control-border); }
+.cake-dialog.admin-dialog .primary-button { background: var(--cake-color-primary); border-color: var(--cake-color-primary); color: #fff; }
+.cake-dialog.admin-dialog button.primary-button:hover:not(:disabled) { background: var(--cake-color-primary-hover); border-color: var(--cake-color-primary-hover); color: #fff; }
+.cake-amount { color: var(--cake-color-primary); font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: var(--cake-font-weight-medium); }
+.cake-timeline { margin: 0; padding: 0; list-style: none; }
+.cake-timeline li { position: relative; margin-left: 8px; padding: 0 0 20px 24px; border-left: 2px solid var(--cake-color-border); overflow-wrap: anywhere; }
+.cake-timeline li::before { content: ''; position: absolute; top: 4px; left: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--cake-color-primary); border: 2px solid var(--cake-color-surface); }
+.cake-timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.cake-timeline-time { display: block; color: var(--cake-color-text-muted); font-size: var(--cake-font-size-xs); }
+.cake-product-summary { display: flex; gap: var(--cake-space-3); align-items: center; min-width: 0; }
+.cake-product-summary .product-image { width: 64px; height: 64px; flex: 0 0 64px; border-radius: var(--cake-radius-sm); }
+.cake-product-copy { min-width: 0; overflow-wrap: anywhere; }
+.cake-product-copy p, .cake-product-copy h3 { margin: 0 0 4px; }
+.cake-product-soldout { color: var(--cake-color-danger); font-weight: var(--cake-font-weight-medium); }
+.cake-merchant-card, .cake-stat-card, .cake-chart { min-width: 0; border: var(--cake-border-width) solid var(--cake-color-border-soft); border-radius: var(--cake-radius-lg); background: var(--cake-color-surface); color: var(--cake-color-text); box-shadow: var(--cake-shadow-sm); overflow-wrap: anywhere; }
+.cake-chart { margin: 0; padding: var(--cake-space-5); }
+.cake-chart figcaption { font-size: var(--cake-font-size-lg); font-weight: var(--cake-font-weight-medium); }
+.cake-merchant-card dl { margin: 16px 0 0; font-size: var(--cake-font-size-sm); }
+.cake-merchant-card dl > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.cake-merchant-card dt { color: var(--cake-color-text-muted); }
+.cake-merchant-card dd { margin: 0; overflow-wrap: anywhere; }
+.cake-merchant-card :is(h2, h3), .cake-stat-card :is(h2, h3), .cake-chart :is(h2, h3) { margin: 0 0 12px; }
+.cake-merchant-card p, .cake-stat-card p { margin: 6px 0; }
+.cake-stat-value { margin: 8px 0; font-size: var(--cake-font-size-2xl); font-weight: var(--cake-font-weight-bold); font-variant-numeric: tabular-nums; }
+.cake-statistics-range { display: grid; gap: var(--cake-space-3); }
+.cake-range-controls { display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--cake-space-3); }
+.cake-range-controls > * { min-width: 0; }
+.cake-range-controls > .cake-field { flex: 1 1 180px; min-width: min(180px, 100%); }
+.cake-range-controls label { display: grid; gap: var(--cake-space-2); font-size: var(--cake-font-size-sm); color: var(--cake-color-text-muted); }
+.cake-range-controls input { width: 100%; min-height: var(--cake-control-height); padding: 8px 12px; border: 1px solid var(--cake-color-border); border-radius: var(--cake-radius-sm); color: var(--cake-color-text); background: var(--cake-color-surface); font: inherit; }
+.cake-chart-surface { width: 100%; height: 240px; min-width: 0; }
+.cake-chart-summary { margin: 12px 0 0; color: var(--cake-color-text-muted); line-height: var(--cake-line-height); font-size: var(--cake-font-size-sm); }
+.cake-component-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--cake-space-5); }
+.cake-table-scroll, .table-scroll { overscroll-behavior-inline: contain; scrollbar-gutter: stable; }
+.cake-table-scroll { width: 100%; overflow-x: auto; }
+.cake-table-scroll:focus-visible, .table-scroll:focus-visible { outline-offset: -3px; }
+/* CSS 变量不能用于媒体查询条件；此处常量与 tokens.css 的断点值保持一致。 */
+@media (max-width: 1100px) {
+  .cake-session-name { max-width: 160px; }
+}
+@media (max-width: 900px) {
+  .cake-component-grid { gap: var(--cake-space-4); }
+}
+@media (max-width: 700px) {
+  .cake-role-shell .admin-header { gap: 12px; }
+  .cake-role-shell .admin-session { width: 100%; gap: 12px; }
+  .cake-role-shell .cake-nav-toggle { display: inline-flex; align-items: center; min-height: var(--cake-control-height); }
+  .cake-role-shell .admin-sidebar { display: none; }
+  .cake-role-shell .admin-sidebar.is-open { display: block; }
+  .cake-role-shell .admin-sidebar nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cake-role-shell .admin-sidebar a { flex: 1 1 120px; }
+  .cake-session-name { max-width: none; flex: 1; }
+  .cake-customer-session { padding: 8px 16px; }
+  .cake-customer-session button { min-height: 44px; }
+  .cake-signout-error { padding: 12px 16px; }
+}
+@media (max-width: 600px) {
+  .cake-range-controls { align-items: stretch; }
+  .cake-range-controls > * { width: 100%; }
+  .cake-range-controls > .cake-field { flex-basis: 100%; min-width: 0; }
+  .cake-page-actions { width: 100%; }
+  .cake-chart, .cake-merchant-card .el-card__body, .cake-stat-card .el-card__body { padding: var(--cake-space-4); }
+  .cake-button.el-button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

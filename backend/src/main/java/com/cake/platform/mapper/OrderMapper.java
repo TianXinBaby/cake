@@ -175,6 +175,28 @@ public interface OrderMapper {
             + " AND o.merchant_id=#{merchantId,jdbcType=DECIMAL}")
     OrderRecord merchantOrder(@Param("id") BigInteger id, @Param("merchantId") BigInteger merchantId);
 
+    String ADMIN_ORDER_FILTER = " WHERE 1=1"
+            + "<if test='merchantId != null'> AND o.merchant_id=#{merchantId,jdbcType=DECIMAL}</if>"
+            + "<if test='userId != null'> AND o.user_id=#{userId,jdbcType=DECIMAL}</if>"
+            + "<if test='q.orderNo != null'> AND o.order_no=#{q.orderNo}</if>"
+            + "<if test='q.status != null'> AND o.status=#{q.status}</if>"
+            + "<if test='q.orderType != null'> AND o.order_type=#{q.orderType}</if>"
+            + "<if test='q.startTime != null'> AND o.create_time &gt;= #{q.startTime}</if>"
+            + "<if test='q.endTime != null'> AND o.create_time &lt; #{q.endTime}</if>";
+
+    @Select("<script>SELECT " + ORDER_COLUMNS + ORDER_JOIN + ADMIN_ORDER_FILTER
+            + " ORDER BY o.create_time DESC,o.id DESC LIMIT #{q.size} OFFSET #{offset}</script>")
+    List<OrderRecord> adminOrders(@Param("merchantId") BigInteger merchantId,
+            @Param("userId") BigInteger userId, @Param("q") OrderRequests.OrderQuery query,
+            @Param("offset") long offset);
+
+    @Select("<script>SELECT COUNT(*) FROM cake_order o" + ADMIN_ORDER_FILTER + "</script>")
+    long adminOrderCount(@Param("merchantId") BigInteger merchantId,
+            @Param("userId") BigInteger userId, @Param("q") OrderRequests.OrderQuery query);
+
+    @Select("SELECT " + ORDER_COLUMNS + ORDER_JOIN + " WHERE o.id=#{id,jdbcType=DECIMAL}")
+    OrderRecord adminOrder(@Param("id") BigInteger id);
+
     @Select("SELECT id,merchant_id,status,order_type FROM cake_order WHERE id=#{id,jdbcType=DECIMAL}"
             + " AND merchant_id=#{merchantId,jdbcType=DECIMAL} FOR UPDATE")
     MerchantOrderLockRecord lockOrderForMerchant(@Param("id") BigInteger id,
