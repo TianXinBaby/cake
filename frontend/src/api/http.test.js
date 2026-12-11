@@ -35,6 +35,40 @@ afterEach(() => {
 })
 
 describe('Axios 唯一请求实例', () => {
+  it('静默轮询失败不弹全局消息，但40102仍清除发起请求的失效会话', async () => {
+    const store = useAuthStore()
+    store.saveLogin({ token: 'polling-token', tokenType: 'Bearer', user: { id: '2', role: 'MERCHANT' } })
+    rejectHttp({ code: 40102, msg: '登录已失效，请重新登录', data: null }, 401)
+    await expect(http.get('/merchant/orders', { silentError: true })).rejects.toMatchObject({ code: 40102 })
+    expect(store.isAuthenticated).toBe(false)
+    expect(messageSpy).not.toHaveBeenCalled()
+  })
+
+  it('主动取消读取不发系统异常消息', async () => {
+    const controller = new AbortController()
+    controller.abort()
+    await expect(http.get('/merchant/orders', { signal: controller.signal })).rejects.toMatchObject({ code: 'ERR_CANCELED' })
+    expect(messageSpy).not.toHaveBeenCalled()
+  })
+
+  it('后端40301已禁用账号停止当前会话，旧账号迟到拒绝不能清除新登录', async () => {
+    const store = useAuthStore()
+    const login = (token) => store.saveLogin({ token, tokenType: 'Bearer', user: { id: '2', role: 'MERCHANT', status: 1 } })
+    login('disabled-session')
+    rejectHttp({ code: 40301, msg: '账号已被禁用，请联系管理员', data: null }, 403)
+    await expect(http.get('/merchant/orders', { silentError: true })).rejects.toMatchObject({ code: 40301 })
+    expect(store.isAuthenticated).toBe(false)
+    login('old-session')
+    let rejectOld
+    http.defaults.adapter = (config) => new Promise((resolve, reject) => { rejectOld = () => reject(new AxiosError('private', 'ERR_BAD_RESPONSE', config, null, {
+      config, headers: {}, status: 403, data: { code: 40301, msg: '账号已被禁用，请联系管理员', data: null },
+    })) })
+    const pending = http.get('/merchant/orders', { silentError: true })
+    await vi.waitFor(() => expect(rejectOld).toBeTypeOf('function'))
+    login('new-session'); rejectOld()
+    await expect(pending).rejects.toMatchObject({ code: 40301 })
+    expect(store.token).toBe('new-session'); expect(messageSpy).not.toHaveBeenCalled()
+  })
   it('统一 /api、超时和默认非 2xx 拒绝规则，不注入 JWT', async () => {
     const adapter = vi.fn(async (config) => ({
       data: { code: 200, msg: 'success', data: null },

@@ -38,6 +38,17 @@ describe('商家订单 API-07/27/41/28/08', () => {
     expect(config().params).toEqual({})
   })
 
+  it('轮询沿用请求实例且显式传递取消信号和静默选项，不改变业务参数', async () => {
+    const controller = new AbortController()
+    await listMerchantOrders({ page: 1, size: 100, status: 7, merchantId: '99' }, { signal: controller.signal, silentError: true })
+    expect(config().signal).toBe(controller.signal)
+    expect(config().silentError).toBe(true)
+    expect(config().params).toEqual({ page: 1, size: 100, status: 7 })
+    adapter.mockClear()
+    await getMerchantOrder(id, { signal: controller.signal, silentError: true })
+    expect(config()).toMatchObject({ signal: controller.signal, silentError: true, url: `/merchant/orders/${id}` })
+  })
+
   it('详情保持完整大整数ID，编码路径且不发送请求体', async () => {
     const result = await getMerchantOrder(id)
     expect(config()).toMatchObject({ method: 'get', url: `/merchant/orders/${id}` })

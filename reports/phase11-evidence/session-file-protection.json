@@ -1,0 +1,948 @@
+{
+  "date": "2026-12-11 Asia/Shanghai",
+  "branch": "lihaideyonghu-dev",
+  "head": "968c87b0f1283ac2cf5b9e5dd833bf45d73ac7ff",
+  "baselineFiles": 461,
+  "unchangedCount": 445,
+  "changedCount": 16,
+  "missingCount": 0,
+  "newFilesCount": 101,
+  "changed": [
+    {
+      "path": "docs/plan/PHASE_PLAN.md",
+      "before": "14BDFF4BFF837893016DC5C5315BAEB4D603098C6A6EB15DCA7BD2DBAB3980C4",
+      "after": "CFC71A899ED3D9574094111616D6B50CFCB5FD7C812A72421F2E02CC3767A877"
+    },
+    {
+      "path": "docs/requirements/TRACEABILITY_MATRIX.md",
+      "before": "D31DB9834AA2E0F6C7E93CDE0E881A78A5B9279FF5825D00D04596A1FBF2C725",
+      "after": "D11E1C5924B61411592031E4E43AD0A9D07D058403715BC086AC6717DB28B93A"
+    },
+    {
+      "path": "frontend/src/api/http.js",
+      "before": "580DCAC5C7BE6C4F12529EB3BC76E93F62DF67D075E1CADE7E8F14B4C75CFA20",
+      "after": "5DDC9F209ECAB0B7ED912459262B56DFF0A7EE46CE837B980F5109596A951D53"
+    },
+    {
+      "path": "frontend/src/api/http.test.js",
+      "before": "6297FF3AE1E69827A373F8F932A9AF8E79B860ABAE09D984D1706744F2C0CD40",
+      "after": "AAD49FAC929EF0F99665A3D329996AAC18507CE4929DA87C338FE11FF1FB298E"
+    },
+    {
+      "path": "frontend/src/api/orders.js",
+      "before": "DF06208D3221C3F452A4F6A3D72C95FDE49F822CE5D0D83298C8870EBBEF6E93",
+      "after": "370BE80D54BCBA70672F094EE036C38D0156CB996736876B71C5C185DF74CF62"
+    },
+    {
+      "path": "frontend/src/api/orders.test.js",
+      "before": "B2E84B3159F339A024FCA8A539C580D5F97EC4EBAC39BE08BAD018FD11346ED9",
+      "after": "0D9FC1340AF677B0ECC289FD97A3547D7D1821C91F5F42E5F2905232E2A85771"
+    },
+    {
+      "path": "frontend/src/application.test.js",
+      "before": "68E7536A7A8500A50A4157E17CB8E5BD5FF4D2F78E23207635895C45BF974205",
+      "after": "5089D83B00809FFA66B8FAC14B6386F5CDCC399C43A77D0359004B8B6B926920"
+    },
+    {
+      "path": "frontend/src/merchant/merchantCatalog.test.js",
+      "before": "54AB61BAE70ACEBF80294DBF0863339E6823944BE378B49DF1F199F073049CE8",
+      "after": "AB98BCE61360048F8B5E6424C03075372BD48E9816B97771795754C956D34DED"
+    },
+    {
+      "path": "frontend/src/merchant/merchantOrders.test.js",
+      "before": "2A80190CF71DB38F7B7C9A221684D583C9B6D1C13A38AFBEBBB829A92F594A81",
+      "after": "B864F37FF99C1F2E0D7FC82F2D4BB5D9899F9A28F11C13A8F0B26C82B19F71AC"
+    },
+    {
+      "path": "frontend/src/merchant/merchantStatistics.test.js",
+      "before": "596A07EDFDA538ED9B47A0C3F1AA486D63AC3C67753D20BF1A2EC362528AACC9",
+      "after": "0D6ABB01BD17F34FBDCEB4B0CB1A5ADFB23D7614AFCE857F208756DA385B65A3"
+    },
+    {
+      "path": "frontend/src/views/merchant/CategoriesView.vue",
+      "before": "5042A693183A69460372119A65C7EB49255804E75E39E863ED7A77BECFCEC1B4",
+      "after": "86D86D74DE68F8D68AD4134DD8B9AB3EA5D9400818704CFC8FEF55DA1B217EAF"
+    },
+    {
+      "path": "frontend/src/views/merchant/DashboardView.vue",
+      "before": "C7BACD349601488E22F13DEEE4426A20155C113C3A5474C8C92ED6258CF17501",
+      "after": "592E8DC0B38C3D49FA30CD8D5C4A342E41CB907F6A4B19B845D3F2B9893622F5"
+    },
+    {
+      "path": "frontend/src/views/merchant/OrdersView.vue",
+      "before": "AD2C91EDE30E74B25AB23572611EBFD8C003E707CAC131F826081E8E48337EC2",
+      "after": "178815C47672B1FAD2AF7234D98A738AF654E273B80EA0BEA253EA7262146022"
+    },
+    {
+      "path": "frontend/src/views/merchant/ProductsView.vue",
+      "before": "4A3F0C1774431E1EDAD9A2CFB9601F70295AFC14F47F80E1A1B98DE1F7C23E30",
+      "after": "84213AE83CAECBF3FFBBF79CFCA7BF18C8E81D8AE2F4BF961CBBD305266A5924"
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "before": "4B176840603C25DF709BBC9988F6D0E98D7AB6061F8520F9FCB0CB2EBF395F6B",
+      "after": "43F698AA436CEE468EB043AD3B48B92645981BDF4924A1F988A71AFBC48DA78B"
+    },
+    {
+      "path": "TODO.md",
+      "before": "2B4A417A30395EBAA8230F7D1DD899190FFBAAD874BFF79A995157798171715F",
+      "after": "697EB66CB36574279401577AB0C800495E3B8DB32C64A1A51C916EE1C9B7C713"
+    }
+  ],
+  "missing": [],
+  "newFiles": [
+    {
+      "path": "frontend/src/merchant/orderMonitor.js",
+      "sha256": "F540395A83D9DC203C850000D2426DEEEB406B734C9F0FEC5319466CB4521078"
+    },
+    {
+      "path": "frontend/src/merchant/orderMonitor.test.js",
+      "sha256": "710BE18D313E8EF1C6901778E5987776FE5872B224B064A1D4B8007B64F2B0D2"
+    },
+    {
+      "path": "frontend/src/merchant/orderRefresh.test.js",
+      "sha256": "72652EB3DB4C159F3441647DA09E731FB2741C4570FCABDA6F11567B51460DF5"
+    },
+    {
+      "path": "frontend/src/merchant/orderSound.js",
+      "sha256": "F9584B8C7CF8D2CF81EEB58F01E7AA5A3FEFD66C2E6E3B44E44BB3F7DF2104C8"
+    },
+    {
+      "path": "frontend/src/merchant/orderSound.test.js",
+      "sha256": "E89F7E3639BBE3343BB425383E453CD1244C2B7ADE9059BAF24BE286DF32E926"
+    },
+    {
+      "path": "frontend/src/merchant/session-phase11-browser.mjs",
+      "sha256": "6869A0F02D70D443489D715D657E179B54C126A92915309D339790901E20676A"
+    },
+    {
+      "path": "frontend/src/merchant/session-phase11-preview.html",
+      "sha256": "48F9CC721E48BA7D3B804D360C52FB2AF490F3EBF2459B8AE90D664C099999C9"
+    },
+    {
+      "path": "frontend/src/merchant/session-phase11-preview.js",
+      "sha256": "119C0A28E41D733EF6306D89740870AEA2BC806F38A384735B99F2E58F776757"
+    },
+    {
+      "path": "reports/PHASE_11_REPORT.md",
+      "sha256": "32E02ECC5448537C6D4CCA4E4D5348BE0881F446FB1F421A2ADC4F85E8687DF7"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/README.md",
+      "sha256": "6C0D1E20CDC021C1B8B9700290AC6EBFC2AB31F766A73231F42CAF192FABD0F4"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/attempt-2-chrome-checks.json",
+      "sha256": "A52F1117D9DF8EE78A4FEA482E47C2CD198676A704DAE6DAE2C86DBDC54A1E3E"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/attempt-2-edge-checks.json",
+      "sha256": "E1322199BAE69FE91ECE60571A8B796F67295EDB243742A565846DAEA24DDDE7"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/attempt-3-chrome-checks.json",
+      "sha256": "3A8012608F7D1245774BF2C4914F233DBA74DFE98A7DF52B330F99C0D16BAA5C"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/attempt-3-edge-checks.json",
+      "sha256": "FCA55A8B4314DAC8280E25813939B838D45FECD5D46E485C5B4A34BF419CA182"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-category-constraint.png",
+      "sha256": "A0CCD0A99CC1EAB8EE825F98EA56AC2296424B1EFD16C5E43FB29D03799A2970"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-category-create-1366.png",
+      "sha256": "A26A68AEC06C24EEFD1AFBBEDD7E7C79174C36FD5904EB3D93BBD03B97252D55"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-category-create-390.png",
+      "sha256": "BA6BA546297CAAE42220380A99572814097FEA48C104BC83D54D295D17F82B67"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-checks.json",
+      "sha256": "8E29B1A9920779B4F809538538CBB59B9F5209CB4D93F87049185E15B858A3B2"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-contact-sheet.png",
+      "sha256": "52D36CFE1BE7170612EEF1880ABD27415BB8FAA9461ED37AB5E3767564D61421"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-delivery-completed.png",
+      "sha256": "1E7E1F5E3E08027C37D1822F49EDD331E046DF5F50AF4273E2A0B1A58FA7B569"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-failure-restore-failure.png",
+      "sha256": "CB082B36F9D24E7E13DCB81CA53CB29A29CD1E617966185854F4CAA011F0D024"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-order-reject-1366.png",
+      "sha256": "2DEBBE6EE41AE86B468A300CDE3BB1A32902E07AB580B4272352C79D5952F059"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-order-reject-390.png",
+      "sha256": "543A6CE4A5DD5818EBF50FF06907670429BCDE3DDB7A806E336050C06D0B757A"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-pickup-1366.png",
+      "sha256": "AE35B343D0D9DE002699CAECEF11E4A873EC8CC560F1386E1B37506D75FCFEBD"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-pickup-390.png",
+      "sha256": "718A77712D7486667382B2920A36A9321DCF5A04346439CBBA801A7C9D7213EA"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-product-create-1366.png",
+      "sha256": "5215B47DA39437430C787E98A4111643EE53E86E07C9F4B622FE7E284DCCF696"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-product-create-390.png",
+      "sha256": "36372535D168515B13818717452D0B6B95F583D5618DC3B84B9E79A3C00EE4C4"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-product-edit-1366.png",
+      "sha256": "CEEDB2B7A6FD63C2B061F9FB60FB4EDD375644B7C7C8629E985EA22D33BB5163"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-product-edit-390.png",
+      "sha256": "59C7D32EE3D7B02779224C2B01C90C6F09DD80FFE726E4BECAE5E5CACC1E4A52"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-realtime-cross-page.png",
+      "sha256": "6281C2AE667279B70EE4C45D4BB5BF0E3474BD8DE1FEE65219EACB2E9A00CB8C"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-realtime-draft-preserved.png",
+      "sha256": "609C56C325A11ADBF0E4171F66E860DAEC9D6C1C2EF9DFF1FFC296C0A0A8B7A0"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-realtime-mobile-audio-denied.png",
+      "sha256": "81D6386C85605C59A96A20999C5A99D796E544647A664DFDF20CA86C80655F5E"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-realtime-network-failure.png",
+      "sha256": "281D386A58E5474ED256DE0462FB6F30B02D772D0E5D6DD73ECB7187DFD48D1C"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-realtime-notices.png",
+      "sha256": "0C7F75D490A1CC6794DD61CDEEEDF94BD05AF4A3BDE24CE58EB56B5B2C1F97B3"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-realtime-summary-canceled.png",
+      "sha256": "3D0773B1D01975EDEFE413E4E5B99258972D971154243E992CE73C14779043C5"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-restore-failure.png",
+      "sha256": "8CA1A1ED2C286926C55F2FE3B89D6E7A1B7166E8DD21D40238BE535B6A557E93"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-statistics-empty.png",
+      "sha256": "054F61D882E3CAFFA952D7997E79A00A6A063A90245805DD388C1A0BAB540900"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-statistics-error.png",
+      "sha256": "0881DADCB029EEECBC824B3A336F12A91FC2D1404CAD581A5F854A165EAD9100"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-statistics-month.png",
+      "sha256": "ABE44ED685B716A3BDD7A745D0BA5F0F200835F53AD9CD249C5D04B646641E13"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-stock-1366.png",
+      "sha256": "70CB1DF850813C02C45180A8E45A50CEF0D8E22B4847E7141C95DF5930628307"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-stock-390.png",
+      "sha256": "76D3C47080A69FC79E5FEEE8800930158B9F61309BC16A522A8C6673D5509C50"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-stock-conflict.png",
+      "sha256": "3AFD1840881D9204A2620F7F7BB717C98E73A0236F36A432AF01A55F077B0B82"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui04-1366.png",
+      "sha256": "63DC9A41E5FF2EFEE51FA7E5EEFB03E7CA43FE758925C1709BA6CF0DFE507DAC"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui04-1920.png",
+      "sha256": "D51DFAF5958C474D42AD4C3E55137309D1192D4B422952B9166FE7B7F94BD20C"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui04-390.png",
+      "sha256": "0D0038135B9D8C04830A7BA373DC2E378AC427F748430A223B8E673B0141C57E"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui05-1366.png",
+      "sha256": "6947CC7DA2046902F2D60623C67F6C853C52381F21B09356E37002D271D1B3D9"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui05-1920.png",
+      "sha256": "BA96399C58690CCF2E089C5B7A877C440D514DDA3CCD1037C5E5C871040F11DF"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui05-390.png",
+      "sha256": "A430C6F0F3D82A4BC50EA18DD7BB220C8B113AFC9CE163E2E18FFD23EB98A4CD"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui06-1366.png",
+      "sha256": "964E4B9DF1F3E74E205EB3FD11F437FB95A5612B9957D5C7B574D277B8524AB0"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui06-1920.png",
+      "sha256": "82272917273E07165E839F860E3937B350AFFB2EE234247394B2C994F2322873"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui06-390.png",
+      "sha256": "6B250F72DF2AC2201DC5172EA9ABDAEBFE4E096BA173B166BA7028A532354E4B"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui11-1366.png",
+      "sha256": "FD49D8C0A2364BCF313E37C2CA10AE0542A10DA708E81B85CADF97FA8E63ADB4"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui11-1920.png",
+      "sha256": "844DB5538A150B3AF487148F85893B74DA977D0D400D62FF810C5CDCD426E66C"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/chrome-ui11-390.png",
+      "sha256": "2AF335988E9228CE67F0E2699FB9633B2B0A261E83A4CCB75C4C88C59FB73DE4"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-category-constraint.png",
+      "sha256": "A0CCD0A99CC1EAB8EE825F98EA56AC2296424B1EFD16C5E43FB29D03799A2970"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-category-create-1366.png",
+      "sha256": "A26A68AEC06C24EEFD1AFBBEDD7E7C79174C36FD5904EB3D93BBD03B97252D55"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-category-create-390.png",
+      "sha256": "BA6BA546297CAAE42220380A99572814097FEA48C104BC83D54D295D17F82B67"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-checks.json",
+      "sha256": "81D1B3A3E8E6F1CBA90247A784D2F52C051A65815FCB57F67CFDFE9A7BD3E878"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-contact-sheet.png",
+      "sha256": "989F48C0D8537EF7EE638007FD6F0CDA94955313CD1FE2B1FB1ACD9C5CC64E97"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-delivery-completed.png",
+      "sha256": "371B9356EED86B005F3ED98F037EFBECB4536E331FFD345F5A89481A4C9276FB"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-failure-real-time-pause-visibility-network-and-cleanup.png",
+      "sha256": "58D7264913F41DC2517BF4F548562256AA0FE5D80E4E1C0F5431CD0770A9D3DE"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-failure-restore-failure.png",
+      "sha256": "BB93C42B76725C966E52C456764E9350EDFFB4B0801EF8C269EFE6C00A47F6DC"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-order-reject-1366.png",
+      "sha256": "A415DC2154E07D03A72E01A8A715873C8D120050174AA984E88E4EA2FF2C5ACB"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-order-reject-390.png",
+      "sha256": "7F95E7CCD94B08FD9F25C638FF531F3EE69DD71375FFF390F57A9AD0213ABE56"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-pickup-1366.png",
+      "sha256": "C36D0893D0DE37D358A013B449EA4154C229AE393E25B142D2D3F57F7208904A"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-pickup-390.png",
+      "sha256": "1F54E171DE5B1A6123D8E43D5F444ED43A808569F5B193303037B5052CB241EF"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-product-create-1366.png",
+      "sha256": "5215B47DA39437430C787E98A4111643EE53E86E07C9F4B622FE7E284DCCF696"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-product-create-390.png",
+      "sha256": "D13A708FE85B3FAAB507501A23B464D544FAC8DD97699D986113A8DC4E0A79AD"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-product-edit-1366.png",
+      "sha256": "CEEDB2B7A6FD63C2B061F9FB60FB4EDD375644B7C7C8629E985EA22D33BB5163"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-product-edit-390.png",
+      "sha256": "A9DE63248DBF964A1886321BEBE3323BD3499B23EAB71279E47FA5E617E6955F"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-realtime-cross-page.png",
+      "sha256": "FF3EFD8DB38A2DB15CB0A61B35AA41316C8C0DDAB658897369CCA5FCDB4E7597"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-realtime-draft-preserved.png",
+      "sha256": "B198323EE0533738071C8EAD64B6D220D306C8D4E9B927F6D507B85BFFD95239"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-realtime-mobile-audio-denied.png",
+      "sha256": "8F1C0E946FDDBE8F207B0073775CAED13A5187DEFAB614B829F3D38BFA2A470A"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-realtime-network-failure.png",
+      "sha256": "6DE63842A369159E2B609F7E2223F24F72B0FC1755B403219F6201AC92E8364B"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-realtime-notices.png",
+      "sha256": "DB207CE7C03BBC43C9E2934E8D2BFC6A96F5E098A0A17FF8C9CE0BAB6C778D54"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-realtime-summary-canceled.png",
+      "sha256": "84C9136855487825801F3D348DA2E34E29CFDD769F01C8788031C586CCCD4DB9"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-restore-failure.png",
+      "sha256": "F9625BD75F803B2CB64CEDAEE4BA3952076A8C1E9FC58FEE86D1EA77FF1466F3"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-statistics-empty.png",
+      "sha256": "9776CD7977519E0810A4F5A2F680ED6FF632887A5019250BDB0072A705978A67"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-statistics-error.png",
+      "sha256": "C92E24BE10D8C6010DE302E46A2E8A397571F35F657032DEB56D03BC2CFDD8EF"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-statistics-month.png",
+      "sha256": "A2491EA69F343D25366CF517651D069D226E52D7E6F4AAFFC4B4FCFC4D3309A0"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-stock-1366.png",
+      "sha256": "E734208CE4C63F6F2D1BD248E59C2D7E7E4E74660256FBFD868350B6915DCED4"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-stock-390.png",
+      "sha256": "966CB03666B6464F6B83A7EEB54CDCC8D6FEADD31F4F58F9A7B82A754934E5FC"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-stock-conflict.png",
+      "sha256": "3AFD1840881D9204A2620F7F7BB717C98E73A0236F36A432AF01A55F077B0B82"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui04-1366.png",
+      "sha256": "63DC9A41E5FF2EFEE51FA7E5EEFB03E7CA43FE758925C1709BA6CF0DFE507DAC"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui04-1920.png",
+      "sha256": "D51DFAF5958C474D42AD4C3E55137309D1192D4B422952B9166FE7B7F94BD20C"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui04-390.png",
+      "sha256": "C5202BB5F14A4C878CBF7C6AD9D9391C0D18ACBBCE1CD70F0E5ED51B2A17E673"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui05-1366.png",
+      "sha256": "4519A1A6FE6C4A8ED190BE30D9890600B2AD2729A695AEC032B1344A53311FE9"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui05-1920.png",
+      "sha256": "5AAB25B24BBB62D424D3635B250CA6790EDDBADCB7346188AD8D327B366B0E2F"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui05-390.png",
+      "sha256": "072E2AEE8663AE7B68E3CF916EFD9A3F96E0E43249B6230B7C54D246D7E4D569"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui06-1366.png",
+      "sha256": "66CAC3445DFAE1B8C8DCCCB12E0F5ADFF3FF7822EE632EA05073D4D3F79095CB"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui06-1920.png",
+      "sha256": "59E520CC084FA4AA54B44CD884A13448BBC523D88FC9C64C7974160D06393F19"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui06-390.png",
+      "sha256": "D0B34F409A1D295E531F15CB3FE96AEBE8ECE3DFFB2366F67C342FFC39E321C6"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui11-1366.png",
+      "sha256": "FD49D8C0A2364BCF313E37C2CA10AE0542A10DA708E81B85CADF97FA8E63ADB4"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui11-1920.png",
+      "sha256": "844DB5538A150B3AF487148F85893B74DA977D0D400D62FF810C5CDCD426E66C"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/edge-ui11-390.png",
+      "sha256": "2AF335988E9228CE67F0E2699FB9633B2B0A261E83A4CCB75C4C88C59FB73DE4"
+    },
+    {
+      "path": "reports/phase11-evidence/session-browser/runtime-cleanup.json",
+      "sha256": "0C851960F398C1B7C3779F40EA5AFFBD0122074817C473F5531E2A9F86DDEAD7"
+    },
+    {
+      "path": "reports/phase11-evidence/session-file-baseline.json",
+      "sha256": "7EB0ADFF4FA2029B7352EA718E20B089DA7A48F70A582EA38E049AA68FCA759B"
+    },
+    {
+      "path": "reports/phase11-evidence/session-final-tests.json",
+      "sha256": "D74F267A89DCD39A1F6BFE10DA1BFADABB794C591FDECA1C94FA17F1B17281C3"
+    },
+    {
+      "path": "reports/phase11-evidence/session-git-status.txt",
+      "sha256": "0A138D8FDAABA6709F99BF28F9F07B82200BFD52ED4092A6A791339C3E33A12A"
+    },
+    {
+      "path": "reports/phase11-evidence/session-orders-tests.json",
+      "sha256": "F2308777527ADED1DB640CAA3B949FF92F2A7C9470C1A200927707F1B8E5C1C6"
+    },
+    {
+      "path": "reports/phase11-evidence/session-refresh-tests.json",
+      "sha256": "AB95F88A195F79940F4A915E70332A2A2968ACA2032A94AE5E5DC60B442069C5"
+    }
+  ],
+  "unchanged": [
+    ".gitignore",
+    "第5组+肖琳+蛋糕店订单管理系统需求说明书.docx",
+    "AGENTS.md",
+    "backend/.mvn/wrapper/maven-wrapper.properties",
+    "backend/mvnw",
+    "backend/mvnw.cmd",
+    "backend/pom.xml",
+    "backend/src/main/java/com/cake/platform/CakeOrderPlatformApplication.java",
+    "backend/src/main/java/com/cake/platform/common/ApiResponse.java",
+    "backend/src/main/java/com/cake/platform/config/AuthenticationConfiguration.java",
+    "backend/src/main/java/com/cake/platform/config/DatabaseConnectionConfiguration.java",
+    "backend/src/main/java/com/cake/platform/config/JacksonConfiguration.java",
+    "backend/src/main/java/com/cake/platform/config/RequestTraceFilter.java",
+    "backend/src/main/java/com/cake/platform/config/SqlEventLog.java",
+    "backend/src/main/java/com/cake/platform/controller/admin/AdminController.java",
+    "backend/src/main/java/com/cake/platform/controller/auth/AuthController.java",
+    "backend/src/main/java/com/cake/platform/controller/auth/AuthExceptionHandler.java",
+    "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+    "backend/src/main/java/com/cake/platform/controller/catalog/PublicCatalogController.java",
+    "backend/src/main/java/com/cake/platform/controller/merchant/PublicMerchantController.java",
+    "backend/src/main/java/com/cake/platform/controller/order/AdminOrderController.java",
+    "backend/src/main/java/com/cake/platform/controller/order/CustomerOrderController.java",
+    "backend/src/main/java/com/cake/platform/controller/order/MerchantOrderController.java",
+    "backend/src/main/java/com/cake/platform/controller/stats/AdminStatisticsController.java",
+    "backend/src/main/java/com/cake/platform/controller/stats/MerchantStatisticsController.java",
+    "backend/src/main/java/com/cake/platform/controller/user/UserController.java",
+    "backend/src/main/java/com/cake/platform/dto/AdminOrderRequests.java",
+    "backend/src/main/java/com/cake/platform/dto/AdminRequests.java",
+    "backend/src/main/java/com/cake/platform/dto/AuthRequests.java",
+    "backend/src/main/java/com/cake/platform/dto/CatalogRequests.java",
+    "backend/src/main/java/com/cake/platform/dto/MerchantOrderRequests.java",
+    "backend/src/main/java/com/cake/platform/dto/OrderRequests.java",
+    "backend/src/main/java/com/cake/platform/dto/PublicMerchantRequests.java",
+    "backend/src/main/java/com/cake/platform/dto/StatisticsRequests.java",
+    "backend/src/main/java/com/cake/platform/entity/AccountState.java",
+    "backend/src/main/java/com/cake/platform/entity/CategoryRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/IdempotencyRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/MerchantOrderLockRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/MerchantOrderState.java",
+    "backend/src/main/java/com/cake/platform/entity/MerchantRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/OrderItemRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/OrderLockRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/OrderRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/ProductOrderRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/ProductRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/ProductSkeleton.java",
+    "backend/src/main/java/com/cake/platform/entity/PublicMerchantRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/RestockRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/StockRecord.java",
+    "backend/src/main/java/com/cake/platform/entity/UserAccount.java",
+    "backend/src/main/java/com/cake/platform/exception/AdminErrorCode.java",
+    "backend/src/main/java/com/cake/platform/exception/BusinessDataException.java",
+    "backend/src/main/java/com/cake/platform/exception/BusinessException.java",
+    "backend/src/main/java/com/cake/platform/exception/CatalogErrorCode.java",
+    "backend/src/main/java/com/cake/platform/exception/CommonErrorCode.java",
+    "backend/src/main/java/com/cake/platform/exception/ErrorCode.java",
+    "backend/src/main/java/com/cake/platform/exception/FieldValidationException.java",
+    "backend/src/main/java/com/cake/platform/exception/GlobalExceptionHandler.java",
+    "backend/src/main/java/com/cake/platform/exception/OrderErrorCode.java",
+    "backend/src/main/java/com/cake/platform/exception/ParameterErrorData.java",
+    "backend/src/main/java/com/cake/platform/exception/PublicMerchantErrorCode.java",
+    "backend/src/main/java/com/cake/platform/exception/ValidationErrorExtractor.java",
+    "backend/src/main/java/com/cake/platform/mapper/AdminMapper.java",
+    "backend/src/main/java/com/cake/platform/mapper/CatalogMapper.java",
+    "backend/src/main/java/com/cake/platform/mapper/OrderMapper.java",
+    "backend/src/main/java/com/cake/platform/mapper/PublicMerchantMapper.java",
+    "backend/src/main/java/com/cake/platform/mapper/StatisticsMapper.java",
+    "backend/src/main/java/com/cake/platform/mapper/UserAuthMapper.java",
+    "backend/src/main/java/com/cake/platform/security/AuthErrorCode.java",
+    "backend/src/main/java/com/cake/platform/security/AuthErrorResponses.java",
+    "backend/src/main/java/com/cake/platform/security/AuthFailure.java",
+    "backend/src/main/java/com/cake/platform/security/AuthPrincipal.java",
+    "backend/src/main/java/com/cake/platform/security/JwtAuthenticationFilter.java",
+    "backend/src/main/java/com/cake/platform/security/JwtService.java",
+    "backend/src/main/java/com/cake/platform/service/admin/AdminService.java",
+    "backend/src/main/java/com/cake/platform/service/auth/AuthenticationService.java",
+    "backend/src/main/java/com/cake/platform/service/catalog/MerchantCatalogService.java",
+    "backend/src/main/java/com/cake/platform/service/catalog/PublicCatalogService.java",
+    "backend/src/main/java/com/cake/platform/service/merchant/PublicMerchantService.java",
+    "backend/src/main/java/com/cake/platform/service/order/AdminOrderService.java",
+    "backend/src/main/java/com/cake/platform/service/order/MerchantOrderService.java",
+    "backend/src/main/java/com/cake/platform/service/order/OrderInventoryRestorer.java",
+    "backend/src/main/java/com/cake/platform/service/order/OrderService.java",
+    "backend/src/main/java/com/cake/platform/service/order/OrderTimeoutService.java",
+    "backend/src/main/java/com/cake/platform/service/order/OrderTimeoutTask.java",
+    "backend/src/main/java/com/cake/platform/service/stats/StatisticsService.java",
+    "backend/src/main/java/com/cake/platform/vo/CategoryView.java",
+    "backend/src/main/java/com/cake/platform/vo/DeletionView.java",
+    "backend/src/main/java/com/cake/platform/vo/HotProductsView.java",
+    "backend/src/main/java/com/cake/platform/vo/MerchantCategoryView.java",
+    "backend/src/main/java/com/cake/platform/vo/MerchantOrderDetailView.java",
+    "backend/src/main/java/com/cake/platform/vo/MerchantOrderSummaryView.java",
+    "backend/src/main/java/com/cake/platform/vo/MerchantProductView.java",
+    "backend/src/main/java/com/cake/platform/vo/MerchantView.java",
+    "backend/src/main/java/com/cake/platform/vo/OrderDetailView.java",
+    "backend/src/main/java/com/cake/platform/vo/OrderItemView.java",
+    "backend/src/main/java/com/cake/platform/vo/OrderStatus.java",
+    "backend/src/main/java/com/cake/platform/vo/OrderSummaryView.java",
+    "backend/src/main/java/com/cake/platform/vo/PageView.java",
+    "backend/src/main/java/com/cake/platform/vo/ProductView.java",
+    "backend/src/main/java/com/cake/platform/vo/PublicMerchantView.java",
+    "backend/src/main/java/com/cake/platform/vo/SalesView.java",
+    "backend/src/main/java/com/cake/platform/vo/StockView.java",
+    "backend/src/main/java/com/cake/platform/vo/UserView.java",
+    "backend/src/main/resources/application-dev.yml",
+    "backend/src/main/resources/application-prod.yml",
+    "backend/src/main/resources/application.yml",
+    "backend/src/test/java/com/cake/platform/admin/AdminHttpMySqlTests.java",
+    "backend/src/test/java/com/cake/platform/admin/AdminRequestsTests.java",
+    "backend/src/test/java/com/cake/platform/CakeOrderPlatformApplicationTests.java",
+    "backend/src/test/java/com/cake/platform/catalog/CatalogHttpMySqlTests.java",
+    "backend/src/test/java/com/cake/platform/catalog/CatalogRequestsTests.java",
+    "backend/src/test/java/com/cake/platform/common/ApiResponseTests.java",
+    "backend/src/test/java/com/cake/platform/database/DatabaseInfrastructureTests.java",
+    "backend/src/test/java/com/cake/platform/database/MySqlDatabaseTests.java",
+    "backend/src/test/java/com/cake/platform/exception/GlobalExceptionHandlerTests.java",
+    "backend/src/test/java/com/cake/platform/exception/ParameterContractTests.java",
+    "backend/src/test/java/com/cake/platform/exception/ValidationErrorExtractorTests.java",
+    "backend/src/test/java/com/cake/platform/merchant/PublicMerchantHttpMySqlTests.java",
+    "backend/src/test/java/com/cake/platform/merchant/PublicMerchantRequestsTests.java",
+    "backend/src/test/java/com/cake/platform/order/AdminOrderControllerTests.java",
+    "backend/src/test/java/com/cake/platform/order/AdminOrderMapperTests.java",
+    "backend/src/test/java/com/cake/platform/order/AdminOrderRequestsTests.java",
+    "backend/src/test/java/com/cake/platform/order/AdminOrderServiceTests.java",
+    "backend/src/test/java/com/cake/platform/order/AdminOrderTestData.java",
+    "backend/src/test/java/com/cake/platform/order/MerchantOrderHttpMySqlTests.java",
+    "backend/src/test/java/com/cake/platform/order/MerchantOrderRequestsTests.java",
+    "backend/src/test/java/com/cake/platform/order/OrderHttpMySqlTests.java",
+    "backend/src/test/java/com/cake/platform/order/OrderRequestsTests.java",
+    "backend/src/test/java/com/cake/platform/security/AuthHttpMySqlTests.java",
+    "backend/src/test/java/com/cake/platform/security/AuthRequestsTests.java",
+    "backend/src/test/java/com/cake/platform/security/JwtAuthenticationFilterTests.java",
+    "backend/src/test/java/com/cake/platform/security/JwtServiceTests.java",
+    "backend/src/test/java/com/cake/platform/service/order/OrderInventoryRestorerTests.java",
+    "backend/src/test/java/com/cake/platform/stats/StatisticsAndAdminOrdersHttpMySqlTests.java",
+    "backend/src/test/java/com/cake/platform/stats/StatisticsControllerTests.java",
+    "backend/src/test/java/com/cake/platform/stats/StatisticsMapperTests.java",
+    "backend/src/test/java/com/cake/platform/stats/StatisticsRequestsTests.java",
+    "backend/src/test/java/com/cake/platform/stats/StatisticsServiceTests.java",
+    "backend/src/test/resources/application-mysql-test.yml",
+    "backend/src/test/resources/application-test.yml",
+    "backend/src/test/resources/database/expected-columns.tsv",
+    "database/constraints/03_data_constraints.sql",
+    "database/indexes/02_create_indexes.sql",
+    "database/README.md",
+    "database/schema/01_create_tables.sql",
+    "database/seed/04_initial_data.sql",
+    "database/seed/05_demo_seed.sql",
+    "database/seed/06_remove_demo_seed.sql",
+    "database/seed/README.md",
+    "database/tools/DatabaseTool.java",
+    "docs/admin/PLATFORM_MANAGEMENT.md",
+    "docs/architecture/ARCHITECTURE_PLAN.md",
+    "docs/catalog/CATALOG_MANAGEMENT.md",
+    "docs/catalog/MEMBER_2_REPORT_CONTENT.md",
+    "docs/database/DATA_DICTIONARY.md",
+    "docs/database/DATABASE_DESIGN.md",
+    "docs/database/INDEX_AND_CONSTRAINTS.md",
+    "docs/database/INITIALIZATION_GUIDE.md",
+    "docs/frontend/DESIGN_SYSTEM.md",
+    "docs/order/ORDER_MANAGEMENT.md",
+    "docs/requirements/REQUIREMENTS_BASELINE.md",
+    "docs/security/AUTH_API_TESTS.md",
+    "docs/security/AUTHENTICATION_DESIGN.md",
+    "docs/security/JWT_AND_PERMISSION.md",
+    "docs/security/PASSWORD_SECURITY.md",
+    "frontend/.npmrc",
+    "frontend/index.html",
+    "frontend/package-lock.json",
+    "frontend/package.json",
+    "frontend/public/images/cake-01.png",
+    "frontend/public/images/cake-02.png",
+    "frontend/public/images/cake-03.png",
+    "frontend/public/images/cake-04.png",
+    "frontend/public/images/cake-05.png",
+    "frontend/public/images/cake-06.png",
+    "frontend/public/images/cake-07.png",
+    "frontend/public/images/cake-08.png",
+    "frontend/public/images/cake-placeholder.svg",
+    "frontend/src/admin/management.test.js",
+    "frontend/src/admin/useAdminList.js",
+    "frontend/src/admin/validation.js",
+    "frontend/src/api/admin.js",
+    "frontend/src/api/admin.test.js",
+    "frontend/src/api/auth.js",
+    "frontend/src/api/authentication.test.js",
+    "frontend/src/api/catalog.js",
+    "frontend/src/api/catalog.test.js",
+    "frontend/src/api/statistics.js",
+    "frontend/src/api/statistics.test.js",
+    "frontend/src/api/users.js",
+    "frontend/src/App.vue",
+    "frontend/src/application.js",
+    "frontend/src/auth/accountPages.test.js",
+    "frontend/src/auth/login.test.js",
+    "frontend/src/catalog/useMerchantCatalog.js",
+    "frontend/src/catalog/validation.js",
+    "frontend/src/catalog/validation.test.js",
+    "frontend/src/components/__tests__/browser-check.mjs",
+    "frontend/src/components/__tests__/phase9-preview.html",
+    "frontend/src/components/__tests__/Phase9Preview.vue",
+    "frontend/src/components/__tests__/preview.js",
+    "frontend/src/components/admin/AdminPagination.vue",
+    "frontend/src/components/admin/FieldErrors.vue",
+    "frontend/src/components/admin/StatusConfirm.vue",
+    "frontend/src/components/business/Amount.vue",
+    "frontend/src/components/business/business.test.js",
+    "frontend/src/components/business/ChartContainer.vue",
+    "frontend/src/components/business/MerchantCard.vue",
+    "frontend/src/components/business/OrderStatus.vue",
+    "frontend/src/components/business/OrderTimeline.vue",
+    "frontend/src/components/business/ProductSummary.vue",
+    "frontend/src/components/business/StatCard.vue",
+    "frontend/src/components/business/StatisticsRange.vue",
+    "frontend/src/components/catalog/ConfirmDialog.vue",
+    "frontend/src/components/catalog/ProductImage.vue",
+    "frontend/src/components/ui/Button.vue",
+    "frontend/src/components/ui/Card.vue",
+    "frontend/src/components/ui/components.test.js",
+    "frontend/src/components/ui/ConfirmDialog.vue",
+    "frontend/src/components/ui/EmptyState.vue",
+    "frontend/src/components/ui/ErrorState.vue",
+    "frontend/src/components/ui/feedback.integration.test.js",
+    "frontend/src/components/ui/Form.vue",
+    "frontend/src/components/ui/formContext.js",
+    "frontend/src/components/ui/Input.vue",
+    "frontend/src/components/ui/LoadingState.vue",
+    "frontend/src/components/ui/Pagination.vue",
+    "frontend/src/components/ui/Select.vue",
+    "frontend/src/components/ui/StatusTag.vue",
+    "frontend/src/components/ui/Table.vue",
+    "frontend/src/composables/useSignOut.js",
+    "frontend/src/composables/useSignOut.test.js",
+    "frontend/src/layouts/AdminLayout.vue",
+    "frontend/src/layouts/CustomerLayout.vue",
+    "frontend/src/layouts/layouts.test.js",
+    "frontend/src/layouts/MerchantLayout.vue",
+    "frontend/src/layouts/PageHeader.vue",
+    "frontend/src/layouts/RoleLayout.vue",
+    "frontend/src/main.js",
+    "frontend/src/merchant/phase11-browser.mjs",
+    "frontend/src/merchant/phase11-preview.html",
+    "frontend/src/merchant/phase11-preview.js",
+    "frontend/src/merchant/phase11Session.test.js",
+    "frontend/src/merchant/statisticsCharts.js",
+    "frontend/src/merchant/statisticsCharts.test.js",
+    "frontend/src/router/index.js",
+    "frontend/src/shop/catalog.phase10.test.js",
+    "frontend/src/shop/orders.phase10.test.js",
+    "frontend/src/shop/orders.test.js",
+    "frontend/src/shop/phase10-browser.mjs",
+    "frontend/src/shop/phase10-preview.html",
+    "frontend/src/shop/phase10-preview.js",
+    "frontend/src/shop/shop.test.js",
+    "frontend/src/stores/auth.js",
+    "frontend/src/stores/auth.test.js",
+    "frontend/src/stores/cart.js",
+    "frontend/src/styles/base.css",
+    "frontend/src/styles/catalog.css",
+    "frontend/src/styles/foundation.css",
+    "frontend/src/styles/login.css",
+    "frontend/src/styles/merchant-dashboard.css",
+    "frontend/src/styles/phase11-catalog.css",
+    "frontend/src/styles/tokens.css",
+    "frontend/src/utils/presentation.js",
+    "frontend/src/views/admin/MerchantsView.vue",
+    "frontend/src/views/admin/UsersView.vue",
+    "frontend/src/views/auth/LoginView.vue",
+    "frontend/src/views/auth/RegisterView.vue",
+    "frontend/src/views/auth/validation.js",
+    "frontend/src/views/profile/ProfileView.vue",
+    "frontend/src/views/shop/CheckoutView.vue",
+    "frontend/src/views/shop/MerchantDetailView.vue",
+    "frontend/src/views/shop/MerchantsView.vue",
+    "frontend/src/views/shop/MyOrdersView.vue",
+    "frontend/src/views/shop/ProductDetailView.vue",
+    "frontend/src/views/shop/ShopProductsView.vue",
+    "frontend/vite.config.js",
+    "README.md",
+    "reports/MEMBER_4_REMAINING_SCOPE_AUDIT.md",
+    "reports/PHASE_0_REPORT.md",
+    "reports/PHASE_1_REPORT.md",
+    "reports/PHASE_10_REPORT.md",
+    "reports/PHASE_2_REPORT.md",
+    "reports/PHASE_3_1_PROPOSAL.md",
+    "reports/PHASE_3_1_REPORT.md",
+    "reports/PHASE_3_REPORT.md",
+    "reports/PHASE_4_REPORT.md",
+    "reports/PHASE_5_REPORT.md",
+    "reports/PHASE_6_REPORT.md",
+    "reports/PHASE_7_REPORT.md",
+    "reports/PHASE_8_1_PROPOSAL.md",
+    "reports/PHASE_8_2_1_DEVIATION_AUDIT.md",
+    "reports/PHASE_8_2_3_DECISION_ARCHIVE.md",
+    "reports/PHASE_8_2_REPORT.md",
+    "reports/PHASE_8_3_PROPOSAL.md",
+    "reports/PHASE_8_FINAL_ACCEPTANCE.md",
+    "reports/PHASE_8_REPORT.md",
+    "reports/PHASE_9_1_REPORT.md",
+    "reports/PHASE_9_BASELINE_SYNC_REPORT.md",
+    "reports/PHASE_9_REPORT.md",
+    "reports/phase10-evidence/browser/chrome-checkout-backend-amount.png",
+    "reports/phase10-evidence/browser/chrome-checkout-mixed-store-390.png",
+    "reports/phase10-evidence/browser/chrome-checks.json",
+    "reports/phase10-evidence/browser/chrome-empty-merchants-390.png",
+    "reports/phase10-evidence/browser/chrome-failure-cross-shop-confirmation.png",
+    "reports/phase10-evidence/browser/chrome-failure-orders-cancel-validation.png",
+    "reports/phase10-evidence/browser/chrome-failure-orders-payment-failure-success-timeline.png",
+    "reports/phase10-evidence/browser/chrome-failure-registration-errors-success.png",
+    "reports/phase10-evidence/browser/chrome-failure-unavailable-empty-loading-errors.png",
+    "reports/phase10-evidence/browser/chrome-loading-merchants-390.png",
+    "reports/phase10-evidence/browser/chrome-login-keyboard.png",
+    "reports/phase10-evidence/browser/chrome-orders-expired.png",
+    "reports/phase10-evidence/browser/chrome-orders-paid-390.png",
+    "reports/phase10-evidence/browser/chrome-payment-dialog-390.png",
+    "reports/phase10-evidence/browser/chrome-profile-field-errors-390.png",
+    "reports/phase10-evidence/browser/chrome-register-duplicate-390.png",
+    "reports/phase10-evidence/browser/chrome-soldout-detail-390.png",
+    "reports/phase10-evidence/browser/chrome-switch-shop-390.png",
+    "reports/phase10-evidence/browser/chrome-ui01-1366.png",
+    "reports/phase10-evidence/browser/chrome-ui01-390.png",
+    "reports/phase10-evidence/browser/chrome-ui02-1366.png",
+    "reports/phase10-evidence/browser/chrome-ui02-390.png",
+    "reports/phase10-evidence/browser/chrome-ui03-1366.png",
+    "reports/phase10-evidence/browser/chrome-ui03-390.png",
+    "reports/phase10-evidence/browser/chrome-ui07-1366.png",
+    "reports/phase10-evidence/browser/chrome-ui07-390.png",
+    "reports/phase10-evidence/browser/chrome-ui08-1366.png",
+    "reports/phase10-evidence/browser/chrome-ui08-390.png",
+    "reports/phase10-evidence/browser/chrome-ui09-1366.png",
+    "reports/phase10-evidence/browser/chrome-ui09-390.png",
+    "reports/phase10-evidence/browser/chrome-ui10-1366.png",
+    "reports/phase10-evidence/browser/chrome-ui10-390.png",
+    "reports/phase10-evidence/browser/chrome-ui12-1366.png",
+    "reports/phase10-evidence/browser/chrome-ui12-390.png",
+    "reports/phase10-evidence/browser/chrome-ui13-1366.png",
+    "reports/phase10-evidence/browser/chrome-ui13-390.png",
+    "reports/phase10-evidence/browser/edge-checkout-backend-amount.png",
+    "reports/phase10-evidence/browser/edge-checkout-mixed-store-390.png",
+    "reports/phase10-evidence/browser/edge-checks.json",
+    "reports/phase10-evidence/browser/edge-empty-merchants-390.png",
+    "reports/phase10-evidence/browser/edge-failure-registration-errors-success.png",
+    "reports/phase10-evidence/browser/edge-loading-merchants-390.png",
+    "reports/phase10-evidence/browser/edge-login-keyboard.png",
+    "reports/phase10-evidence/browser/edge-orders-expired.png",
+    "reports/phase10-evidence/browser/edge-orders-paid-390.png",
+    "reports/phase10-evidence/browser/edge-payment-dialog-390.png",
+    "reports/phase10-evidence/browser/edge-profile-field-errors-390.png",
+    "reports/phase10-evidence/browser/edge-register-duplicate-390.png",
+    "reports/phase10-evidence/browser/edge-soldout-detail-390.png",
+    "reports/phase10-evidence/browser/edge-switch-shop-390.png",
+    "reports/phase10-evidence/browser/edge-ui01-1366.png",
+    "reports/phase10-evidence/browser/edge-ui01-390.png",
+    "reports/phase10-evidence/browser/edge-ui02-1366.png",
+    "reports/phase10-evidence/browser/edge-ui02-390.png",
+    "reports/phase10-evidence/browser/edge-ui03-1366.png",
+    "reports/phase10-evidence/browser/edge-ui03-390.png",
+    "reports/phase10-evidence/browser/edge-ui07-1366.png",
+    "reports/phase10-evidence/browser/edge-ui07-390.png",
+    "reports/phase10-evidence/browser/edge-ui08-1366.png",
+    "reports/phase10-evidence/browser/edge-ui08-390.png",
+    "reports/phase10-evidence/browser/edge-ui09-1366.png",
+    "reports/phase10-evidence/browser/edge-ui09-390.png",
+    "reports/phase10-evidence/browser/edge-ui10-1366.png",
+    "reports/phase10-evidence/browser/edge-ui10-390.png",
+    "reports/phase10-evidence/browser/edge-ui12-1366.png",
+    "reports/phase10-evidence/browser/edge-ui12-390.png",
+    "reports/phase10-evidence/browser/edge-ui13-1366.png",
+    "reports/phase10-evidence/browser/edge-ui13-390.png",
+    "reports/phase10-evidence/browser/README.md",
+    "reports/phase10-evidence/browser/source-manifest.json",
+    "reports/phase10-evidence/browser/source-stability.json",
+    "reports/phase10-evidence/file-baseline.json",
+    "reports/phase10-evidence/file-changes.json",
+    "reports/phase10-evidence/file-protection.json",
+    "reports/phase10-evidence/frontend-tests.json",
+    "reports/phase10-evidence/integration-blocker.json",
+    "reports/phase10-evidence/static-checks.json",
+    "reports/phase11-evidence/baseline-tests.json",
+    "reports/phase11-evidence/browser/chrome-attempt1.json",
+    "reports/phase11-evidence/browser/chrome-category-constraint.png",
+    "reports/phase11-evidence/browser/chrome-category-create-1366.png",
+    "reports/phase11-evidence/browser/chrome-category-create-390.png",
+    "reports/phase11-evidence/browser/chrome-checks.json",
+    "reports/phase11-evidence/browser/chrome-delivery-completed.png",
+    "reports/phase11-evidence/browser/chrome-failure-delivery-lifecycle.png",
+    "reports/phase11-evidence/browser/chrome-failure-restore-failure.png",
+    "reports/phase11-evidence/browser/chrome-failure-statistics-range-and-empty.png",
+    "reports/phase11-evidence/browser/chrome-order-reject-1366.png",
+    "reports/phase11-evidence/browser/chrome-order-reject-390.png",
+    "reports/phase11-evidence/browser/chrome-pickup-1366.png",
+    "reports/phase11-evidence/browser/chrome-pickup-390.png",
+    "reports/phase11-evidence/browser/chrome-product-create-1366.png",
+    "reports/phase11-evidence/browser/chrome-product-create-390.png",
+    "reports/phase11-evidence/browser/chrome-product-edit-1366.png",
+    "reports/phase11-evidence/browser/chrome-product-edit-390.png",
+    "reports/phase11-evidence/browser/chrome-statistics-empty.png",
+    "reports/phase11-evidence/browser/chrome-statistics-error.png",
+    "reports/phase11-evidence/browser/chrome-statistics-month.png",
+    "reports/phase11-evidence/browser/chrome-stock-1366.png",
+    "reports/phase11-evidence/browser/chrome-stock-390.png",
+    "reports/phase11-evidence/browser/chrome-stock-conflict.png",
+    "reports/phase11-evidence/browser/chrome-ui04-1366.png",
+    "reports/phase11-evidence/browser/chrome-ui04-390.png",
+    "reports/phase11-evidence/browser/chrome-ui05-1366.png",
+    "reports/phase11-evidence/browser/chrome-ui05-390.png",
+    "reports/phase11-evidence/browser/chrome-ui06-1366.png",
+    "reports/phase11-evidence/browser/chrome-ui06-390.png",
+    "reports/phase11-evidence/browser/chrome-ui11-1366.png",
+    "reports/phase11-evidence/browser/chrome-ui11-390.png",
+    "reports/phase11-evidence/browser/edge-attempt1.json",
+    "reports/phase11-evidence/browser/edge-category-constraint.png",
+    "reports/phase11-evidence/browser/edge-category-create-1366.png",
+    "reports/phase11-evidence/browser/edge-category-create-390.png",
+    "reports/phase11-evidence/browser/edge-checks.json",
+    "reports/phase11-evidence/browser/edge-delivery-completed.png",
+    "reports/phase11-evidence/browser/edge-failure-delivery-lifecycle.png",
+    "reports/phase11-evidence/browser/edge-failure-restore-failure.png",
+    "reports/phase11-evidence/browser/edge-failure-statistics-range-and-empty.png",
+    "reports/phase11-evidence/browser/edge-order-reject-1366.png",
+    "reports/phase11-evidence/browser/edge-order-reject-390.png",
+    "reports/phase11-evidence/browser/edge-pickup-1366.png",
+    "reports/phase11-evidence/browser/edge-pickup-390.png",
+    "reports/phase11-evidence/browser/edge-product-create-1366.png",
+    "reports/phase11-evidence/browser/edge-product-create-390.png",
+    "reports/phase11-evidence/browser/edge-product-edit-1366.png",
+    "reports/phase11-evidence/browser/edge-product-edit-390.png",
+    "reports/phase11-evidence/browser/edge-statistics-empty.png",
+    "reports/phase11-evidence/browser/edge-statistics-error.png",
+    "reports/phase11-evidence/browser/edge-statistics-month.png",
+    "reports/phase11-evidence/browser/edge-stock-1366.png",
+    "reports/phase11-evidence/browser/edge-stock-390.png",
+    "reports/phase11-evidence/browser/edge-stock-conflict.png",
+    "reports/phase11-evidence/browser/edge-ui04-1366.png",
+    "reports/phase11-evidence/browser/edge-ui04-390.png",
+    "reports/phase11-evidence/browser/edge-ui05-1366.png",
+    "reports/phase11-evidence/browser/edge-ui05-390.png",
+    "reports/phase11-evidence/browser/edge-ui06-1366.png",
+    "reports/phase11-evidence/browser/edge-ui06-390.png",
+    "reports/phase11-evidence/browser/edge-ui11-1366.png",
+    "reports/phase11-evidence/browser/edge-ui11-390.png",
+    "reports/phase11-evidence/file-baseline.json",
+    "reports/phase11-evidence/requirements.txt",
+    "reports/phase11-evidence/session-baseline-tests.json",
+    "Web应用开发项目分析设计报告.docx"
+  ],
+  "brokenLocalLinks": [],
+  "note": "Compared with this session entry working tree, including pre-existing uncommitted work. Manifest excludes its own hash. No database content verification was performed."
+}

@@ -103,6 +103,7 @@ export function createAppRouter(history = createWebHistory(import.meta.env.BASE_
           { path: 'products', component: MerchantProductsView },
           { path: 'categories', component: MerchantCategoriesView },
           { path: 'orders', component: MerchantOrdersView },
+          { path: 'dashboard', component: () => import('../views/merchant/DashboardView.vue') },
         ],
       },
     ],

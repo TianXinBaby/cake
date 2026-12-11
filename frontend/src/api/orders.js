@@ -34,14 +34,15 @@ export function cancelMyOrder(id, reason) {
   return http.post(`/orders/${encodeURIComponent(id)}/cancel`, { reason })
 }
 
-export function listMerchantOrders(params = {}) {
+export function listMerchantOrders(params = {}, { signal, silentError = false } = {}) {
   return http.get('/merchant/orders', {
+    signal, silentError,
     params: query(params, ['page', 'size', 'orderNo', 'status', 'orderType', 'startTime', 'endTime', 'userId']),
   })
 }
 
-export function getMerchantOrder(id) {
-  return http.get(`/merchant/orders/${encodeURIComponent(id)}`)
+export function getMerchantOrder(id, { signal, silentError = false } = {}) {
+  return http.get(`/merchant/orders/${encodeURIComponent(id)}`, { signal, silentError })
 }
 
 export function acceptMerchantOrder(id, expectedStatus) {

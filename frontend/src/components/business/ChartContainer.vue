@@ -72,7 +72,7 @@ onBeforeUnmount(() => { mounted = false; epoch++; dispose() })
     <ErrorState v-else-if="error || renderError" :error="error || renderError" retryable @retry="retry" />
     <EmptyState v-else-if="empty" title="暂无统计数据" />
     <EmptyState v-else-if="chartFactory && !hasTextAlternative" title="暂无图表数据说明" description="提供文本数据说明后显示图表。" />
-    <div v-else ref="surface" class="cake-chart-surface" :aria-hidden="chartFactory ? 'true' : undefined"><slot>图表内容将在接入数据后显示。</slot></div>
+    <div v-else ref="surface" class="cake-chart-surface" :aria-hidden="chartFactory ? 'true' : undefined"><slot><template v-if="!chartFactory">图表内容将在接入数据后显示。</template></slot></div>
     <div v-if="eligible && !renderError" class="cake-chart-data"><slot name="data" /></div>
   </figure>
 </template>

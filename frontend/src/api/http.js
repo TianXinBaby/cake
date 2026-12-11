@@ -49,11 +49,12 @@ function currentAuthStore() {
 function rejectWithMessage(error, config) {
   const session = config && requestSessions.get(config)
   const shouldClear = error.code === 40102
+    || error.code === 40301
     || (error.status === 401 && config?.url === '/auth/logout')
   if (shouldClear && session?.store && session.store.token === session.token) {
     session.store.clearAuthentication()
   }
-  ElMessage.error(error.message)
+  if (!config?.silentError) ElMessage.error(error.message)
   return Promise.reject(error)
 }
 
@@ -82,6 +83,8 @@ http.interceptors.response.use(
     return rejectWithMessage(responseError(body, response.status), response.config)
   },
   (error) => {
+    // 主动取消的读取无需提示；静默轮询仍保留上面的会话失效处理。
+    if (axios.isCancel(error)) return Promise.reject(error)
     if (error.response) {
       return rejectWithMessage(responseError(error.response.data, error.response.status), error.config)
     }
@@ -89,7 +92,7 @@ http.interceptors.response.use(
     const message = isTimeout
       ? TIMEOUT_MESSAGE
       : error.code === 'ERR_NETWORK' ? NETWORK_MESSAGE : SYSTEM_MESSAGE
-    return rejectWithMessage(new RequestError(message))
+    return rejectWithMessage(new RequestError(message), error.config)
   },
 )
 

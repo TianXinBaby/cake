@@ -154,6 +154,7 @@ describe('图表适配器生命周期', () => {
     const { root, state, app } = mount(ChartContainer, { title: '公共图表', summary: '文本数据说明', chartFactory: factory, options: { value: 1 } })
     await flush()
     expect(factory).toHaveBeenCalledWith(root.querySelector('.cake-chart-surface'))
+    expect(root.textContent).not.toContain('图表内容将在接入数据后显示。')
     expect(instances[0].setOption).toHaveBeenCalledWith({ value: 1 })
     state.options = { value: 2 }
     await flush()

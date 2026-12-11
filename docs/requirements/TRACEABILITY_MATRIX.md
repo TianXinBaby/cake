@@ -992,3 +992,19 @@ TC 边界：TC-12～14、16～24 及 TC-45 的顾客侧部分已获本轮证据�
 | UI-06、UI-16、UI-17 / 原计划 Phase 9～13 / 完整 TC-01～46 | 本轮均不标为页面或整阶段完成；未开发 ECharts 或前端统计封装，完整性能、页面和全系统验收仍按后续明确授权执行 |
 
 Sales.series.period 的日格式 `YYYY-MM-DD`、月格式 `YYYY-MM` 属本轮公开契约细化，原文仅称“日或月”；平台不筛商家时 Sales/HotProducts 顶层 merchantId 返回 null。第 7 节历史 REQ-Q08 待确认分析由本节批准变更承接，其原始记录保留；其他未确认问题不随本轮自动关闭。完成后停止等待负责人审核，不自动进入下一阶段，不执行 Git 写操作。
+
+## 16. Phase 11 商家四页与订单自动刷新追踪（2026-12-11）
+
+本轮负责人明确允许 Phase 10 保持 PARTIAL 后直接执行 Phase 11。下表 COMPLETE 仅指源码、前端测试和 Mock 浏览器覆盖，不能代替真实后端/数据库验收；阶段整体仍为 **PARTIAL**。原需求转录、Phase 8/9/9.1/10 历史报告和批准决策保持，完整审计矩阵、命令、证据及剩余真实验收见[Phase 11 报告](../../reports/PHASE_11_REPORT.md)。
+
+| 需求 / 页面 / 接口 / 场景 | 当前实现与测试对应 | 本轮验证边界 |
+| --- | --- | --- |
+| PROD-02～04 / UI-04 / API-03～05、17～19、29、30 / TC-08～11、36相关部分 | 原 ProductsView；分页搜索分类状态、图片规格、表单回显白名单、上下架/删除、独立delta/expectedStock；40911刷新失败只允许重新获取，成功后再次确认 | catalog API/validation/merchantCatalog测试，双浏览器Mock；普通编辑不传stock/merchantId，真实业务写入未执行 |
+| 分类 / UI-11 / API-19～22、31 / TC-08～10、42相关部分 | 原 CategoriesView；名称排序启停删除；重复名、关联商品/上架约束、并发404/409、安全字段反馈和防重；API未提供商品数，不伪造 | 后端约束静态核对、组件Mock与浏览器；真实分类约束竞争未重跑 |
+| ORDER-02～04、07 / UI-05 / API-07、27、41、28、08 / TC-18、23～28、42、44相关部分 | 复用Phase8订单页；本店QOrder+userId、快照、生命周期；仅allowedActions、二次确认、拒单取消原因、自提核验、expectedStatus和错误刷新 | merchantOrders原34项回归保留，API/新轮询测试与浏览器Mock；方案A及真实库存事务未改，历史实测不计本轮 |
+| 本轮新增授权：UI-05订单自动刷新/提醒 | orderMonitor/orderSound + OrdersView；3秒周期、跨页status=7队列、首轮历史基线、稳定ID一次提醒/一次声音、0→7才提醒、显式开启声音、行内错误/恢复、隐藏暂停/显示立即、取消/不重叠/版本及会话保护 | orderMonitor/orderRefresh/orderSound专测、HTTP静默/取消/40102/40301与旧会话测试、Chrome/Edge实际定时观察；offset分页无跨页原子快照，瞬时状态不承诺捕获 |
+| STAT-01/02、STAT-R01～07 / UI-06 / API-09、32 / TC-30～32、35、42、46相关部分 | 入场Dashboard及已有ECharts适配ChartContainer；StatisticsRange构建北京时间半开日期；卡片/日月双趋势/补零表/前10，金额直接取API；空态与重试会话校验 | statistics API/charts/merchantStatistics专测33项、双浏览器Mock；后端聚合规则静态核对，不自行重算金额或增加指标 |
+| REQ-Q08 / UI-06 / API-32 | 保持已批准当前merchantName、商品历史名称/规格；不以当前商品接口覆盖快照 | 完整10行排行、规格和大额金额字符串测试；实际数据库改名/聚合验收未重跑 |
+| 权限 / TC-42、44相关部分 | merchant API白名单忽略URL归属；布局会话变化卸载旧页；后端JWT/当前账号/绑定与资源归属独立校验保持；40301禁用与40102失效清当前会话并停轮询，旧响应不清新会话 | 前端Mock及源码静态审计；A/B真实商家、三角色直调仍待另行授权验证 |
+
+最终前端 29 文件、550 项全部通过、生产构建成功；浏览器精确数量以本轮报告和session-browser结果为准。未修改原始 DOCX、六核心表、后端契约、原SQL或依赖文件；未运行后端测试/数据库初始化/测试数据写入，也无Git写操作。完成后停止，不进入Phase12。

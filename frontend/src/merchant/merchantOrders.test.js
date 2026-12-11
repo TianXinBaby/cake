@@ -41,6 +41,10 @@ function setStatus(order, status) {
 function defaultServer(config) {
   if (config.url === '/users/me') return ok(config, currentUser)
   if (config.url === '/merchant/orders') {
+    if (config.params?.size === 100 && config.params?.status === 7) {
+      const waiting = orders.filter((order) => order.status === 7)
+      return ok(config, { records: waiting, total: waiting.length, page: 1, size: 100 })
+    }
     return ok(config, { records: orders.map(({ items, address, remark, startTime, deliveryTime, readyTime, cancelReason, updateTime, ...summary }) => summary),
       total: pageTotal ?? orders.length, page: config.params.page, size: config.params.size })
   }
@@ -61,7 +65,7 @@ function defaultServer(config) {
   return ok(config, null)
 }
 
-async function setup({ authenticated = true, serverRole = 'MERCHANT' } = {}) {
+async function setup({ authenticated = true, serverRole = 'MERCHANT', destination = '/merchant/orders' } = {}) {
   currentUser = { ...merchant, role: serverRole }
   const application = createApplication({ history: createMemoryHistory() })
   app = application.app
@@ -69,7 +73,7 @@ async function setup({ authenticated = true, serverRole = 'MERCHANT' } = {}) {
   store = useAuthStore(application.pinia)
   if (authenticated) store.saveLogin({ token: 'merchant-token', tokenType: 'Bearer', user: merchant })
   await router.isReady()
-  await router.push('/merchant/orders')
+  await router.push(destination)
   document.body.innerHTML = '<div id="app"></div>'
   app.mount('#app')
   await nextTick()
@@ -101,7 +105,8 @@ async function openAction(action, id = '77') {
   expect(document.querySelector('.merchant-order-confirm')).not.toBeNull()
 }
 function writes() { return requests.filter((config) => ['post', 'patch'].includes(config.method)) }
-function lists() { return requests.filter((config) => config.url === '/merchant/orders') }
+// 履约回归断言屏幕列表；独立待接单队列由 orderRefresh.test.js 专门验证。
+function lists() { return requests.filter((config) => config.url === '/merchant/orders' && config.params?.size !== 100) }
 
 beforeEach(() => {
   orders = [structuredClone(fixture)]
@@ -168,6 +173,9 @@ describe('UI-05 商家订单查询与详情', () => {
     await submit('.merchant-order-filters')
     expect(document.body.textContent).toContain('顾客ID须为有效的正十进制整数')
     expect(document.body.textContent).toContain('开始日期与结束日期必须同时选择')
+    expect(document.querySelector('#merchant-orders-user').getAttribute('aria-invalid')).toBe('true')
+    expect(document.querySelector(`#${document.querySelector('#merchant-orders-user').getAttribute('aria-describedby')}`).textContent).toContain('顾客ID须为有效的正十进制整数')
+    expect(document.querySelector('#merchant-orders-start').getAttribute('aria-invalid')).toBe('true')
     expect(lists()).toHaveLength(1)
     await input('#merchant-orders-user', '3')
     await input('#merchant-orders-start', '2025-01-01')
@@ -269,6 +277,26 @@ describe('UI-05 商家订单查询与详情', () => {
 })
 
 describe('UI-05 商家订单操作', () => {
+  it('确认弹窗聚焦原因，Tab圈定，Escape返回并恢复打开按钮焦点', async () => {
+    await setup(); await ready()
+    const opener = row().querySelector('[data-action="cancel"]')
+    opener.focus()
+    await openAction('cancel')
+    await nextTick()
+    const first = document.querySelector('#merchant-order-reason')
+    const last = document.querySelector('[data-confirm-action]')
+    expect(document.activeElement).toBe(first)
+    first.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true }))
+    expect(document.activeElement).toBe(last)
+    last.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }))
+    expect(document.activeElement).toBe(first)
+    first.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    await nextTick(); await nextTick()
+    expect(document.querySelector('.merchant-order-confirm')).toBeNull()
+    expect(document.activeElement).toBe(opener)
+    expect(writes()).toHaveLength(0)
+  })
+
   it('接单必须确认，成功刷新列表及已打开详情', async () => {
     await setup(); await ready()
     row().querySelector('[data-action="detail"]').click()
@@ -375,6 +403,8 @@ describe('UI-05 商家订单操作', () => {
     expect(document.querySelector('[data-confirm-action]').textContent).toBe('正在提交…')
     expect(document.querySelector('[data-confirm-action]').disabled).toBe(true)
     expect(row().querySelector('[data-action="accept"]').disabled).toBe(true)
+    document.querySelector('.merchant-order-confirm').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    expect(document.querySelector('.merchant-order-confirm')).not.toBeNull()
     release(); await ready()
     expect(writes()).toHaveLength(1)
   })
@@ -463,6 +493,26 @@ describe('UI-05 商家订单操作', () => {
 })
 
 describe('UI-05 商家路由权限', () => {
+  it('修改URL merchantId等归属参数不会切换店铺或进入列表请求', async () => {
+    await setup({ destination: '/merchant/orders?merchantId=999&userId=888&status=3' }); await ready()
+    expect(lists()[0].params).toEqual({ page: 1, size: 10 })
+    expect(row().textContent).toContain('ORDER77')
+    expect(row().textContent).toContain('顾客ID 3')
+    expect(document.querySelector('input[name="merchantId"]')).toBeNull()
+    expect(requests.filter((config) => config.url.includes('/merchant/orders')).every((config) => !Object.hasOwn(config.params || {}, 'merchantId'))).toBe(true)
+  })
+
+  it('后端拒绝操作权限时保留原订单、不发成功提示且不伪造本地状态', async () => {
+    await setup(); await ready(); await openAction('accept')
+    server = (config) => config.url.endsWith('/accept') ? fail(config, 40302, 403, '无权限操作') : defaultServer(config)
+    await submit(); await ready()
+    expect(writes()).toHaveLength(1)
+    expect(document.body.textContent).toContain('无权限操作')
+    expect(row().textContent).toContain('待接单')
+    expect(document.querySelector('[data-confirm-action]').disabled).toBe(false)
+    expect(ElMessage.success).not.toHaveBeenCalled()
+  })
+
   it('未登录进入登录页并保留目标地址，不发送订单请求', async () => {
     await setup({ authenticated: false })
     expect(router.currentRoute.value.path).toBe('/login')
