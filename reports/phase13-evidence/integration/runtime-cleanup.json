@@ -1,0 +1,39 @@
+﻿{
+    "at":  "2026-12-11T19:34:22.6898236+08:00",
+    "backend":  {
+                    "jarPath":  "D:\\study\\cake\\backend\\target\\cake-order-platform-0.0.1-SNAPSHOT.jar",
+                    "remainingListener":  false,
+                    "jarSha256":  "1FAF9498CAE37BDF1B009987D34679BB9C1B53CF566DBAF01DCBD8CF9852F159",
+                    "startedAt":  "2026-12-11T19:15:21+08:00",
+                    "profile":  "dev",
+                    "stopped":  "terminated by Lead after browser/HTTP verification; no credentialed graceful shutdown available for executable JAR",
+                    "port":  8080,
+                    "pid":  13344,
+                    "database":  "cake_order_system_phase2_test"
+                },
+    "vite":  {
+                 "port":  5173,
+                 "stopped":  true,
+                 "command":  "npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort",
+                 "remainingListener":  false,
+                 "pids":  [
+                              22816,
+                              6368,
+                              36104
+                          ]
+             },
+    "browser":  {
+                    "temporaryProfilesCleanedByHarness":  true,
+                    "headlessProcessesRemaining":  0
+                },
+    "mysql80Service":  {
+                           "status":  "Running (pre-existing local service; not started or stopped by this round)",
+                           "devDatabaseTouched":  false,
+                           "touchedDatabases":  [
+                                                    "cake_order_system_phase2_test"
+                                                ]
+                       },
+    "leftoverListeners":  [
+
+                          ]
+}

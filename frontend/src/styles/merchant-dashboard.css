@@ -1,0 +1,15 @@
+.merchant-dashboard { display: grid; gap: var(--cake-space-5); min-width: 0; }
+.merchant-dashboard .page-heading { margin-bottom: 0; }
+.merchant-dashboard .cake-card { min-width: 0; }
+.merchant-statistics-period { margin: 0; color: var(--cake-color-text-muted); font-size: var(--cake-font-size-sm); overflow-wrap: anywhere; }
+.merchant-statistics-cards, .merchant-statistics-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cake-space-5); min-width: 0; }
+.merchant-statistics-section-heading { margin-bottom: var(--cake-space-4); }
+.merchant-statistics-section-heading h2 { margin: 0 0 var(--cake-space-2); font-size: var(--cake-font-size-lg); }
+.merchant-statistics-section-heading p { margin: 0; color: var(--cake-color-text-muted); font-size: var(--cake-font-size-sm); }
+.merchant-statistics-details summary { cursor: pointer; color: var(--cake-color-primary); font-weight: var(--cake-font-weight-medium); }
+.merchant-statistics-details details[open] summary { margin-bottom: var(--cake-space-4); }
+.merchant-statistics-ranking .cake-table { min-width: 680px; }
+.merchant-statistics-details .cake-table { min-width: 460px; }
+.merchant-statistics-ranking td:nth-child(2), .merchant-statistics-ranking td:nth-child(3), .merchant-statistics-ranking td:nth-child(4) { max-width: 220px; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .merchant-statistics-charts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .merchant-statistics-cards { grid-template-columns: minmax(0, 1fr); gap: var(--cake-space-3); } }

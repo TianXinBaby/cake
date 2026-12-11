@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-11T11:34:26.169Z",
+  "command": "npm.cmd test -- --reporter=default --reporter=json --outputFile=../reports/phase13-evidence/final-tests.json",
+  "testFiles": 36,
+  "describeGroups": 103,
+  "tests": 662,
+  "passed": 662,
+  "failed": 0,
+  "pending": 0,
+  "success": true,
+  "exitCode": 0
+}

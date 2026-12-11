@@ -8,6 +8,7 @@ import { useMerchantAccess, useMerchantCategoryList } from '../../catalog/useMer
 import { categoryInput, fieldErrorsFrom } from '../../catalog/validation.js'
 import FieldErrors from '../../components/admin/FieldErrors.vue'
 import ConfirmDialog from '../../components/catalog/ConfirmDialog.vue'
+import '../../styles/phase11-catalog.css'
 
 const { store, handleError } = useMerchantAccess()
 const list = useMerchantCategoryList(listCategories)
@@ -31,6 +32,7 @@ const deleteError = ref('')
 const deleteErrors = ref({})
 
 const creating = computed(() => editing.value === null)
+const formSummary = computed(() => Object.keys(formErrors.value).length ? { form: ['请检查表单中提示的字段。'] } : {})
 
 function formatTime(value) {
   return typeof value === 'string' && value.length >= 16 ? `${value.slice(0, 10)} ${value.slice(11, 16)}` : '—'
@@ -71,11 +73,13 @@ async function submitForm() {
   try {
     if (creating.value) await createCategory(payload)
     else await updateCategory(editing.value.id, payload)
+    if (store.token !== token) return
     ElMessage.success(creating.value ? '分类已创建' : '分类已保存')
     formOpen.value = false
     editing.value = null
     await list.load()
   } catch (reason) {
+    if (store.token !== token && store.isAuthenticated) return
     formErrors.value = fieldErrorsFrom(reason, ['name', 'sort'])
     submitError.value = reason.message
     await handleError(reason, token)
@@ -97,10 +101,12 @@ async function submitStatus() {
   const token = store.token
   try {
     await setCategoryStatus(statusTarget.value.id, statusTarget.value.next)
+    if (store.token !== token) return
     ElMessage.success(statusTarget.value.next === 1 ? '分类已启用' : '分类已禁用')
     statusTarget.value = null
     await list.load()
   } catch (reason) {
+    if (store.token !== token && store.isAuthenticated) return
     statusError.value = reason.message
     statusErrors.value = fieldErrorsFrom(reason, ['status'])
     await handleError(reason, token)
@@ -122,10 +128,12 @@ async function submitDelete() {
   const token = store.token
   try {
     await deleteCategory(deleteTarget.value.id)
+    if (store.token !== token) return
     ElMessage.success('分类已删除')
     deleteTarget.value = null
     await list.load()
   } catch (reason) {
+    if (store.token !== token && store.isAuthenticated) return
     deleteError.value = reason.message
     await handleError(reason, token)
   } finally {
@@ -146,7 +154,7 @@ async function changeStatusFilter() {
         <h1>分类管理</h1>
         <p>仅维护本店分类；同店名称唯一，不同店铺可以使用相同名称。</p>
       </div>
-      <button class="primary-button" type="button" :disabled="saving" @click="openCreate">新增分类</button>
+      <button class="primary-button" type="button" :disabled="saving || statusBusy || deleteBusy" @click="openCreate">新增分类</button>
     </div>
 
     <section class="management-card">
@@ -169,7 +177,7 @@ async function changeStatusFilter() {
         <button type="button" :disabled="loading" @click="list.load">重新加载</button>
       </div>
 
-      <div class="table-scroll" :aria-busy="loading">
+      <div class="table-scroll" :aria-busy="loading" tabindex="0" role="region" aria-label="本店分类列表，可横向滚动">
         <table class="admin-table">
           <caption class="visually-hidden">本店分类列表</caption>
           <thead>
@@ -198,12 +206,11 @@ async function changeStatusFilter() {
       <p class="management-note">禁用分类前须先下架该分类的全部商品；有商品或上架商品的分类不能删除。历史订单保存的是下单时的商品快照。</p>
     </section>
 
-    <div v-if="formOpen" class="admin-overlay" @keydown.esc="closeForm">
-      <section class="admin-dialog category-dialog" role="dialog" aria-modal="true" aria-labelledby="category-form-title" :aria-busy="saving">
-        <div class="dialog-heading">
-          <h2 id="category-form-title">{{ creating ? '新增分类' : '编辑分类' }}</h2>
-          <button type="button" :disabled="saving" aria-label="关闭表单" @click="closeForm">关闭</button>
-        </div>
+    <ConfirmDialog v-if="formOpen" class="catalog-category-modal"
+      :title="creating ? '新增分类' : '编辑分类'" :confirm-label="creating ? '创建' : '保存'"
+      :busy="saving" busy-label="正在保存…" :error="submitError" :field-errors="formSummary"
+      @cancel="closeForm" @confirm="submitForm">
+      <div class="category-dialog">
         <form novalidate autocomplete="off" @submit.prevent="submitForm">
           <div class="merchant-form-grid">
             <div class="form-field full-width">
@@ -221,14 +228,9 @@ async function changeStatusFilter() {
               <FieldErrors id="category-sort-errors" :messages="formErrors.sort" />
             </div>
           </div>
-          <p v-if="submitError" class="operation-error" role="alert">{{ submitError }}，可保留当前内容后重试。</p>
-          <div class="dialog-actions">
-            <button type="button" :disabled="saving" @click="closeForm">取消</button>
-            <button class="primary-button" type="submit" :disabled="saving">{{ saving ? '正在保存…' : creating ? '创建' : '保存' }}</button>
-          </div>
         </form>
-      </section>
-    </div>
+      </div>
+    </ConfirmDialog>
 
     <ConfirmDialog v-if="statusTarget"
       :title="statusTarget.next === 1 ? '确认启用分类' : '确认禁用分类'"

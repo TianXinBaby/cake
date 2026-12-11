@@ -1,0 +1,1799 @@
+{
+  "result": "PASS",
+  "apiMode": "MOCK: actual Chrome/Edge with in-memory Axios adapter; no backend/database",
+  "browser": "Edg/158.0.4370.61",
+  "viewportSizes": [
+    "1366x768",
+    "1920x768",
+    "390x844"
+  ],
+  "checks": [
+    "ui04-1366: unique h1",
+    "ui04-1366: no page horizontal overflow (1366/1366)",
+    "ui04-1366: blue gray role layout",
+    "ui04-1366: four merchant navigation entries",
+    "ui04-1920: unique h1",
+    "ui04-1920: no page horizontal overflow (1920/1920)",
+    "ui04-1920: blue gray role layout",
+    "ui04-1920: four merchant navigation entries",
+    "ui04-390: unique h1",
+    "ui04-390: no page horizontal overflow (390/390)",
+    "ui04-390: blue gray role layout",
+    "ui04-390: four merchant navigation entries",
+    "ui11-1366: unique h1",
+    "ui11-1366: no page horizontal overflow (1366/1366)",
+    "ui11-1366: blue gray role layout",
+    "ui11-1366: four merchant navigation entries",
+    "ui11-1920: unique h1",
+    "ui11-1920: no page horizontal overflow (1920/1920)",
+    "ui11-1920: blue gray role layout",
+    "ui11-1920: four merchant navigation entries",
+    "ui11-390: unique h1",
+    "ui11-390: no page horizontal overflow (390/390)",
+    "ui11-390: blue gray role layout",
+    "ui11-390: four merchant navigation entries",
+    "ui05-1366: unique h1",
+    "ui05-1366: no page horizontal overflow (1351/1366)",
+    "ui05-1366: blue gray role layout",
+    "ui05-1366: four merchant navigation entries",
+    "ui05-1920: unique h1",
+    "ui05-1920: no page horizontal overflow (1905/1920)",
+    "ui05-1920: blue gray role layout",
+    "ui05-1920: four merchant navigation entries",
+    "ui05-390: unique h1",
+    "ui05-390: no page horizontal overflow (390/390)",
+    "ui05-390: blue gray role layout",
+    "ui05-390: four merchant navigation entries",
+    "ui06-1366: unique h1",
+    "ui06-1366: no page horizontal overflow (1351/1366)",
+    "ui06-1366: blue gray role layout",
+    "ui06-1366: four merchant navigation entries",
+    "ui06-1366: actual ECharts line/bar SVG rendered",
+    "ui06-1366: accessible exact zero-filled table",
+    "ui06-1366: current shop name and historical product snapshot",
+    "ui06-1920: unique h1",
+    "ui06-1920: no page horizontal overflow (1905/1920)",
+    "ui06-1920: blue gray role layout",
+    "ui06-1920: four merchant navigation entries",
+    "ui06-1920: actual ECharts line/bar SVG rendered",
+    "ui06-1920: accessible exact zero-filled table",
+    "ui06-1920: current shop name and historical product snapshot",
+    "ui06-390: unique h1",
+    "ui06-390: no page horizontal overflow (390/390)",
+    "ui06-390: blue gray role layout",
+    "ui06-390: four merchant navigation entries",
+    "ui06-390: actual ECharts line/bar SVG rendered",
+    "ui06-390: accessible exact zero-filled table",
+    "ui06-390: current shop name and historical product snapshot",
+    "product create 1366: dialog within viewport",
+    "product create 1366: keyboard focus inside",
+    "product edit 1366: dialog within viewport",
+    "product edit 1366: keyboard focus inside",
+    "product edit 1366: stock absent",
+    "stock 1366: dialog within viewport",
+    "stock 1366: keyboard focus inside",
+    "stock 1366: focus returned to opener",
+    "category create 1366: dialog within viewport",
+    "category create 1366: keyboard focus inside",
+    "order reject 1366: dialog within viewport",
+    "order reject 1366: keyboard focus inside",
+    "pickup 1366: dialog within viewport",
+    "pickup 1366: keyboard focus inside",
+    "product create 390: dialog within viewport",
+    "product create 390: keyboard focus inside",
+    "product edit 390: dialog within viewport",
+    "product edit 390: keyboard focus inside",
+    "product edit 390: stock absent",
+    "stock 390: dialog within viewport",
+    "stock 390: keyboard focus inside",
+    "stock 390: focus returned to opener",
+    "category create 390: dialog within viewport",
+    "category create 390: keyboard focus inside",
+    "order reject 390: dialog within viewport",
+    "order reject 390: keyboard focus inside",
+    "pickup 390: dialog within viewport",
+    "pickup 390: keyboard focus inside",
+    "invalid delta 0: no stock mutation",
+    "invalid delta 0.5: no stock mutation",
+    "invalid delta -13: no stock mutation",
+    "invalid delta 2147483647: no stock mutation",
+    "negative delta: expectedStock and signed delta submitted",
+    "40911: refreshes expected stock and preserves retry",
+    "404 detail: stale row never becomes editable form",
+    "category duplicate: failed input retained",
+    "category create: no client merchantId/status",
+    "referenced category: backend constraint retained",
+    "delivery accept: confirmed and server state 1",
+    "delivery start: confirmed and server state 5",
+    "delivery dispatch: confirmed and server state 2",
+    "delivery complete: confirmed and server state 3",
+    "terminal order: no write actions",
+    "detail: all ten lifecycle fields retained",
+    "pickup: complete disabled before two-field verification",
+    "pickup: verification allows completion",
+    "restoration failure: original state/reason remain and submit recovers",
+    "restoration failure: internal stack never shown",
+    "restoration failure: explicit retry succeeds using server response",
+    "month: first-of-month half-open range for both endpoints",
+    "empty statistics: retains zero-filled chart series",
+    "statistics 500: safe feedback",
+    "ui04: URL merchantId ignored by API white lists",
+    "ui04: anonymous redirected",
+    "ui04: ADMIN rejected before data request",
+    "ui04: CUSTOMER rejected before data request",
+    "ui11: URL merchantId ignored by API white lists",
+    "ui11: anonymous redirected",
+    "ui11: ADMIN rejected before data request",
+    "ui11: CUSTOMER rejected before data request",
+    "ui05: URL merchantId ignored by API white lists",
+    "ui05: anonymous redirected",
+    "ui05: ADMIN rejected before data request",
+    "ui05: CUSTOMER rejected before data request",
+    "ui06: URL merchantId ignored by API white lists",
+    "ui06: anonymous redirected",
+    "ui06: ADMIN rejected before data request",
+    "ui06: CUSTOMER rejected before data request",
+    "40102: clears auth",
+    "403: no data or shop switch control",
+    "first complete queue: historical waiting order produces no notice",
+    "sound: no AudioContext before explicit user activation",
+    "sound: context created only after user gesture",
+    "new unpaid order: no acceptance notification or sound",
+    "new waiting order: number, exact amount and historical summary visible",
+    "new waiting order: count and timestamp updated",
+    "new waiting order: one scheduled sound",
+    "poll refresh: reason and detail stay open; unsent filter preserved",
+    "same waiting IDs: one notice and one sound each across refresh",
+    "queue polls: no overlapping requests",
+    "103 historical waiting orders: full two-page queue produces no notices",
+    "new order on display page one: reminder seen while current page/filter retained",
+    "audio rejection: text reminder, queue count and future refresh continue",
+    "mobile realtime reminder: no page horizontal overflow (390/390)",
+    "explicit pause: no requests during next timer interval",
+    "simulated visibilitychange hidden: no polling",
+    "repeated network failure: one inline status, no toast flood",
+    "network recovery: inline failure clears and timestamp remains readable",
+    "route leave: no further order reads or timers",
+    "session cleared: no subsequent protected order reads",
+    "no uncaught JavaScript exceptions",
+    "no Vue/component console warnings or errors"
+  ],
+  "failures": [],
+  "errors": [],
+  "warnings": [],
+  "screenshots": [
+    "edge-ui04-1366.png",
+    "edge-ui04-1920.png",
+    "edge-ui04-390.png",
+    "edge-ui11-1366.png",
+    "edge-ui11-1920.png",
+    "edge-ui11-390.png",
+    "edge-ui05-1366.png",
+    "edge-ui05-1920.png",
+    "edge-ui05-390.png",
+    "edge-ui06-1366.png",
+    "edge-ui06-1920.png",
+    "edge-ui06-390.png",
+    "edge-product-create-1366.png",
+    "edge-product-edit-1366.png",
+    "edge-stock-1366.png",
+    "edge-category-create-1366.png",
+    "edge-order-reject-1366.png",
+    "edge-pickup-1366.png",
+    "edge-product-create-390.png",
+    "edge-product-edit-390.png",
+    "edge-stock-390.png",
+    "edge-category-create-390.png",
+    "edge-order-reject-390.png",
+    "edge-pickup-390.png",
+    "edge-stock-conflict.png",
+    "edge-category-constraint.png",
+    "edge-delivery-completed.png",
+    "edge-restore-failure.png",
+    "edge-statistics-month.png",
+    "edge-statistics-empty.png",
+    "edge-statistics-error.png",
+    "edge-realtime-draft-preserved.png",
+    "edge-realtime-notices.png",
+    "edge-realtime-cross-page.png",
+    "edge-realtime-mobile-audio-denied.png",
+    "edge-realtime-network-failure.png"
+  ],
+  "observations": [
+    {
+      "label": "ui04-1366",
+      "time": "2026-12-11T04:12:08.915Z",
+      "state": {
+        "route": "/merchant/products",
+        "requests": 3,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 169.19999999995343
+          },
+          {
+            "method": "get",
+            "url": "/merchant/products",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 209.59999999997672
+          },
+          {
+            "method": "get",
+            "url": "/merchant/categories",
+            "params": {},
+            "body": null,
+            "at": 209.59999999997672
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "ui04-1920",
+      "time": "2026-12-11T04:12:09.335Z",
+      "state": {
+        "route": "/merchant/products",
+        "requests": 3,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 55.40000000002328
+          },
+          {
+            "method": "get",
+            "url": "/merchant/products",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 109.79999999993015
+          },
+          {
+            "method": "get",
+            "url": "/merchant/categories",
+            "params": {},
+            "body": null,
+            "at": 109.79999999993015
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "ui04-390",
+      "time": "2026-12-11T04:12:09.723Z",
+      "state": {
+        "route": "/merchant/products",
+        "requests": 3,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 53.800000000046566
+          },
+          {
+            "method": "get",
+            "url": "/merchant/products",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 87.69999999995343
+          },
+          {
+            "method": "get",
+            "url": "/merchant/categories",
+            "params": {},
+            "body": null,
+            "at": 87.80000000004657
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "ui11-1366",
+      "time": "2026-12-11T04:12:10.094Z",
+      "state": {
+        "route": "/merchant/categories",
+        "requests": 2,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 49.79999999993015
+          },
+          {
+            "method": "get",
+            "url": "/merchant/categories",
+            "params": {},
+            "body": null,
+            "at": 83.09999999997672
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "ui11-1920",
+      "time": "2026-12-11T04:12:10.433Z",
+      "state": {
+        "route": "/merchant/categories",
+        "requests": 2,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 44.70000000006985
+          },
+          {
+            "method": "get",
+            "url": "/merchant/categories",
+            "params": {},
+            "body": null,
+            "at": 78.20000000006985
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "ui11-390",
+      "time": "2026-12-11T04:12:10.768Z",
+      "state": {
+        "route": "/merchant/categories",
+        "requests": 2,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 60.09999999997672
+          },
+          {
+            "method": "get",
+            "url": "/merchant/categories",
+            "params": {},
+            "body": null,
+            "at": 93.40000000002328
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "ui05-1366",
+      "time": "2026-12-11T04:12:11.117Z",
+      "state": {
+        "route": "/merchant/orders",
+        "requests": 5,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 51.300000000046566
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 87.90000000002328
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 128.70000000006985
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 128.70000000006985
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 162.09999999997672
+          }
+        ],
+        "waiting": "待接单 1 笔",
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "ui05-1920",
+      "time": "2026-12-11T04:12:11.519Z",
+      "state": {
+        "route": "/merchant/orders",
+        "requests": 5,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 51.40000000002328
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 86
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 119.40000000002328
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 119.5
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 151.80000000004657
+          }
+        ],
+        "waiting": "待接单 1 笔",
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "ui05-390",
+      "time": "2026-12-11T04:12:11.839Z",
+      "state": {
+        "route": "/merchant/orders",
+        "requests": 5,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 50.79999999993015
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 86.40000000002328
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 119
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 119
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 151.19999999995343
+          }
+        ],
+        "waiting": "待接单 1 笔",
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "ui06-1366",
+      "time": "2026-12-11T04:12:12.296Z",
+      "state": {
+        "route": "/merchant/dashboard",
+        "requests": 3,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 47.40000000002328
+          },
+          {
+            "method": "get",
+            "url": "/merchant/stats/sales",
+            "params": {
+              "granularity": "day",
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-12"
+            },
+            "body": null,
+            "at": 154.30000000004657
+          },
+          {
+            "method": "get",
+            "url": "/merchant/stats/hot-products",
+            "params": {
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-12"
+            },
+            "body": null,
+            "at": 154.30000000004657
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "ui06-1920",
+      "time": "2026-12-11T04:12:12.783Z",
+      "state": {
+        "route": "/merchant/dashboard",
+        "requests": 3,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 71.20000000006985
+          },
+          {
+            "method": "get",
+            "url": "/merchant/stats/sales",
+            "params": {
+              "granularity": "day",
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-12"
+            },
+            "body": null,
+            "at": 127.80000000004657
+          },
+          {
+            "method": "get",
+            "url": "/merchant/stats/hot-products",
+            "params": {
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-12"
+            },
+            "body": null,
+            "at": 127.80000000004657
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "ui06-390",
+      "time": "2026-12-11T04:12:13.205Z",
+      "state": {
+        "route": "/merchant/dashboard",
+        "requests": 3,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 62.5
+          },
+          {
+            "method": "get",
+            "url": "/merchant/stats/sales",
+            "params": {
+              "granularity": "day",
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-12"
+            },
+            "body": null,
+            "at": 119.80000000004657
+          },
+          {
+            "method": "get",
+            "url": "/merchant/stats/hot-products",
+            "params": {
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-12"
+            },
+            "body": null,
+            "at": 119.80000000004657
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "catalog-dialogs-1366",
+      "time": "2026-12-11T04:12:14.452Z",
+      "state": {
+        "route": "/merchant/orders",
+        "requests": 5,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 46.90000000002328
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 82.30000000004657
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 115.80000000004657
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 115.80000000004657
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 148.30000000004657
+          }
+        ],
+        "waiting": "待接单 1 笔",
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "catalog-dialogs-390",
+      "time": "2026-12-11T04:12:15.791Z",
+      "state": {
+        "route": "/merchant/orders",
+        "requests": 5,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 48.699999999953434
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 84.5
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 117.40000000002328
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 117.40000000002328
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 150.19999999995343
+          }
+        ],
+        "waiting": "待接单 1 笔",
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "stock-validation-and-conflict",
+      "time": "2026-12-11T04:12:17.709Z",
+      "state": {
+        "route": "/merchant/products",
+        "requests": 4,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 51.20000000006985
+          },
+          {
+            "method": "get",
+            "url": "/merchant/products",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 86.20000000006985
+          },
+          {
+            "method": "get",
+            "url": "/merchant/categories",
+            "params": {},
+            "body": null,
+            "at": 86.20000000006985
+          },
+          {
+            "method": "get",
+            "url": "/merchant/products/21",
+            "params": {},
+            "body": null,
+            "at": 274.5
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "category-constraints",
+      "time": "2026-12-11T04:12:18.383Z",
+      "state": {
+        "route": "/merchant/categories",
+        "requests": 6,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 47.29999999993015
+          },
+          {
+            "method": "get",
+            "url": "/merchant/categories",
+            "params": {},
+            "body": null,
+            "at": 81.59999999997672
+          },
+          {
+            "method": "post",
+            "url": "/merchant/categories",
+            "params": {},
+            "body": {
+              "name": "经典奶油",
+              "sort": 0
+            },
+            "at": 325
+          },
+          {
+            "method": "post",
+            "url": "/merchant/categories",
+            "params": {},
+            "body": {
+              "name": "本轮模拟新分类",
+              "sort": 0
+            },
+            "at": 449
+          },
+          {
+            "method": "get",
+            "url": "/merchant/categories",
+            "params": {},
+            "body": null,
+            "at": 481.0999999999767
+          },
+          {
+            "method": "delete",
+            "url": "/merchant/categories/7",
+            "params": {},
+            "body": null,
+            "at": 532.4000000000233
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "delivery-lifecycle",
+      "time": "2026-12-11T04:12:19.579Z",
+      "state": {
+        "route": "/merchant/orders",
+        "requests": 22,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 492.69999999995343
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 524.7999999999302
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 524.7999999999302
+          },
+          {
+            "method": "patch",
+            "url": "/merchant/orders/77/status",
+            "params": {},
+            "body": {
+              "expectedStatus": 5,
+              "status": 2
+            },
+            "at": 642.0999999999767
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 675.2999999999302
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 707
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 707
+          },
+          {
+            "method": "patch",
+            "url": "/merchant/orders/77/status",
+            "params": {},
+            "body": {
+              "expectedStatus": 2,
+              "status": 3
+            },
+            "at": 827.5
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 860.5999999999767
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 892.4000000000233
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 892.4000000000233
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 1012.5
+          }
+        ],
+        "waiting": "待接单 1 笔",
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "pickup-verification",
+      "time": "2026-12-11T04:12:20.033Z",
+      "state": {
+        "route": "/merchant/orders",
+        "requests": 9,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 55.10000000009313
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 90.60000000009313
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 123.10000000009313
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 123.10000000009313
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 156.20000000006985
+          },
+          {
+            "method": "patch",
+            "url": "/merchant/orders/78/status",
+            "params": {},
+            "body": {
+              "expectedStatus": 6,
+              "status": 3
+            },
+            "at": 372.60000000009313
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 406.10000000009313
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 439.10000000009313
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 439.10000000009313
+          }
+        ],
+        "waiting": "待接单 1 笔",
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "restore-failure",
+      "time": "2026-12-11T04:12:20.628Z",
+      "state": {
+        "route": "/merchant/orders",
+        "requests": 13,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 84.30000000004657
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 117.70000000006985
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 117.70000000006985
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 150.80000000004657
+          },
+          {
+            "method": "post",
+            "url": "/merchant/orders/77/cancel",
+            "params": {},
+            "body": {
+              "reason": "库存容量不足仍需拒单"
+            },
+            "at": 311.60000000009313
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 344.60000000009313
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 375.70000000006985
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 375.70000000006985
+          },
+          {
+            "method": "post",
+            "url": "/merchant/orders/77/cancel",
+            "params": {},
+            "body": {
+              "reason": "库存容量不足仍需拒单"
+            },
+            "at": 518.3000000000466
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 550.9000000000233
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 582.4000000000233
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 582.4000000000233
+          }
+        ],
+        "waiting": "待接单 1 笔",
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "statistics-range-and-empty",
+      "time": "2026-12-11T04:12:22.231Z",
+      "state": {
+        "route": "/merchant/dashboard",
+        "requests": 3,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 54.09999999997672
+          },
+          {
+            "method": "get",
+            "url": "/merchant/stats/sales",
+            "params": {
+              "granularity": "day",
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-12"
+            },
+            "body": null,
+            "at": 112.5
+          },
+          {
+            "method": "get",
+            "url": "/merchant/stats/hot-products",
+            "params": {
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-12"
+            },
+            "body": null,
+            "at": 112.5
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "isolation-and-access",
+      "time": "2026-12-11T04:12:27.255Z",
+      "state": {
+        "route": "/merchant/dashboard",
+        "requests": 3,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 48.20000000006985
+          },
+          {
+            "method": "get",
+            "url": "/merchant/stats/sales",
+            "params": {
+              "granularity": "day",
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-12"
+            },
+            "body": null,
+            "at": 108.10000000009313
+          },
+          {
+            "method": "get",
+            "url": "/merchant/stats/hot-products",
+            "params": {
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-12"
+            },
+            "body": null,
+            "at": 108.10000000009313
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 0,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "real-time-payment-reminder-and-drafts",
+      "time": "2026-12-11T04:12:37.205Z",
+      "state": {
+        "route": "/merchant/orders",
+        "requests": 31,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/merchant/orders/6000",
+            "params": {},
+            "body": null,
+            "at": 9225.399999999907
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 9257.699999999953
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 9289.399999999907
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 9321.399999999907
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/6001",
+            "params": {},
+            "body": null,
+            "at": 9353.5
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 9495.300000000047
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/6001",
+            "params": {},
+            "body": null,
+            "at": 9528.699999999953
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/6000",
+            "params": {},
+            "body": null,
+            "at": 9561.800000000047
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 9595.600000000093
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 9628.399999999907
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 9661
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/6000",
+            "params": {},
+            "body": null,
+            "at": 9692.300000000047
+          }
+        ],
+        "waiting": "待接单 3 笔",
+        "notices": [
+          {
+            "id": "6001",
+            "text": "MOCK202612116001 · ¥256.00历史快照 · 草莓奶油蛋糕（6寸 · 历史规格）× 2查看订单关闭提醒"
+          },
+          {
+            "id": "6000",
+            "text": "MOCK202612116000 · ¥256.00历史快照 · 草莓奶油蛋糕（6寸 · 历史规格）× 2查看订单关闭提醒"
+          }
+        ],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 1,
+          "soundPlays": 2
+        }
+      }
+    },
+    {
+      "label": "real-time-cross-page-baseline-and-filters",
+      "time": "2026-12-11T04:12:41.128Z",
+      "state": {
+        "route": "/merchant/orders",
+        "requests": 50,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/merchant/orders/1091",
+            "params": {},
+            "body": null,
+            "at": 3381.600000000093
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/1090",
+            "params": {},
+            "body": null,
+            "at": 3416.8000000000466
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/1089",
+            "params": {},
+            "body": null,
+            "at": 3450.399999999907
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/1088",
+            "params": {},
+            "body": null,
+            "at": 3485.3000000000466
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/1087",
+            "params": {},
+            "body": null,
+            "at": 3520.3000000000466
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/1086",
+            "params": {},
+            "body": null,
+            "at": 3553.8000000000466
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/1085",
+            "params": {},
+            "body": null,
+            "at": 3588
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/1084",
+            "params": {},
+            "body": null,
+            "at": 3621.100000000093
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/1083",
+            "params": {},
+            "body": null,
+            "at": 3655.600000000093
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 3688.6999999999534
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 2,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 3720.5
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/9000",
+            "params": {},
+            "body": null,
+            "at": 3755.3000000000466
+          }
+        ],
+        "waiting": "待接单 104 笔",
+        "notices": [
+          {
+            "id": "9000",
+            "text": "MOCK202612119000 · ¥256.00历史快照 · 草莓奶油蛋糕（6寸 · 历史规格）× 2查看订单关闭提醒"
+          }
+        ],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "real-time-audio-denied-and-mobile-notice",
+      "time": "2026-12-11T04:12:44.613Z",
+      "state": {
+        "route": "/merchant/orders",
+        "requests": 11,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 103.30000000004657
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 141.89999999990687
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 176.30000000004657
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 176.39999999990687
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 212.30000000004657
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 3216.1999999999534
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/7000",
+            "params": {},
+            "body": null,
+            "at": 3249.1999999999534
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 3280.5
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 3313
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 3344.6999999999534
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/7000",
+            "params": {},
+            "body": null,
+            "at": 3377.6999999999534
+          }
+        ],
+        "waiting": "待接单 2 笔",
+        "notices": [
+          {
+            "id": "7000",
+            "text": "MOCK202612117000 · ¥256.00历史快照 · 草莓奶油蛋糕（6寸 · 历史规格）× 2查看订单关闭提醒"
+          }
+        ],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    },
+    {
+      "label": "real-time-pause-visibility-network-and-cleanup",
+      "time": "2026-12-11T04:13:03.929Z",
+      "state": {
+        "route": "/login?redirect=/merchant/orders",
+        "requests": 5,
+        "lastRequests": [
+          {
+            "method": "get",
+            "url": "/users/me",
+            "params": {},
+            "body": null,
+            "at": 59.5999999998603
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 10
+            },
+            "body": null,
+            "at": 94
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/78",
+            "params": {},
+            "body": null,
+            "at": 127
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders/77",
+            "params": {},
+            "body": null,
+            "at": 127
+          },
+          {
+            "method": "get",
+            "url": "/merchant/orders",
+            "params": {
+              "page": 1,
+              "size": 100,
+              "status": 7
+            },
+            "body": null,
+            "at": 160.89999999990687
+          }
+        ],
+        "notices": [],
+        "runtime": {
+          "pendingPolls": 0,
+          "maxPendingPolls": 1,
+          "audioContexts": 0,
+          "soundPlays": 0
+        }
+      }
+    }
+  ],
+  "temporaryProfile": "C:\\Users\\xiaochao\\AppData\\Local\\Temp\\cake-phase11-edge-NMXmj5"
+}

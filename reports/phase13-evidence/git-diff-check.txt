@@ -1,0 +1,36 @@
+﻿git : warning: in the working copy of 'PROJECT_STATUS.md', LF will be replaced by CRLF the next time Git touches it
+所在位置 行:1 字符: 337
++ ... it-diff-stat-final.txt" -Encoding UTF8; git diff --check 2>&1 | Out-F ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'TODO.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/plan/PHASE_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/requirements/TRACEABILITY_MATRIX.md', LF will be replaced by CRLF the next time G
+it touches it
+warning: in the working copy of 'frontend/src/admin/management.test.js', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'frontend/src/admin/useAdminList.js', LF will be replaced by CRLF the next time Git tou
+ches it
+warning: in the working copy of 'frontend/src/api/orders.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/api/statistics.js', LF will be replaced by CRLF the next time Git touches
+ it
+warning: in the working copy of 'frontend/src/api/statistics.test.js', LF will be replaced by CRLF the next time Git to
+uches it
+warning: in the working copy of 'frontend/src/application.test.js', LF will be replaced by CRLF the next time Git touch
+es it
+warning: in the working copy of 'frontend/src/layouts/AdminLayout.vue', LF will be replaced by CRLF the next time Git t
+ouches it
+warning: in the working copy of 'frontend/src/layouts/layouts.test.js', LF will be replaced by CRLF the next time Git t
+ouches it
+warning: in the working copy of 'frontend/src/merchant/orderMonitor.js', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'frontend/src/router/index.js', LF will be replaced by CRLF the next time Git touches i
+t
+warning: in the working copy of 'frontend/src/views/admin/MerchantsView.vue', LF will be replaced by CRLF the next time
+ Git touches it
+warning: in the working copy of 'frontend/src/views/admin/UsersView.vue', LF will be replaced by CRLF the next time Git
+ touches it
+warning: in the working copy of 'frontend/src/views/shop/MyOrdersView.vue', LF will be replaced by CRLF the next time G
+it touches it

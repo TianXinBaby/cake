@@ -1,15 +1,15 @@
 <script setup>
-import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { listShopCategories, listShopProducts, getShopMerchant } from '../../api/catalog.js'
 import { useCartStore } from '../../stores/cart.js'
 import { fieldErrorsFrom, keywordError } from '../../catalog/validation.js'
 import ProductImage from '../../components/catalog/ProductImage.vue'
 import AdminPagination from '../../components/admin/AdminPagination.vue'
 import FieldErrors from '../../components/admin/FieldErrors.vue'
+import LoadingState from '../../components/ui/LoadingState.vue'
 
 const route = useRoute()
-const router = useRouter()
 const cart = useCartStore()
 const merchantId = computed(() => String(route.params.merchantId ?? ''))
 const categories = ref([])
@@ -24,50 +24,66 @@ const fieldErrors = ref({})
 const shopName = ref('')
 const shop = ref(null)
 let request = 0
+let shopRequest = 0
+const shopError = ref('')
+const categoryError = ref('')
 
 const unavailable = computed(() => errorCode.value === 40404)
 const shopTitle = computed(() => shop.value?.name || shopName.value
   || (merchantId.value ? `店铺 ${merchantId.value}` : '本店商品'))
 
-async function loadShop() {
+async function loadShop(current, selectedMerchant) {
   try {
-    shop.value = await getShopMerchant(merchantId.value)
-  } catch {
-    // 店铺不可用由商品列表统一提示；此处只影响电话/地址展示。
+    const result = await getShopMerchant(selectedMerchant)
+    if (current !== shopRequest) return
+    shop.value = result
+  } catch (reason) {
+    if (current !== shopRequest) return
     shop.value = null
+    shopError.value = reason.message
+    if (reason.code === 40404) { errorCode.value = 40404; error.value = reason.message; records.value = [] }
   }
 }
 
-async function loadCategories() {
+async function loadCategories(current, selectedMerchant) {
   try {
-    const list = await listShopCategories(merchantId.value)
-    categories.value = Array.isArray(list) ? list : []
-  } catch {
-    // 店铺不可用由商品列表统一提示；分类失败不清空已选条件。
+    const list = await listShopCategories(selectedMerchant)
+    if (current !== shopRequest) return
+    categories.value = (Array.isArray(list) ? list : []).filter((category) => String(category.merchantId) === selectedMerchant)
+  } catch (reason) {
+    if (current !== shopRequest) return
     categories.value = []
+    categoryError.value = reason.message
+    if (reason.code === 40404) { errorCode.value = 40404; error.value = reason.message; records.value = [] }
   }
 }
 
 async function load() {
+  const current = ++request
+  const selectedMerchant = merchantId.value
   if (!/^[1-9][0-9]{0,19}$/.test(merchantId.value)) {
     error.value = '店铺编号格式不正确，请从商家列表重新进入。'
+    errorCode.value = 400
+    records.value = []
+    total.value = 0
+    loading.value = false
     return
   }
-  const current = ++request
   loading.value = true
   error.value = ''
   errorCode.value = null
   fieldErrors.value = {}
   try {
     const page = await listShopProducts({
-      merchantId: merchantId.value,
+      merchantId: selectedMerchant,
       page: query.page,
       size: query.size,
       categoryId: query.categoryId,
       keyword: query.keyword,
     })
     if (current !== request) return
-    records.value = Array.isArray(page.records) ? page.records : []
+    records.value = (Array.isArray(page.records) ? page.records : [])
+      .filter((product) => String(product.merchantId) === selectedMerchant)
     total.value = page.total ?? records.value.length
     if (records.value[0]?.merchantName) shopName.value = records.value[0].merchantName
   } catch (reason) {
@@ -104,9 +120,15 @@ function changePage(page) { query.page = page; load() }
 function changeSize(size) { query.size = size; query.page = 1; load() }
 function productPath(id) { return `/shop/products/${encodeURIComponent(id)}` }
 
-onMounted(async () => {
-  await Promise.all([loadCategories(), loadShop(), load()])
-})
+async function loadAll() {
+  const current = ++shopRequest
+  const selectedMerchant = merchantId.value
+  shopError.value = ''
+  categoryError.value = ''
+  if (!/^[1-9][0-9]{0,19}$/.test(selectedMerchant)) { await load(); return }
+  await Promise.all([load(), loadCategories(current, selectedMerchant), loadShop(current, selectedMerchant)])
+}
+onMounted(loadAll)
 
 watch(merchantId, async () => {
   query.page = 1
@@ -116,8 +138,11 @@ watch(merchantId, async () => {
   shopName.value = ''
   shop.value = null
   categories.value = []
-  await Promise.all([loadCategories(), loadShop(), load()])
+  records.value = []
+  total.value = 0
+  await loadAll()
 })
+onBeforeUnmount(() => { request++; shopRequest++ })
 </script>
 
 <template>
@@ -125,6 +150,7 @@ watch(merchantId, async () => {
     <header class="shop-header">
       <div class="shop-brand"><span class="brand-mark" aria-hidden="true">糕</span><strong>蛋糕店订单管理系统</strong></div>
       <div class="shop-header-actions">
+        <RouterLink class="shop-quiet-link" to="/merchants">商家列表</RouterLink>
         <RouterLink v-if="cart.hasItems" class="shop-quiet-link" to="/checkout">选购 {{ cart.count }} 件</RouterLink>
         <RouterLink class="shop-quiet-link" to="/orders/mine">我的订单</RouterLink>
         <span class="shop-tag">本店商品</span>
@@ -135,7 +161,7 @@ watch(merchantId, async () => {
       <section v-if="unavailable" class="shop-panel shop-error" role="alert">
         <h1>店铺不存在或已停用</h1>
         <p>该店铺当前不可浏览，请返回重新选择商家。</p>
-        <button type="button" class="primary-button" @click="router.back()">返回上一页</button>
+        <RouterLink class="shop-link-button" to="/merchants">返回商家列表</RouterLink>
       </section>
 
       <template v-else>
@@ -148,6 +174,12 @@ watch(merchantId, async () => {
             <p v-if="shop?.description" class="shop-intro">{{ shop.description }}</p>
           </div>
           <p class="shop-note">售罄商品仍会展示，但不能下单；切换店铺前请确认清空当前选购。</p>
+        </section>
+
+        <section v-if="shopError || categoryError" class="shop-panel shop-error" role="alert">
+          <p v-if="shopError">店铺资料暂时不可用：{{ shopError }}</p>
+          <p v-if="categoryError">商品分类暂时不可用：{{ categoryError }}</p>
+          <button type="button" :disabled="loading" @click="loadAll">重新加载店铺信息</button>
         </section>
 
         <section class="shop-toolbar" aria-label="筛选商品">
@@ -175,6 +207,8 @@ watch(merchantId, async () => {
           <button type="button" :disabled="loading" @click="load">重新加载</button>
         </div>
 
+        <LoadingState v-if="loading" label="正在加载商品…" />
+
         <section class="product-grid" :aria-busy="loading">
           <RouterLink v-for="product in records" :key="product.id" :to="productPath(product.id)" class="product-card">
             <ProductImage :src="product.image" :alt="`${product.name} ${product.spec}`" />
@@ -186,6 +220,7 @@ watch(merchantId, async () => {
               <p :class="['product-stock', { soldout: product.stock === 0 }]">
                 {{ product.stock === 0 ? '已售罄' : `库存 ${product.stock} 件` }}
               </p>
+              <span class="shop-quiet-link">{{ product.stock === 0 ? '查看商品详情' : '查看并选购' }}</span>
             </div>
           </RouterLink>
           <p v-if="!records.length" class="shop-empty">

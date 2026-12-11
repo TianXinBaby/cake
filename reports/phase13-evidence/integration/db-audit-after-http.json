@@ -1,0 +1,50 @@
+{
+  "auditedBy": "Lead",
+  "auditMode": "read-only SELECT against dedicated test database; no DDL/DML performed by audit",
+  "database": "cake_order_system_phase2_test",
+  "transport": "MySQL 8.0.19 on 127.0.0.1:3306 (local MySQL80 service)",
+  "auditedAt": "2026-12-11T19:21:10+08:00",
+  "before": {
+    "sys_user": 3,
+    "cake_merchant": 1,
+    "cake_category": 1,
+    "cake_product": 2,
+    "cake_order": 3,
+    "cake_order_item": 3
+  },
+  "afterHttp": {
+    "sys_user": 3,
+    "cake_merchant": 1,
+    "cake_category": 1,
+    "cake_product": 2,
+    "cake_order": 6,
+    "cake_order_item": 6
+  },
+  "expectedDelta": {
+    "cake_order": 3,
+    "cake_order_item": 3,
+    "note": "Only the three real HTTP-created orders (delivery 340, pickup 341, cancelled 342) and their three items were added."
+  },
+  "orders": [
+    { "id": "337", "status": 4, "orderType": 1, "totalAmount": "128.00", "payTime": null, "cancelReason": "UNPAID_TIMEOUT", "note": "Lead fixture expired unpaid order; canceled by real HTTP 40908 payment attempt (timeout branch)" },
+    { "id": "338", "status": 0, "orderType": 1, "totalAmount": "168.00", "payTime": null, "cancelReason": null, "note": "Lead fixture expired unpaid order; untouched, reserved for Chrome browser 40908 case" },
+    { "id": "339", "status": 0, "orderType": 1, "totalAmount": "256.00", "payTime": null, "cancelReason": null, "note": "Lead fixture expired unpaid order; untouched, reserved for Edge browser 40908 case" },
+    { "id": "340", "status": 3, "orderType": 1, "totalAmount": "256.00", "lifecycle": "paid/accept/start/delivery/complete all non-null", "note": "Created by real HTTP delivery flow, completed" },
+    { "id": "341", "status": 3, "orderType": 2, "totalAmount": "168.00", "lifecycle": "paid/accept/start/ready/complete non-null; deliveryTime null", "note": "Created by real HTTP pickup flow, completed" },
+    { "id": "342", "status": 4, "orderType": 1, "totalAmount": "128.00", "payTime": null, "cancelReason": "Phase13真实联调取消", "note": "Created by real HTTP then cancelled by customer before payment" }
+  ],
+  "products": [
+    { "id": "233", "price": "128.00", "stock": 49, "status": 1, "note": "initial 50; net -1 = -2 for order 340 +1 restored by fixture order 337 timeout cancellation; order 342 deduction and cancel restore net 0" },
+    { "id": "234", "price": "168.00", "stock": 49, "status": 1, "note": "initial 50; -1 for order 341; fixture order 338 untouched" }
+  ],
+  "existingRowsPreserved": {
+    "deletedRows": 0,
+    "unexpectedUpdates": 0,
+    "note": "Fixture rows 337-339 and the three accounts/merchant/category/products are the only pre-existing rows; none deleted. sys_user login counters/update_time may change as a normal side effect of real login (login_fail_count returned to 0 after a successful login). No business field of orders 338/339/products was modified by business flows except documented stock changes."
+  },
+  "devDatabase": {
+    "name": "cake_order_system",
+    "connected": false,
+    "note": "Only read-only verification that the local MySQL service is the same installation; the development database cake_order_system was never used by the JAR/HTTP/browser rounds. Its row counts stayed 6 sys_user / 3 cake_merchant / 16 cake_product / 18 cake_order (inspection only; not changed)."
+  }
+}

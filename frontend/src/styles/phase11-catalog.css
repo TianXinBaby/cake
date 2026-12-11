@@ -1,0 +1,8 @@
+/* Phase 11: catalog form bodies reuse the Phase 9 modal and its keyboard behavior. */
+.catalog-product-modal .cake-dialog { width: min(700px, 100%); }
+.catalog-stock-modal .cake-dialog { width: min(560px, 100%); }
+:is(.catalog-product-modal, .catalog-category-modal) .merchant-form-grid { margin-top: var(--cake-space-6); }
+@media (max-width: 600px) {
+  :is(.catalog-product-modal, .catalog-category-modal, .catalog-stock-modal).cake-overlay { padding: var(--cake-space-3); }
+  :is(.catalog-product-modal, .catalog-category-modal, .catalog-stock-modal) .cake-dialog { max-height: calc(100dvh - 24px); }
+}

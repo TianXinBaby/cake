@@ -1,42 +1,34 @@
 <script setup>
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth.js'
-import { logout } from '../api/auth.js'
+import RoleLayout from './RoleLayout.vue'
 
 const store = useAuthStore()
+const route = useRoute()
 const router = useRouter()
-const leaving = ref(false)
-async function signOut() {
-  if (leaving.value) return
-  leaving.value = true
-  try {
-    await logout()
-    if (!store.isAuthenticated) await router.replace('/login')
-  } catch {
-    if (!store.isAuthenticated) await router.replace('/login')
-  } finally { leaving.value = false }
-}
+const invalidated = ref(false)
+const identity = () => [store.token, store.user?.id, store.user?.merchantId, store.user?.role, store.user?.status]
+const enteredIdentity = identity()
+
+// 登录凭据或经营归属变化后卸载旧页面；不清除后来登录的新会话。
+watch(identity, (current) => {
+  if (invalidated.value || current.every((value, index) => value === enteredIdentity[index])) return
+  invalidated.value = true
+  router.replace({ path: '/login', query: { redirect: route.fullPath } })
+}, { flush: 'sync' })
+
+const navigation = [
+  { to: '/merchant/products', label: '商品管理' },
+  { to: '/merchant/categories', label: '分类管理' },
+  { to: '/merchant/orders', label: '订单管理' },
+  { to: '/merchant/dashboard', label: '数据统计' },
+]
 </script>
 
 <template>
-  <div class="admin-shell merchant-shell">
-    <header class="admin-header">
-      <div><span class="brand-mark" aria-hidden="true">糕</span><strong>蛋糕店订单管理系统</strong><span class="admin-badge">商家中心</span></div>
-      <div class="admin-session">
-        <span>{{ store.user?.nickname || store.user?.username }}</span>
-        <button type="button" :disabled="leaving" @click="signOut">{{ leaving ? '正在退出…' : '退出登录' }}</button>
-      </div>
-    </header>
-    <div class="admin-workspace">
-      <aside class="admin-sidebar">
-        <span class="nav-caption">本店经营</span>
-        <nav aria-label="商家导航">
-          <RouterLink to="/merchant/products">商品管理</RouterLink>
-          <RouterLink to="/merchant/categories">分类管理</RouterLink>
-        </nav>
-      </aside>
-      <main class="admin-main"><RouterView /></main>
-    </div>
-  </div>
+  <RoleLayout role="merchant" label="商家中心" caption="本店经营" navigation-label="商家导航" :navigation="navigation">
+    <template v-if="!invalidated"><slot><RouterView /></slot></template>
+    <p v-else class="management-note" role="status">登录状态已变化，请重新进入商家中心。</p>
+  </RoleLayout>
 </template>

@@ -1,0 +1,42 @@
+﻿{
+    "auditedBy":  "Lead",
+    "at":  "2026-12-11T19:34:22.6639441+08:00",
+    "database":  "cake_order_system_phase2_test",
+    "result":  "PASS",
+    "preCleanupCounts":  {
+                             "sys_user":  3,
+                             "cake_merchant":  1,
+                             "cake_category":  1,
+                             "cake_product":  2,
+                             "cake_order":  12,
+                             "cake_order_item":  12
+                         },
+    "postCleanupCounts":  {
+                              "sys_user":  0,
+                              "cake_merchant":  0,
+                              "cake_category":  0,
+                              "cake_product":  0,
+                              "cake_order":  0,
+                              "cake_order_item":  0
+                          },
+    "removedRows":  {
+                        "sys_user":  3,
+                        "cake_product":  2,
+                        "cake_merchant":  1,
+                        "cake_order_item":  12,
+                        "cake_order":  12,
+                        "cake_category":  1
+                    },
+    "method":  "exact primary-key ranges/IDs recorded during this round, single transaction, no TRUNCATE/DROP/DDL, AUTO_INCREMENT not reset",
+    "devDatabase":  {
+                        "used":  false,
+                        "name":  "cake_order_system",
+                        "rowCountsUnchanged":  {
+                                                   "cake_product":  16,
+                                                   "cake_order":  18,
+                                                   "cake_merchant":  3,
+                                                   "sys_user":  6
+                                               }
+                    },
+    "mysqlService":  "Local MySQL80 service was already running before this round; only root client connections to the dedicated test database were used; the service itself was not started/stopped/reconfigured; credential was provided by the owner at runtime and is not recorded in any file"
+}

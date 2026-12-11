@@ -10,13 +10,16 @@ import AdminPagination from '../../components/admin/AdminPagination.vue'
 import FieldErrors from '../../components/admin/FieldErrors.vue'
 import ConfirmDialog from '../../components/catalog/ConfirmDialog.vue'
 import ProductImage from '../../components/catalog/ProductImage.vue'
+import '../../styles/phase11-catalog.css'
 
 const { store, handleError } = useMerchantAccess()
 const list = useMerchantProductList(listProducts)
 const { filters, query, records, total, loading, error, fieldErrors } = list
 const categories = ref([])
 const categoryError = ref('')
+const actionError = ref('')
 const categoriesById = computed(() => new Map(categories.value.map((category) => [category.id, category])))
+let categoryRequest = 0
 
 const formOpen = ref(false)
 const editing = ref(null)
@@ -30,6 +33,8 @@ const stockForm = reactive({ delta: '', expectedStock: 0 })
 const stockBusy = ref(false)
 const stockError = ref('')
 const stockErrors = ref({})
+const stockNeedsRefresh = ref(false)
+const staleStockProducts = new Set()
 
 const statusTarget = ref(null)
 const statusBusy = ref(false)
@@ -42,6 +47,8 @@ const stopError = ref('')
 const stopErrors = ref({})
 
 const creating = computed(() => editing.value === null)
+const formSummary = computed(() => Object.keys(formErrors.value).length ? { form: ['请检查表单中提示的字段。'] } : {})
+const stockSummary = computed(() => Object.keys(stockErrors.value).length ? { form: ['请检查库存调整中提示的字段。'] } : {})
 const formFields = computed(() => [
   { name: 'categoryId', label: '商品分类', type: 'select' },
   { name: 'name', label: '商品名称', type: 'text', hint: '不同规格可使用相同名称。' },
@@ -53,14 +60,18 @@ const formFields = computed(() => [
 ])
 
 async function loadCategories() {
+  const request = ++categoryRequest
+  const token = store.token
   try {
     const result = await listCategories()
+    if (request !== categoryRequest || store.token !== token) return
     categories.value = Array.isArray(result) ? result : []
     categoryError.value = ''
   } catch (reason) {
+    if (request !== categoryRequest || (store.token !== token && store.isAuthenticated)) return
     categories.value = []
     categoryError.value = reason.message
-    await handleError(reason, store.token)
+    await handleError(reason, token)
   }
 }
 
@@ -79,10 +90,12 @@ function openCreate() {
 async function openEdit(product) {
   if (saving.value || stockBusy.value || openingEdit.value) return
   openingEdit.value = true
+  actionError.value = ''
+  const token = store.token
   try {
-    // 编辑前重新读取当前库存与上下架状态，避免使用列表中的旧行。
-    let fresh = product
-    try { fresh = await getProduct(product.id) } catch { fresh = product }
+    // 详情读取失败时不使用列表旧行打开表单；资源归属和可用性以服务器为准。
+    const fresh = await getProduct(product.id)
+    if (store.token !== token) return
     editing.value = fresh
     Object.assign(form, {
       categoryId: fresh.categoryId, name: fresh.name, spec: fresh.spec, price: fresh.price,
@@ -92,6 +105,11 @@ async function openEdit(product) {
     submitError.value = ''
     formOpen.value = true
     if (!categories.value.length) loadCategories()
+  } catch (reason) {
+    if (store.token === token || !store.isAuthenticated) {
+      actionError.value = reason.message
+      await handleError(reason, token)
+    }
   } finally {
     openingEdit.value = false
   }
@@ -114,11 +132,13 @@ async function submitForm() {
   try {
     if (creating.value) await createProduct(payload)
     else await updateProduct(editing.value.id, payload)
+    if (store.token !== token) return
     ElMessage.success(creating.value ? '商品已创建，当前为下架状态' : '商品信息已保存')
     formOpen.value = false
     editing.value = null
     await list.load()
   } catch (reason) {
+    if (store.token !== token && store.isAuthenticated) return
     formErrors.value = fieldErrorsFrom(reason, ['categoryId', 'name', 'spec', 'price', 'stock', 'image', 'description'])
     submitError.value = reason.message
     await handleError(reason, token)
@@ -128,16 +148,42 @@ async function submitForm() {
 }
 
 function openStock(product) {
-  if (stockBusy.value || saving.value) return
+  if (stockBusy.value || saving.value || openingEdit.value) return
   stockTarget.value = { ...product }
   stockForm.delta = ''
   stockForm.expectedStock = product.stock
-  stockError.value = ''
+  stockError.value = staleStockProducts.has(product.id) ? '库存已变化，请先重新获取最新库存并确认。' : ''
   stockErrors.value = {}
+  stockNeedsRefresh.value = staleStockProducts.has(product.id)
+}
+
+async function refreshCurrentStock(token, message = '库存已变化') {
+  const id = stockTarget.value?.id
+  if (!id) return
+  try {
+    const fresh = await getProduct(id)
+    if (store.token !== token || stockTarget.value?.id !== id) return
+    stockForm.expectedStock = fresh.stock
+    stockTarget.value = { ...fresh }
+    staleStockProducts.delete(id)
+    stockNeedsRefresh.value = false
+    stockError.value = `${message}（当前库存 ${fresh.stock} 件，已刷新，请确认后重试）`
+  } catch (reason) {
+    if (store.token !== token && store.isAuthenticated) return
+    stockError.value = `${message}（获取最新库存失败；重新获取成功并确认前不会提交调整）`
+    await handleError(reason, token)
+  }
 }
 
 async function submitStock() {
   if (stockBusy.value || !stockTarget.value) return
+  // A failed conflict refresh cannot reuse the stale expectedStock. This action
+  // only retries the read; a successful read still requires a separate confirm.
+  if (stockNeedsRefresh.value) {
+    stockBusy.value = true
+    try { await refreshCurrentStock(store.token) } finally { stockBusy.value = false }
+    return
+  }
   const { payload, errors } = stockInput(stockForm)
   stockErrors.value = errors
   stockError.value = ''
@@ -146,19 +192,19 @@ async function submitStock() {
   const token = store.token
   try {
     const result = await adjustStock(stockTarget.value.id, payload)
+    if (store.token !== token) return
+    staleStockProducts.delete(stockTarget.value.id)
     ElMessage.success(`库存已更新为 ${result.stock} 件`)
     stockTarget.value = null
     await list.load()
   } catch (reason) {
+    if (store.token !== token && store.isAuthenticated) return
     stockError.value = reason.message
     stockErrors.value = fieldErrorsFrom(reason, ['delta', 'expectedStock'])
     if (reason.code === 40911 && stockTarget.value) {
-      try {
-        const fresh = await getProduct(stockTarget.value.id)
-        stockForm.expectedStock = fresh.stock
-        stockTarget.value = { ...fresh }
-        stockError.value = `${reason.message}（当前库存 ${fresh.stock} 件，已刷新，请确认后重试）`
-      } catch { /* 刷新失败时保留后端提示 */ }
+      stockNeedsRefresh.value = true
+      staleStockProducts.add(stockTarget.value.id)
+      await refreshCurrentStock(token, reason.message)
     }
     await handleError(reason, token)
   } finally {
@@ -167,7 +213,7 @@ async function submitStock() {
 }
 
 function openStatus(product) {
-  if (statusBusy.value) return
+  if (statusBusy.value || openingEdit.value) return
   statusTarget.value = { id: product.id, name: product.name, status: product.status,
     next: product.status === 1 ? 0 : 1, categoryId: product.categoryId }
   statusError.value = ''
@@ -180,10 +226,12 @@ async function submitStatus() {
   const token = store.token
   try {
     await setProductStatus(statusTarget.value.id, statusTarget.value.next)
+    if (store.token !== token) return
     ElMessage.success(statusTarget.value.next === 1 ? '商品已上架' : '商品已下架')
     statusTarget.value = null
     await list.load()
   } catch (reason) {
+    if (store.token !== token && store.isAuthenticated) return
     statusError.value = reason.message
     statusErrors.value = fieldErrorsFrom(reason, ['status'])
     await handleError(reason, token)
@@ -193,7 +241,7 @@ async function submitStatus() {
 }
 
 function openDelete(product) {
-  if (stopBusy.value) return
+  if (stopBusy.value || openingEdit.value) return
   stopTarget.value = { id: product.id, name: product.name }
   stopError.value = ''
   stopErrors.value = {}
@@ -205,10 +253,12 @@ async function submitDelete() {
   const token = store.token
   try {
     await deleteProduct(stopTarget.value.id)
+    if (store.token !== token) return
     ElMessage.success('商品已删除')
     stopTarget.value = null
     await list.load()
   } catch (reason) {
+    if (store.token !== token && store.isAuthenticated) return
     stopError.value = reason.message
     stopErrors.value = fieldErrorsFrom(reason, [])
     await handleError(reason, token)
@@ -234,7 +284,7 @@ onMounted(loadCategories)
         <h1>商品管理</h1>
         <p>仅维护本店商品；新商品默认下架，库存使用增减量调整。</p>
       </div>
-      <button class="primary-button" type="button" :disabled="saving || stockBusy" @click="openCreate">新增商品</button>
+      <button class="primary-button" type="button" :disabled="saving || stockBusy || statusBusy || stopBusy || openingEdit" @click="openCreate">新增商品</button>
     </div>
 
     <section class="management-card">
@@ -275,10 +325,11 @@ onMounted(loadCategories)
         <span>{{ error }}</span>
         <button type="button" :disabled="loading" @click="list.load">重新加载</button>
       </div>
+      <p v-if="actionError" class="list-error" role="alert">商品详情读取失败：{{ actionError }}，请重新查询后再试。</p>
       <FieldErrors id="product-page-errors" :messages="fieldErrors.page" />
       <FieldErrors id="product-size-errors" :messages="fieldErrors.size" />
 
-      <div class="table-scroll" :aria-busy="loading">
+      <div class="table-scroll" :aria-busy="loading" tabindex="0" role="region" aria-label="本店商品列表，可横向滚动">
         <table class="admin-table">
           <caption class="visually-hidden">本店商品列表</caption>
           <thead>
@@ -301,10 +352,10 @@ onMounted(loadCategories)
               <td><span :class="['status-pill', product.status === 1 ? 'enabled' : 'disabled']">{{ product.status === 1 ? '已上架' : '已下架' }}</span></td>
               <td>
                 <div class="row-actions">
-                  <button type="button" :disabled="loading || saving || stockBusy || statusBusy || stopBusy" @click="openEdit(product)">编辑</button>
-                  <button type="button" :disabled="loading || saving || stockBusy || statusBusy || stopBusy" @click="openStock(product)">库存</button>
-                  <button type="button" :disabled="loading || saving || stockBusy || statusBusy || stopBusy" @click="openStatus(product)">{{ statusActionLabel(product) }}</button>
-                  <button type="button" class="danger-button" :disabled="loading || saving || stockBusy || statusBusy || stopBusy" @click="openDelete(product)">删除</button>
+                  <button type="button" :disabled="loading || saving || stockBusy || statusBusy || stopBusy || openingEdit" @click="openEdit(product)">编辑</button>
+                  <button type="button" :disabled="loading || saving || stockBusy || statusBusy || stopBusy || openingEdit" @click="openStock(product)">库存</button>
+                  <button type="button" :disabled="loading || saving || stockBusy || statusBusy || stopBusy || openingEdit" @click="openStatus(product)">{{ statusActionLabel(product) }}</button>
+                  <button type="button" class="danger-button" :disabled="loading || saving || stockBusy || statusBusy || stopBusy || openingEdit" @click="openDelete(product)">删除</button>
                 </div>
               </td>
             </tr>
@@ -319,12 +370,11 @@ onMounted(loadCategories)
     </section>
     <p class="management-note">本店编号：{{ store.user?.merchantId }}（只读）。普通编辑不会修改库存与上下架状态；分类禁用后不能上架。</p>
 
-    <div v-if="formOpen" class="admin-overlay" @keydown.esc="closeForm">
-      <section class="admin-dialog product-dialog" role="dialog" aria-modal="true" aria-labelledby="product-form-title" :aria-busy="saving">
-        <div class="dialog-heading">
-          <h2 id="product-form-title">{{ creating ? '新增商品' : '编辑商品' }}</h2>
-          <button type="button" :disabled="saving" aria-label="关闭表单" @click="closeForm">关闭</button>
-        </div>
+    <ConfirmDialog v-if="formOpen" class="catalog-product-modal"
+      :title="creating ? '新增商品' : '编辑商品'" :confirm-label="creating ? '创建' : '保存'"
+      :busy="saving" busy-label="正在保存…" :error="submitError" :field-errors="formSummary"
+      @cancel="closeForm" @confirm="submitForm">
+      <div class="product-dialog">
         <form novalidate autocomplete="off" @submit.prevent="submitForm">
           <div class="merchant-form-grid">
             <div v-for="field in formFields" :key="field.name" :class="['form-field', { 'full-width': field.type === 'textarea' }]">
@@ -345,18 +395,14 @@ onMounted(loadCategories)
               <FieldErrors :id="`product-${field.name}-errors`" :messages="formErrors[field.name]" />
             </div>
           </div>
-          <p v-if="submitError" class="operation-error" role="alert">{{ submitError }}，可保留当前内容后重试。</p>
-          <div class="dialog-actions">
-            <button type="button" :disabled="saving" @click="closeForm">取消</button>
-            <button class="primary-button" type="submit" :disabled="saving">{{ saving ? '正在保存…' : creating ? '创建' : '保存' }}</button>
-          </div>
         </form>
-      </section>
-    </div>
+      </div>
+    </ConfirmDialog>
 
-    <div v-if="stockTarget" class="admin-overlay" @keydown.esc="!stockBusy && (stockTarget = null)">
-      <section class="admin-dialog stock-dialog" role="dialog" aria-modal="true" aria-labelledby="stock-title" :aria-busy="stockBusy">
-        <h2 id="stock-title">调整库存</h2>
+    <ConfirmDialog v-if="stockTarget" class="catalog-stock-modal" title="调整库存" :confirm-label="stockNeedsRefresh ? '重新获取库存' : '确认调整'"
+      :busy="stockBusy" :error="stockError" :field-errors="stockSummary"
+      @cancel="stockTarget = null" @confirm="submitStock">
+      <div class="stock-dialog">
         <p class="stock-summary">“{{ stockTarget.name }}” {{ stockTarget.spec }}，当前库存 <strong>{{ stockTarget.stock }}</strong> 件。</p>
         <form novalidate @submit.prevent="submitStock">
           <div class="merchant-form-grid">
@@ -364,7 +410,7 @@ onMounted(loadCategories)
               <label for="stock-delta">增减量<span class="required-mark" aria-hidden="true"> *</span></label>
               <input id="stock-delta" v-model="stockForm.delta" type="number" step="1" :disabled="stockBusy"
                 :aria-invalid="Boolean(stockErrors.delta)" aria-describedby="stock-delta-errors">
-              <small class="field-hint">正数增加、负数减少，不能为 0。</small>
+              <small class="field-hint">正数增加、负数减少，不能为 0；调整后库存须为 0～2147483647。</small>
               <FieldErrors id="stock-delta-errors" :messages="stockErrors.delta" />
             </div>
             <div class="form-field">
@@ -374,14 +420,9 @@ onMounted(loadCategories)
               <FieldErrors id="stock-expected-errors" :messages="stockErrors.expectedStock" />
             </div>
           </div>
-          <p v-if="stockError" class="operation-error" role="alert">{{ stockError }}</p>
-          <div class="dialog-actions">
-            <button type="button" :disabled="stockBusy" @click="stockTarget = null">取消</button>
-            <button class="primary-button" type="submit" :disabled="stockBusy">{{ stockBusy ? '正在提交…' : '确认调整' }}</button>
-          </div>
         </form>
-      </section>
-    </div>
+      </div>
+    </ConfirmDialog>
 
     <ConfirmDialog v-if="statusTarget"
       :title="statusTarget.next === 1 ? '确认上架商品' : '确认下架商品'"

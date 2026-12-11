@@ -1,4 +1,4 @@
-import { onMounted, reactive, ref } from 'vue'
+import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth.js'
 import { fieldErrorsFrom } from './validation.js'
@@ -29,8 +29,11 @@ export function useAdminList(fetchPage) {
   const error = ref('')
   const fieldErrors = ref({})
   let request = 0
+  let disposed = false
+  onBeforeUnmount(() => { disposed = true; request += 1 })
 
   async function load() {
+    if (disposed) return
     const currentRequest = ++request
     const token = store.token
     loading.value = true

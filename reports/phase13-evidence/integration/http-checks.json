@@ -1,0 +1,1205 @@
+{
+  "status": "PASS",
+  "apiMode": "REAL Spring Boot HTTP + REAL MySQL 8.0.19 (TCP 127.0.0.1:3306, dedicated test database cake_order_system_phase2_test; read-only DB audit executed by Lead via db-audit-*.json)",
+  "baseUrl": "http://127.0.0.1:8080",
+  "startedAt": "2026-12-11T11:19:22.130Z",
+  "finishedAt": "2026-12-11T11:19:23.676Z",
+  "checks": [
+    {
+      "name": "infra.readiness.realBackendReachable",
+      "method": "GET",
+      "path": "/api/merchants?page=1&size=1",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "baseUrl": "http://127.0.0.1:8080",
+        "apiMode": "REAL Spring Boot HTTP + REAL MySQL 8.0.19 (TCP 127.0.0.1:3306, dedicated test database cake_order_system_phase2_test; read-only DB audit executed by Lead via db-audit-*.json)",
+        "readiness": {
+          "port": 8080,
+          "baseUrl": "http://127.0.0.1:8080",
+          "jarPath": "D:\\study\\cake\\backend\\target\\cake-order-platform-0.0.1-SNAPSHOT.jar",
+          "jarSha256": "1FAF9498CAE37BDF1B009987D34679BB9C1B53CF566DBAF01DCBD8CF9852F159",
+          "startedAt": "2026-12-11T19:15:21.7323108+08:00",
+          "database": "cake_order_system_phase2_test",
+          "transport": "127.0.0.1:3306 dedicated test database; dev DB cake_order_system untouched",
+          "fixturePath": "D:\\study\\cake\\backend\\target\\phase13-evidence\\fixture.json",
+          "ready": true,
+          "mysql": {
+            "exe": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe",
+            "user": "root",
+            "database": "cake_order_system_phase2_test"
+          }
+        },
+        "probeAttempts": 1,
+        "probeResponse": {
+          "observedHttpStatus": 200,
+          "observedBusinessCode": 200
+        }
+      }
+    },
+    {
+      "name": "infra.fixture.loaded",
+      "method": "FILE",
+      "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\fixture.json",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "createdAt": "2026-12-11T19:12:04.9959534+08:00",
+        "database": "cake_order_system_phase2_test",
+        "transport": "127.0.0.1:3306 dedicated test database (dev DB untouched)",
+        "merchant": {
+          "userId": "1626",
+          "merchantId": "663",
+          "merchantName": "Phase13 实时联调店",
+          "phoneTail": "139****1003"
+        },
+        "customer1": {
+          "userId": "1627",
+          "phoneTail": "139****1001"
+        },
+        "customer2": {
+          "userId": "1628",
+          "phoneTail": "139****1002"
+        },
+        "categoryId": "9223372036854776306",
+        "productId": "233",
+        "product2Id": "234",
+        "expiredOrderIds": [
+          "337",
+          "338",
+          "339"
+        ]
+      }
+    },
+    {
+      "name": "db.audit.beforeCounts.leadProvided",
+      "method": "FILE",
+      "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-before.json",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "executedBy": "Lead (plan C; script did not connect MySQL)",
+        "database": "cake_order_system_phase2_test",
+        "counts": {
+          "sys_user": 3,
+          "cake_merchant": 1,
+          "cake_category": 1,
+          "cake_product": 2,
+          "cake_order": 3,
+          "cake_order_item": 3
+        },
+        "note": "before 计数由 Lead 在执行任何 HTTP 写操作之前写入 db-audit-before.json；脚本只读取"
+      }
+    },
+    {
+      "name": "login.wrongPassword.rejected",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "httpStatus": 401,
+      "businessCode": 40101,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 401,
+          "businessCode": 40101
+        },
+        "observedHttpStatus": 401,
+        "observedBusinessCode": 40101
+      }
+    },
+    {
+      "name": "login.nonexistentAccount.rejected",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "httpStatus": 401,
+      "businessCode": 40101,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 401,
+          "businessCode": 40101
+        },
+        "phoneTail": "138****0000",
+        "observedHttpStatus": 401,
+        "observedBusinessCode": 40101
+      }
+    },
+    {
+      "name": "login.customer1.success",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "expectedRole": "CUSTOMER",
+        "tokenIssued": true,
+        "tokenType": "Bearer",
+        "expiresAtPresent": true,
+        "userRole": "CUSTOMER",
+        "userIdMatchesFixture": true,
+        "merchantBindingMatches": null
+      }
+    },
+    {
+      "name": "login.customer2.success",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "expectedRole": "CUSTOMER",
+        "tokenIssued": true,
+        "tokenType": "Bearer",
+        "expiresAtPresent": true,
+        "userRole": "CUSTOMER",
+        "userIdMatchesFixture": true,
+        "merchantBindingMatches": null
+      }
+    },
+    {
+      "name": "login.merchant.success",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "expectedRole": "MERCHANT",
+        "tokenIssued": true,
+        "tokenType": "Bearer",
+        "expiresAtPresent": true,
+        "userRole": "MERCHANT",
+        "userIdMatchesFixture": true,
+        "merchantBindingMatches": true
+      }
+    },
+    {
+      "name": "catalog.product.read",
+      "method": "GET",
+      "path": "/api/products/233",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "productId": "233",
+        "price": "128.00",
+        "merchantIdMatches": true,
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "create.delivery.first201.status0",
+      "method": "POST",
+      "path": "/api/orders",
+      "httpStatus": 201,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "orderId": "340",
+        "orderNo": "a649c0d1b70643a885883294208985d1",
+        "status": 0,
+        "statusName": "待付款",
+        "orderType": 1,
+        "replayed": false,
+        "requestIdEchoed": true,
+        "observedHttpStatus": 201,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "create.delivery.serverCalculatedAmount",
+      "method": "POST",
+      "path": "/api/orders",
+      "httpStatus": 201,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "catalogPrice": "128.00",
+        "expectedTotal": "256.00",
+        "actualTotal": "256.00",
+        "item": {
+          "productId": "233",
+          "productName": "实时联调6寸蛋糕",
+          "price": "128.00",
+          "quantity": 2,
+          "subtotal": "256.00"
+        },
+        "source": "totalAmount and each line subtotal are server-computed from cake_product.price; the request body never sends price/amount/total"
+      }
+    },
+    {
+      "name": "create.delivery.protectedFieldsNotExposed",
+      "method": "POST",
+      "path": "/api/orders",
+      "httpStatus": 201,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "userIdAbsent": true,
+        "requestHashAbsent": true,
+        "rawJsonContainsUserId": false,
+        "rawJsonContainsRequestHash": false,
+        "customerOrderContract": "OrderDetailView has no userId field; requestHash is never exposed"
+      }
+    },
+    {
+      "name": "allowedActions.afterCreate.containsPayCancel",
+      "method": "POST",
+      "path": "/api/orders",
+      "httpStatus": 201,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "allowedActions": [
+          "pay",
+          "cancel"
+        ]
+      }
+    },
+    {
+      "name": "create.delivery.replayIdempotent",
+      "method": "POST",
+      "path": "/api/orders",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "sameOrderId": true,
+        "replayedFlag": true,
+        "expected": {
+          "httpStatus": 200,
+          "businessCode": 200
+        },
+        "note": "first create is 201; same requestId + same content must replay as 200 without a second row",
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "permission.create.bodyUserId.rejected",
+      "method": "POST",
+      "path": "/api/orders",
+      "httpStatus": 403,
+      "businessCode": 40302,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 403,
+          "businessCode": 40302
+        },
+        "note": "request body userId is a protected control field; no order was created",
+        "observedHttpStatus": 403,
+        "observedBusinessCode": 40302
+      }
+    },
+    {
+      "name": "payment.delivery.success.status7",
+      "method": "POST",
+      "path": "/api/orders/340/payment",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 7,
+        "statusName": "待接单",
+        "payTimePresent": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "payment.delivery.customerDetail.status7",
+      "method": "GET",
+      "path": "/api/orders/340",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 7,
+        "payTimeMatchesPaymentResponse": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "payment.delivery.customerList.status7",
+      "method": "GET",
+      "path": "/api/orders?page=1&size=100",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 7,
+        "statusName": "待接单",
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "merchant.list.discoverWaitingOrder",
+      "method": "GET",
+      "path": "/api/merchant/orders?status=7&page=1&size=100",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "orderId": "340",
+        "orderNoMatchesCreateResponse": true,
+        "status": 7,
+        "merchantAllowedActions": [
+          "accept",
+          "cancel"
+        ],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "merchant.accept.waitingToPreparing",
+      "method": "POST",
+      "path": "/api/merchant/orders/340/accept",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 1,
+        "statusName": "待制作",
+        "acceptTimePresent": true,
+        "allowedActions": [
+          "start",
+          "cancel"
+        ],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "merchant.accept.customerDetail.status1",
+      "method": "GET",
+      "path": "/api/orders/340",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 1,
+        "acceptTimeMatchesMerchantResponse": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "merchant.accept.customerList.status1",
+      "method": "GET",
+      "path": "/api/orders?page=1&size=100",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 1,
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.delivery.start.merchantWrite",
+      "method": "PATCH",
+      "path": "/api/merchant/orders/340/status",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "expectedStatus": 1,
+        "targetStatus": 5,
+        "status": 5,
+        "statusName": "制作中",
+        "startTimePresent": true,
+        "allowedActions": [
+          "dispatch"
+        ],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.delivery.start.customerDetail",
+      "method": "GET",
+      "path": "/api/orders/340",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 5,
+        "statusName": "制作中",
+        "startTimeMatchesMerchantResponse": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.delivery.start.customerList",
+      "method": "GET",
+      "path": "/api/orders?page=1&size=100",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 5,
+        "statusName": "制作中",
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.delivery.dispatch.merchantWrite",
+      "method": "PATCH",
+      "path": "/api/merchant/orders/340/status",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "expectedStatus": 5,
+        "targetStatus": 2,
+        "status": 2,
+        "statusName": "配送中",
+        "deliveryTimePresent": true,
+        "allowedActions": [
+          "complete"
+        ],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.delivery.dispatch.customerDetail",
+      "method": "GET",
+      "path": "/api/orders/340",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 2,
+        "statusName": "配送中",
+        "deliveryTimeMatchesMerchantResponse": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.delivery.dispatch.customerList",
+      "method": "GET",
+      "path": "/api/orders?page=1&size=100",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 2,
+        "statusName": "配送中",
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.delivery.complete.merchantWrite",
+      "method": "PATCH",
+      "path": "/api/merchant/orders/340/status",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "expectedStatus": 2,
+        "targetStatus": 3,
+        "status": 3,
+        "statusName": "已完成",
+        "completeTimePresent": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.delivery.complete.customerDetail",
+      "method": "GET",
+      "path": "/api/orders/340",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 3,
+        "statusName": "已完成",
+        "completeTimeMatchesMerchantResponse": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.delivery.complete.customerList",
+      "method": "GET",
+      "path": "/api/orders?page=1&size=100",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 3,
+        "statusName": "已完成",
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.delivery.timeline.consistency",
+      "method": "GET",
+      "path": "/api/orders/340",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "payTimeImmutable": true,
+        "acceptTimeImmutable": true,
+        "startTimeImmutable": true,
+        "deliveryTimeImmutable": true,
+        "completeTimeMatchesLastWrite": true,
+        "lifecycleChronological": true
+      }
+    },
+    {
+      "name": "catalog.product2.read",
+      "method": "GET",
+      "path": "/api/products/234",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "productId": "234",
+        "price": "168.00",
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "create.pickup.first201.status0",
+      "method": "POST",
+      "path": "/api/orders",
+      "httpStatus": 201,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "orderId": "341",
+        "orderNo": "7013387c0413499ab88abe6c47824a61",
+        "status": 0,
+        "statusName": "待付款",
+        "orderType": 2,
+        "addressNull": true,
+        "observedHttpStatus": 201,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "create.pickup.serverCalculatedAmount",
+      "method": "POST",
+      "path": "/api/orders",
+      "httpStatus": 201,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "catalogPrice": "168.00",
+        "expectedTotal": "168.00",
+        "actualTotal": "168.00"
+      }
+    },
+    {
+      "name": "allowedActions.pickupAfterCreate.containsPayCancel",
+      "method": "POST",
+      "path": "/api/orders",
+      "httpStatus": 201,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "allowedActions": [
+          "pay",
+          "cancel"
+        ]
+      }
+    },
+    {
+      "name": "payment.pickup.success.status7",
+      "method": "POST",
+      "path": "/api/orders/341/payment",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 7,
+        "payTimePresent": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "merchant.accept.pickup.waitingToPreparing",
+      "method": "POST",
+      "path": "/api/merchant/orders/341/accept",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 1,
+        "statusName": "待制作",
+        "allowedActions": [
+          "start",
+          "cancel"
+        ],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.pickup.start.merchantWrite",
+      "method": "PATCH",
+      "path": "/api/merchant/orders/341/status",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "expectedStatus": 1,
+        "targetStatus": 5,
+        "status": 5,
+        "statusName": "制作中",
+        "startTimePresent": true,
+        "allowedActions": [
+          "ready"
+        ],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.pickup.start.customerDetail",
+      "method": "GET",
+      "path": "/api/orders/341",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 5,
+        "statusName": "制作中",
+        "startTimeMatchesMerchantResponse": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.pickup.start.customerList",
+      "method": "GET",
+      "path": "/api/orders?page=1&size=100",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 5,
+        "statusName": "制作中",
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.pickup.ready.merchantWrite",
+      "method": "PATCH",
+      "path": "/api/merchant/orders/341/status",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "expectedStatus": 5,
+        "targetStatus": 6,
+        "status": 6,
+        "statusName": "待自提",
+        "readyTimePresent": true,
+        "allowedActions": [
+          "complete"
+        ],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.pickup.ready.customerDetail",
+      "method": "GET",
+      "path": "/api/orders/341",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 6,
+        "statusName": "待自提",
+        "readyTimeMatchesMerchantResponse": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.pickup.ready.customerList",
+      "method": "GET",
+      "path": "/api/orders?page=1&size=100",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 6,
+        "statusName": "待自提",
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.pickup.complete.merchantWrite",
+      "method": "PATCH",
+      "path": "/api/merchant/orders/341/status",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "expectedStatus": 6,
+        "targetStatus": 3,
+        "status": 3,
+        "statusName": "已完成",
+        "completeTimePresent": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.pickup.complete.customerDetail",
+      "method": "GET",
+      "path": "/api/orders/341",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 3,
+        "statusName": "已完成",
+        "completeTimeMatchesMerchantResponse": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.pickup.complete.customerList",
+      "method": "GET",
+      "path": "/api/orders?page=1&size=100",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 3,
+        "statusName": "已完成",
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "fulfil.pickup.readyTime.onlyForPickup",
+      "method": "GET",
+      "path": "/api/orders/341",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "readyTimeMatchesMerchantResponse": true,
+        "deliveryTimeNull": true,
+        "startTimeImmutable": true
+      }
+    },
+    {
+      "name": "fulfil.pickup.timeline.consistency",
+      "method": "GET",
+      "path": "/api/orders/341",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "completeTimePresent": true,
+        "lifecycleChronological": true
+      }
+    },
+    {
+      "name": "create.cancelOrder.first201",
+      "method": "POST",
+      "path": "/api/orders",
+      "httpStatus": 201,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "orderId": "342",
+        "status": 0,
+        "statusName": "待付款",
+        "observedHttpStatus": 201,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "cancel.precondition.detailAllowedActions",
+      "method": "GET",
+      "path": "/api/orders/342",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "allowedActions": [
+          "pay",
+          "cancel"
+        ],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "cancel.success.status4",
+      "method": "POST",
+      "path": "/api/orders/342/cancel",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 4,
+        "statusName": "已取消",
+        "cancelReasonMatches": true,
+        "cancelTimePresent": true,
+        "payTimeNull": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "cancel.customerDetail.status4",
+      "method": "GET",
+      "path": "/api/orders/342",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 4,
+        "cancelReason": "Phase13真实联调取消",
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "cancel.customerList.status4",
+      "method": "GET",
+      "path": "/api/orders?page=1&size=100",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 4,
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "cancel.again.rejectedWithRealCode",
+      "method": "POST",
+      "path": "/api/orders/342/cancel",
+      "httpStatus": 409,
+      "businessCode": 40905,
+      "ok": true,
+      "detail": {
+        "note": "second cancellation must not succeed; the real HTTP/business code is recorded as-is (ORDER-06 backend yields 40905 ALREADY_CANCELLED)",
+        "observedHttpStatus": 409,
+        "observedBusinessCode": 40905
+      }
+    },
+    {
+      "name": "timeout.fixtureOrder.pendingStatus0",
+      "method": "GET",
+      "path": "/api/orders/{expiredOrderIds}",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "candidates": [
+          {
+            "id": "337",
+            "httpStatus": 200,
+            "businessCode": 200,
+            "status": 0,
+            "statusName": "待付款",
+            "cancelReason": null,
+            "payTimePresent": false
+          },
+          {
+            "id": "338",
+            "httpStatus": 200,
+            "businessCode": 200,
+            "status": 0,
+            "statusName": "待付款",
+            "cancelReason": null,
+            "payTimePresent": false
+          },
+          {
+            "id": "339",
+            "httpStatus": 200,
+            "businessCode": 200,
+            "status": 0,
+            "statusName": "待付款",
+            "cancelReason": null,
+            "payTimePresent": false
+          }
+        ],
+        "chosenExpiredOrderId": "337",
+        "note": "at least one fixture expired order must still be status=0 (待付款) before the payment request for the true 40908 branch; if all were auto-cancelled by the 60s timeout scan, this is an infrastructure ordering problem",
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "timeout.payment40908",
+      "method": "POST",
+      "path": "/api/orders/337/payment",
+      "httpStatus": 409,
+      "businessCode": 40908,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 409,
+          "businessCode": 40908
+        },
+        "observedHttpStatus": 409,
+        "observedBusinessCode": 40908
+      }
+    },
+    {
+      "name": "timeout.customerDetail.status4",
+      "method": "GET",
+      "path": "/api/orders/337",
+      "httpStatus": 200,
+      "businessCode": 200,
+      "ok": true,
+      "detail": {
+        "status": 4,
+        "statusName": "已取消",
+        "cancelReason": "UNPAID_TIMEOUT",
+        "payTimeNull": true,
+        "cancelTimePresent": true,
+        "allowedActions": [],
+        "observedHttpStatus": 200,
+        "observedBusinessCode": 200
+      }
+    },
+    {
+      "name": "timeout.paymentAgain.rejected",
+      "method": "POST",
+      "path": "/api/orders/337/payment",
+      "httpStatus": 409,
+      "businessCode": 40906,
+      "ok": true,
+      "detail": {
+        "expectedExampleCodes": [
+          40905,
+          40906
+        ],
+        "note": "the real code is recorded as-is; a successful re-payment would be a defect",
+        "observedHttpStatus": 409,
+        "observedBusinessCode": 40906
+      }
+    },
+    {
+      "name": "permission.customer2.otherOrderDetail",
+      "method": "GET",
+      "path": "/api/orders/340",
+      "httpStatus": 404,
+      "businessCode": 40402,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 404,
+          "businessCode": 40402
+        },
+        "note": "another customer must not read or infer this order",
+        "observedHttpStatus": 404,
+        "observedBusinessCode": 40402
+      }
+    },
+    {
+      "name": "permission.list.userIdQuery.rejected",
+      "method": "GET",
+      "path": "/api/orders?userId={otherCustomerId}",
+      "httpStatus": 403,
+      "businessCode": 40302,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 403,
+          "businessCode": 40302
+        },
+        "note": "customer list must derive ownership from the JWT only",
+        "observedHttpStatus": 403,
+        "observedBusinessCode": 40302
+      }
+    },
+    {
+      "name": "permission.anonymous.list",
+      "method": "GET",
+      "path": "/api/orders",
+      "httpStatus": 401,
+      "businessCode": 40102,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 401,
+          "businessCode": 40102
+        },
+        "observedHttpStatus": 401,
+        "observedBusinessCode": 40102
+      }
+    },
+    {
+      "name": "permission.customer.merchantList",
+      "method": "GET",
+      "path": "/api/merchant/orders",
+      "httpStatus": 403,
+      "businessCode": 40302,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 403,
+          "businessCode": 40302
+        },
+        "observedHttpStatus": 403,
+        "observedBusinessCode": 40302
+      }
+    },
+    {
+      "name": "permission.merchant.customerList",
+      "method": "GET",
+      "path": "/api/orders",
+      "httpStatus": 403,
+      "businessCode": 40302,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 403,
+          "businessCode": 40302
+        },
+        "observedHttpStatus": 403,
+        "observedBusinessCode": 40302
+      }
+    },
+    {
+      "name": "permission.merchant.nonexistentOrderDetail",
+      "method": "GET",
+      "path": "/api/merchant/orders/18446744073709551615",
+      "httpStatus": 404,
+      "businessCode": 40402,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 404,
+          "businessCode": 40402
+        },
+        "note": "single-merchant fixture has no second store; cross-store isolation is covered by this 40402 plus backend/unit tests",
+        "observedHttpStatus": 404,
+        "observedBusinessCode": 40402
+      }
+    },
+    {
+      "name": "permission.merchant.nonexistentOrderWrite",
+      "method": "PATCH",
+      "path": "/api/merchant/orders/18446744073709551615/status",
+      "httpStatus": 404,
+      "businessCode": 40402,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 404,
+          "businessCode": 40402
+        },
+        "observedHttpStatus": 404,
+        "observedBusinessCode": 40402
+      }
+    },
+    {
+      "name": "permission.nonexistentOrderDetail",
+      "method": "GET",
+      "path": "/api/orders/18446744073709551615",
+      "httpStatus": 404,
+      "businessCode": 40402,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 404,
+          "businessCode": 40402
+        },
+        "observedHttpStatus": 404,
+        "observedBusinessCode": 40402
+      }
+    },
+    {
+      "name": "permission.customer2.otherExpiredOrder",
+      "method": "GET",
+      "path": "/api/orders/337",
+      "httpStatus": 404,
+      "businessCode": 40402,
+      "ok": true,
+      "detail": {
+        "expected": {
+          "httpStatus": 404,
+          "businessCode": 40402
+        },
+        "observedHttpStatus": 404,
+        "observedBusinessCode": 40402
+      }
+    },
+    {
+      "name": "allowedActions.boundaries",
+      "method": "MULTI",
+      "path": "/api/orders + /api/orders/{id}",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "afterCreatePendingPayment": [
+          "pay",
+          "cancel"
+        ],
+        "afterPayment": [],
+        "afterCancelled": [],
+        "afterCompleted": [],
+        "expectation": "待付款含 pay/cancel；支付后、取消后、完成后均为 []（服务端计算，客户端请求不能提交 allowedActions）"
+      }
+    }
+  ],
+  "failures": [],
+  "notes": [
+    "apiMode=REAL Spring Boot HTTP + REAL MySQL 8.0.19 (TCP 127.0.0.1:3306, dedicated test database cake_order_system_phase2_test; read-only DB audit executed by Lead via db-audit-*.json)；全部断言通过真实 HTTP 请求 Spring Boot JAR (http://127.0.0.1:8080)，未使用任何 mock adapter。",
+    "所有 JWT 均来自 POST /api/auth/login 的真实响应，脚本不生成/不伪造 token；token 仅存在于进程内存。",
+    "基础设施实际为 127.0.0.1:8080 真实 JAR + 127.0.0.1:3306 专用测试数据库 cake_order_system_phase2_test（MySQL80 服务）；dev 库 cake_order_system 未被本联调使用。原任务基线的命名管道隔离实例方案已由 Lead 放弃。",
+    "C 方案：六表前后数据库审计由 Lead 执行（db-audit-before.json / db-audit-after-http.json）；本脚本绝不连接 MySQL、不执行任何 DB 语句，http-db-audit.json 由 --merge-audit 模式仅读取上述 Lead 文件后汇总生成。",
+    "证据文件不包含明文密码或 JWT；夹具手机号在证据中掩码显示。",
+    "脚本未删除任何数据库行、未清理夹具、未停止 MySQL/JAR/Vite；浏览器联调和 Lead 清理可继续使用当前数据。",
+    "本脚本不覆盖浏览器 UI 实时刷新与轮询（属于 task-2/4/5 的 CDP 证据范围）。",
+    "已知限制：fixture 只有一家商家，因此“商家访问他店订单”以不存在订单的 40402 与后端/单元测试佐证，未构造第二家真实店铺。",
+    "已知限制：40908 三连只使用 expiredOrderIds[0]；其余过期订单按 Lead 指令保留给随后的 Chrome/Edge 浏览器 40908 用例。",
+    "已知限制：后端 OrderTimeoutTask 默认 60s 扫描会取消过期未付订单；本轮已按 Lead readiness 记录以启动参数关闭扫描，保证 40908 可达。",
+    "全部断言通过。"
+  ]
+}

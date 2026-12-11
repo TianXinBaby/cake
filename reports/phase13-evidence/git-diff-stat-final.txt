@@ -1,0 +1,18 @@
+﻿ PROJECT_STATUS.md                          |  24 ++-
+ TODO.md                                    |  36 +++-
+ docs/plan/PHASE_PLAN.md                    |  26 ++-
+ docs/requirements/TRACEABILITY_MATRIX.md   |  32 ++-
+ frontend/src/admin/management.test.js      |   4 +-
+ frontend/src/admin/useAdminList.js         |   5 +-
+ frontend/src/api/orders.js                 |   7 +-
+ frontend/src/api/statistics.js             |  13 ++
+ frontend/src/api/statistics.test.js        |  30 ++-
+ frontend/src/application.test.js           |   2 +-
+ frontend/src/layouts/AdminLayout.vue       |  18 +-
+ frontend/src/layouts/layouts.test.js       |   6 +-
+ frontend/src/merchant/orderMonitor.js      |  45 +---
+ frontend/src/router/index.js               |   2 +
+ frontend/src/views/admin/MerchantsView.vue |  92 +++++++-
+ frontend/src/views/admin/UsersView.vue     |  58 ++++-
+ frontend/src/views/shop/MyOrdersView.vue   | 329 ++++++++++++++++++++++++-----
+ 17 files changed, 608 insertions(+), 121 deletions(-)

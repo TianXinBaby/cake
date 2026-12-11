@@ -4,7 +4,7 @@ import { useAuthStore } from '../stores/auth.js'
 import http from './http.js'
 import {
   adjustStock, createCategory, createProduct, deleteCategory, deleteProduct, getProduct, getShopProduct,
-  listCategories, listProducts, listShopCategories, listShopProducts, setCategoryStatus, setProductStatus,
+  listCategories, listProducts, listShopCategories, listShopProducts, listShopMerchants, getShopMerchant, setCategoryStatus, setProductStatus,
   updateCategory, updateProduct,
 } from './catalog.js'
 
@@ -27,6 +27,14 @@ afterEach(() => { http.defaults.adapter = originalAdapter })
 function config() { return adapter.mock.calls[0][0] }
 
 describe('公开商品与分类接口（API-02、15、16）', () => {
+  it('公开商家列表只发送分页和关键字，详情保留大整数ID', async () => {
+    await listShopMerchants({ page: 2, size: 20, keyword: '莓果', status: 0, userId: '12', merchantId: '5' })
+    expect(config().url).toBe('/merchants')
+    expect(config().params).toEqual({ page: 2, size: 20, keyword: '莓果' })
+    adapter.mockClear()
+    await getShopMerchant(id)
+    expect(config().url).toBe(`/merchants/${id}`)
+  })
   it('匿名分页查询携带所选店铺、分类与关键字，且不添加 Bearer', async () => {
     await listShopProducts({ merchantId: '5', page: 2, size: 20, categoryId: '9', keyword: '草莓' })
     expect(config()).toMatchObject({ method: 'get', url: '/products', baseURL: '/api' })

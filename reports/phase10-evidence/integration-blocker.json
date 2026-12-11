@@ -1,0 +1,11 @@
+{
+  "target": "127.0.0.1:3319/cake_order_system_phase8_2_test",
+  "dataDirectory": "D:/study/cake/backend/target/phase8_2-runtime/mysql-data",
+  "startup": "normal authentication; no skip-grant-tables; TLS required",
+  "credentialProbe": "SQLState 28000, error 1045",
+  "businessSql": "not executed",
+  "fixtures": "not created",
+  "production3306": "not connected",
+  "shutdown": "Task-owned wrapper PID 16088 and verified child PID 29928 terminated; final processes absent and port 3319 not listening. Credential unavailable, therefore not a credentialed graceful shutdown.",
+  "realHttp": "NOT_EXECUTED"
+}

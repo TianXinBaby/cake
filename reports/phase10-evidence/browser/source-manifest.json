@@ -1,0 +1,282 @@
+{
+  "capturedAt": "2026-12-10T20:34:57.8801826+08:00",
+  "head": "25b17e1a05046597e35a797788e1a8d4a6a2826b",
+  "files": [
+    {
+      "path": "frontend/src\\composables\\useSignOut.js",
+      "sha256": "4A4D68028248E33CC618A6E04F9DA9B474B72CFB16EC2D6F92F1D2945009EE4D"
+    },
+    {
+      "path": "frontend/src\\views\\shop\\ShopProductsView.vue",
+      "sha256": "50B03E69205B6EF10EB6659CD8864045B3CF7C146AD3F275E81640E8DFF73C75"
+    },
+    {
+      "path": "frontend/src\\views\\shop\\ProductDetailView.vue",
+      "sha256": "F9628EF1D6B3050224C6C071D0CC89217414EE7D9CFF40455D4E637DE7937B68"
+    },
+    {
+      "path": "frontend/src\\views\\shop\\MyOrdersView.vue",
+      "sha256": "FB4650089DB4F0E95DDF5F1880C299AEDFEEDB95D9F0CAEF998819CF7CB2FFCA"
+    },
+    {
+      "path": "frontend/src\\views\\shop\\MerchantsView.vue",
+      "sha256": "1B3B8BEFCD5406D08CB9B25139F9A542C1B99E22157BFD154B119F3ED9F2D9C4"
+    },
+    {
+      "path": "frontend/src\\views\\shop\\MerchantDetailView.vue",
+      "sha256": "716C334B9DD6E25EF392B0277E2B5906ADC8349D4E57BBA9F2F8AC2879640B8F"
+    },
+    {
+      "path": "frontend/src\\views\\shop\\CheckoutView.vue",
+      "sha256": "F4D015F8BEA144CB8B38D05DB4BA1024B3FDAC3219196AA772D2E54CA1C42FB4"
+    },
+    {
+      "path": "frontend/src\\views\\profile\\ProfileView.vue",
+      "sha256": "FE022B54A14137199AAD32C77A4B67B9124C7705B3F1272A80D3D2D7A3492267"
+    },
+    {
+      "path": "frontend/src\\views\\merchant\\ProductsView.vue",
+      "sha256": "2B3D457BFFF4B95CEED8EDF49E1B88EA0C4D0BF0DD97F013882F7508D6570467"
+    },
+    {
+      "path": "frontend/src\\views\\merchant\\OrdersView.vue",
+      "sha256": "91EA8A76F6298218F5CF292591BBC898C10C86020E894F2D3596C0057C785A18"
+    },
+    {
+      "path": "frontend/src\\views\\merchant\\CategoriesView.vue",
+      "sha256": "1D40D84068EC15E20C93261495E8CD3C03E386B820E184D861630253D0C51BFF"
+    },
+    {
+      "path": "frontend/src\\views\\auth\\validation.js",
+      "sha256": "80BCDFAC3E7D62692BEBEB3CF55EF55E40AA8CCCDC5E3B76135832F5C932B07E"
+    },
+    {
+      "path": "frontend/src\\views\\auth\\RegisterView.vue",
+      "sha256": "26C84186694D51831DCEDE099B31997D09F34C3D828D847A7A44183BAD3EC1A2"
+    },
+    {
+      "path": "frontend/src\\views\\auth\\LoginView.vue",
+      "sha256": "9826A316215F42BBE0B99B7D3FD098471499E5E6B86DFA8AC885DF1EF53B626D"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\Table.vue",
+      "sha256": "92CAB4A725F2A2C1FDD8F204FABD48843F2D6C09C3EA47E52940FE9D3E01FA29"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\StatusTag.vue",
+      "sha256": "9A8628F236EAA8939698D23C7C12D36C2994BD065C55429DBC4391F51A76678A"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\Select.vue",
+      "sha256": "23CBA3F108CF128CB1306798CB14A5D824E296C8BF6A398606A2F25E386A4EFB"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\Pagination.vue",
+      "sha256": "8C87BDAE6362C64BD529F054EB4051B7F216EA55756EF9F9C5AD4A08FD87D702"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\LoadingState.vue",
+      "sha256": "E983D2B78336960DAD9A2FB325F4035F8593A94A7F4C45CF9F00D92E50FF1328"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\Input.vue",
+      "sha256": "D37485C0B571ACA5ACB844D1359831853F69A4576D7953044AA47FC663E24169"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\formContext.js",
+      "sha256": "F5DDC3523B6AF02E54B53B1DED00F5D69763E42CA9D472257C9DA1E7A4B7F0B8"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\Form.vue",
+      "sha256": "DB21F789DF7A967D142935A672D40C28D6ECFFA7169D688820CCE6353823CAE1"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\ErrorState.vue",
+      "sha256": "0A44F8D61B078ED8734BD490E05B5BC5C3FE0FEE0CDD2CC11BA2F8E42C854331"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\EmptyState.vue",
+      "sha256": "99ECDCD2EA505B7F6187F201E0E7CB5F679C5C7740FF79452E555FAA6596758E"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\ConfirmDialog.vue",
+      "sha256": "00C22BC4AC228719AA4A2310C6FD5C0314BAC3416BA8C4D64DB4F529C9B10AE3"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\Card.vue",
+      "sha256": "9A2F54808A9F805C8B46CC5134EBD4A3957C93DC8A67344894668D7687E23A8D"
+    },
+    {
+      "path": "frontend/src\\components\\ui\\Button.vue",
+      "sha256": "E62F94E51B8C0C2AB4D229D8EDE0CBC7CADB27988C205667F0D1A8938C535646"
+    },
+    {
+      "path": "frontend/src\\views\\admin\\UsersView.vue",
+      "sha256": "BFC0064D42365572A88A96B10D81F9DD023B466942B6323BAB00EB1BA8833831"
+    },
+    {
+      "path": "frontend/src\\views\\admin\\MerchantsView.vue",
+      "sha256": "5770C43AD39DFD4D5E87409D17AF5B89F78972B3DD0265D6F728AE4F2288E994"
+    },
+    {
+      "path": "frontend/src\\components\\catalog\\ProductImage.vue",
+      "sha256": "496EC9B3F4AC7FE2F2C8ADB731A99435D52C4F0015028594CD4DCB102B043075"
+    },
+    {
+      "path": "frontend/src\\components\\catalog\\ConfirmDialog.vue",
+      "sha256": "6B46FE8327DDF3B4C0F72A44B77534DE6A0AC2A2548C0BCDA9666D0EA8E90AE4"
+    },
+    {
+      "path": "frontend/src\\utils\\presentation.js",
+      "sha256": "2B25E63E92653D34697C6AB2F6ED0AB960A665AB212A828086B880E9AF1E7542"
+    },
+    {
+      "path": "frontend/src\\application.js",
+      "sha256": "2E2F58067351BFBDE731009CCF4D2485F4403FDCFA49E30999034ACF0E94A0E7"
+    },
+    {
+      "path": "frontend/src\\App.vue",
+      "sha256": "EDA2216BD9EFAB41F5E75387659F42BF0C5CA612FCC44041FA5A56057EDAE588"
+    },
+    {
+      "path": "frontend/src\\main.js",
+      "sha256": "DC12A37BB58BF126034543CF3466173B285BDDE000AB94F084FD8BBA9E9BC536"
+    },
+    {
+      "path": "frontend/src\\components\\business\\StatisticsRange.vue",
+      "sha256": "96A091B506A3933031D7797888C71462E516217761E53CEA61F185E679A3231B"
+    },
+    {
+      "path": "frontend/src\\components\\business\\StatCard.vue",
+      "sha256": "900F075C68D602D9B5B006B22405B82AF7DBA6550EED01177D8FF5C5AEF57C12"
+    },
+    {
+      "path": "frontend/src\\components\\business\\ProductSummary.vue",
+      "sha256": "B194CB30379E056B667F678962B62D865B6EF4F57371C00CC6A302DEA48DC2AB"
+    },
+    {
+      "path": "frontend/src\\components\\business\\OrderTimeline.vue",
+      "sha256": "A6C59E9258074C432CDD6A1F10B0790CE18355489C91CBAFEED2FA70F2DE60B6"
+    },
+    {
+      "path": "frontend/src\\components\\business\\OrderStatus.vue",
+      "sha256": "D936074A1B5873786775666A3959F9CA7867FAE1A1861F18BB6737F937EB1789"
+    },
+    {
+      "path": "frontend/src\\components\\business\\MerchantCard.vue",
+      "sha256": "F634F4C2F4EFCC02EFD055D89CEABE2CDD58DAB59D5C61ED194C5D91B8CBE764"
+    },
+    {
+      "path": "frontend/src\\components\\business\\ChartContainer.vue",
+      "sha256": "81BD4A90E5217C6176D07DE23BC315999FBF5E6F1D8E36BFA45DE5D588DF7AB6"
+    },
+    {
+      "path": "frontend/src\\components\\business\\Amount.vue",
+      "sha256": "566A6536F6326D82EE2855EFE494ECF5888B3A0FE2778DE0C694F29DAA43A865"
+    },
+    {
+      "path": "frontend/src\\styles\\foundation.css",
+      "sha256": "8F385665A06003179485D910C8AC61FCDC5AD759D10DE0C92724283D6726353A"
+    },
+    {
+      "path": "frontend/src\\styles\\catalog.css",
+      "sha256": "CBA30DE35D269897848A03F069A78BD90CD2437C4D644C6238B11F12172A2058"
+    },
+    {
+      "path": "frontend/src\\styles\\base.css",
+      "sha256": "1CD333704EA927BA347C7C9D1B2518EB44DF783E24295EE8A7D842FDB859B382"
+    },
+    {
+      "path": "frontend/src\\styles\\login.css",
+      "sha256": "CB0D9DF43E8F2BC37E5419904C8A10ACA39FC0EFACAD05D4DBBACFFABD61BC3F"
+    },
+    {
+      "path": "frontend/src\\styles\\tokens.css",
+      "sha256": "690224BEBC30B92B1DD96194089339F7BE09A111C72A5873FEF29ADEB5E51CF1"
+    },
+    {
+      "path": "frontend/src\\components\\admin\\StatusConfirm.vue",
+      "sha256": "A357AB98A7E8436C16FE5CD72F7293A7DCE07F36F9634631BEE6F014D6FABA72"
+    },
+    {
+      "path": "frontend/src\\components\\admin\\FieldErrors.vue",
+      "sha256": "6E0C9FF340450E892F01CF13E79BEDB5C754D5FA8503BC590E08D5E1C9A783EA"
+    },
+    {
+      "path": "frontend/src\\components\\admin\\AdminPagination.vue",
+      "sha256": "7A12D2547424B99EC6B545030E74814B72EEB925738191B3A2EA38853755111C"
+    },
+    {
+      "path": "frontend/src\\stores\\cart.js",
+      "sha256": "CBB2AB4DF7806EFC82A5EFA9E0A8EC430320C72016ABF946D32F5EB0BD63844E"
+    },
+    {
+      "path": "frontend/src\\stores\\auth.js",
+      "sha256": "29D954F146D2CB15EB1C1DF2E6FCB9B96BDF6DDF1545E4F438D7708C1325B050"
+    },
+    {
+      "path": "frontend/src\\admin\\validation.js",
+      "sha256": "16B3E6E7B651A9F33C74ECF2F51ACB7E2BF399E09327A0E04858769D3FE0F037"
+    },
+    {
+      "path": "frontend/src\\admin\\useAdminList.js",
+      "sha256": "4DC90791CD48CDA686733D69C39A4642071E199502D9E70B3D0A2B0C2111EF05"
+    },
+    {
+      "path": "frontend/src\\catalog\\validation.js",
+      "sha256": "26BC168E41BFCCFC3B3286B8DC5C245045B43B852C5FB5B21F2D39F240504039"
+    },
+    {
+      "path": "frontend/src\\catalog\\useMerchantCatalog.js",
+      "sha256": "EEA17D612252AE6FE47C7E4DD89A1EB0D5FF9A24C48EB2D23E945609DC15FFD7"
+    },
+    {
+      "path": "frontend/src\\router\\index.js",
+      "sha256": "D8A29EC62816027CDBD1E6A01BF8EC45F50C5610A1F79E1B6BED7AD9885B0DED"
+    },
+    {
+      "path": "frontend/src\\layouts\\AdminLayout.vue",
+      "sha256": "F7CFEFB0D537AC5EFEDCCD4A9C68F9E05E0F0C2FE7219ABB45A6C2D97118386A"
+    },
+    {
+      "path": "frontend/src\\layouts\\CustomerLayout.vue",
+      "sha256": "1B29EA6BC9822D846D193F8633AF64413DED502D3A657B72DC943B925BE1BB92"
+    },
+    {
+      "path": "frontend/src\\layouts\\RoleLayout.vue",
+      "sha256": "DFC5822E259E62E9DB4F91E01B3E346218349EECE4415FFFF70250BA967CF786"
+    },
+    {
+      "path": "frontend/src\\layouts\\PageHeader.vue",
+      "sha256": "DE9BB1EDD9C953FAB3B74B3CC572C6CE6345FFFE4AB15B7C6CE377EA0549FCFE"
+    },
+    {
+      "path": "frontend/src\\layouts\\MerchantLayout.vue",
+      "sha256": "F240C757D886142469D2BF85C80662E7E030F11615E0D7A526256ED7C73AEFBD"
+    },
+    {
+      "path": "frontend/src\\api\\users.js",
+      "sha256": "D06E966F6184830C7259F5CA1B87006F82BD386358F1AABA1D9682ACFDBB7D61"
+    },
+    {
+      "path": "frontend/src\\api\\orders.js",
+      "sha256": "DF06208D3221C3F452A4F6A3D72C95FDE49F822CE5D0D83298C8870EBBEF6E93"
+    },
+    {
+      "path": "frontend/src\\api\\http.js",
+      "sha256": "580DCAC5C7BE6C4F12529EB3BC76E93F62DF67D075E1CADE7E8F14B4C75CFA20"
+    },
+    {
+      "path": "frontend/src\\api\\catalog.js",
+      "sha256": "DFCDD8664BB388A80AA32C455E6D4284B8E9F8B004CF275FDF8E3814F6E53582"
+    },
+    {
+      "path": "frontend/src\\api\\auth.js",
+      "sha256": "D1834A580736E64EA8EF36420841C09472BC0CCA8BAF3033A934213B17AA96FD"
+    },
+    {
+      "path": "frontend/src\\api\\admin.js",
+      "sha256": "1798D93317A58257867E0E90B9CD8A6405C1498D0A7A6F615314F79E98DD177C"
+    }
+  ]
+}

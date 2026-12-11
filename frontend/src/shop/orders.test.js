@@ -19,7 +19,7 @@ const product = {
 const order = {
   id: '77', orderNo: 'ORDER77', merchantId: '5', merchantName: '甜甜蛋糕店', orderType: 1, status: 0,
   statusName: '待付款', totalAmount: '256.00', receiver: '小顾', phone: '13800138002',
-  createTime: '2026-12-06T13:00:00.000+08:00', expireTime: '2026-12-06T13:30:00.000+08:00',
+  createTime: '2026-12-06T13:00:00.000+08:00', expireTime: '2099-12-06T13:30:00.000+08:00',
   payTime: null, acceptTime: null, completeTime: null, cancelTime: null, allowedActions: ['pay', 'cancel'],
   address: '测试路1号', remark: null, startTime: null, deliveryTime: null, readyTime: null,
   cancelReason: null, updateTime: '2026-12-06T13:00:00.000+08:00',
@@ -176,6 +176,7 @@ describe('UI-03 我的订单页', () => {
         paid = true
         return ok(config, { ...current, status: 7, statusName: '待接单', allowedActions: [] })
       }
+      if (config.url === '/orders/1') return ok(config, paid ? { ...current, status: 7, statusName: '待接单', allowedActions: [] } : current)
       return defaultServer(config)
     }
     await setup('/orders/mine')
@@ -184,9 +185,11 @@ describe('UI-03 我的订单页', () => {
     await choose('#orders-status', '0')
     document.querySelector('.orders-filter').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
     await vi.waitFor(() => expect(requests.filter((item) => item.url === '/orders')).toHaveLength(2))
-    expect(requests.at(-1).params).toEqual({ page: 1, size: 10, status: '0' })
+    expect(requests.filter((item) => item.url === '/orders' && item.method === 'get').at(-1).params).toEqual({ page: 1, size: 10, status: '0' })
 
     button('模拟支付').click()
+    await ready('模拟支付，不发生真实扣款')
+    button('确认模拟支付').click()
     await vi.waitFor(() => expect(requests.some((item) => item.url === '/orders/1/payment')).toBe(true))
     expect(JSON.parse(requests.find((item) => item.url === '/orders/1/payment').data)).toEqual({ result: 'success' })
     await ready('待接单')

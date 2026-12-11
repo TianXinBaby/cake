@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-11T12:20:43.6339244+08:00",
+  "apiMode": "MOCK; no backend/database",
+  "vitePort": 5182,
+  "remainingListeners": [],
+  "remainingOwnedBrowserProcesses": [],
+  "finalResults": [
+    {
+      "name": "chrome",
+      "result": "PASS",
+      "browser": "Chrome/158.0.8127.108",
+      "checks": 154,
+      "failures": 0,
+      "errors": 0,
+      "warnings": 0,
+      "screenshots": 37,
+      "sourceFiles": 77,
+      "sourceChanges": 0,
+      "temporaryProfile": "C:\\Users\\xiaochao\\AppData\\Local\\Temp\\cake-phase11-chrome-QoIsrJ"
+    },
+    {
+      "name": "edge",
+      "result": "PASS",
+      "browser": "Edg/158.0.4370.61",
+      "checks": 154,
+      "failures": 0,
+      "errors": 0,
+      "warnings": 0,
+      "screenshots": 37,
+      "sourceFiles": 77,
+      "sourceChanges": 0,
+      "temporaryProfile": "C:\\Users\\xiaochao\\AppData\\Local\\Temp\\cake-phase11-edge-pqNph7"
+    }
+  ]
+}

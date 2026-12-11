@@ -1,0 +1,482 @@
+[
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\App.vue",
+    "sha256": "EDA2216BD9EFAB41F5E75387659F42BF0C5CA612FCC44041FA5A56057EDAE588"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\application.js",
+    "sha256": "2E2F58067351BFBDE731009CCF4D2485F4403FDCFA49E30999034ACF0E94A0E7"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\application.test.js",
+    "sha256": "4485983515CB176EAE0882F03F40854AA50D43F7927E643054F3EA713AA4A282"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\main.js",
+    "sha256": "DC12A37BB58BF126034543CF3466173B285BDDE000AB94F084FD8BBA9E9BC536"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\admin\\adminOrders.test.js",
+    "sha256": "B6F9950261E9D4666356ACDB517A7FAC889F651EA81A3473A80CAFCE7E6BD6E8"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\admin\\adminStatistics.test.js",
+    "sha256": "50383FEAF53A708CD8D5BA72E5E4832B8D146296A89E02DCDAC1FCAFD6BE3E53"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\admin\\management.test.js",
+    "sha256": "3E4E180D0B62991B3B05FD41AB1D3276B06D4C37D4B36A24E8B7BA9A736F6CD2"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\admin\\merchantFilter.test.js",
+    "sha256": "3CFB4153A26868BDE62E28666E66D1B803A54CA53B2F4E8223300F1B44B97B7F"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\admin\\phase12-preview.js",
+    "sha256": "434F2C0F29FB4FE8C457BC5E9BC156713F6AD2C162297430B87BDA014562A12C"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\admin\\phase12Accounts.test.js",
+    "sha256": "981780900306FCB1A78B26123FEE2D5C23100B196A7EF23F8F0AA40DCA6A685D"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\admin\\useAdminList.js",
+    "sha256": "B6C026D44C00340DEE0458DA4BF1272B33FEF4F51DE288C1F456A857E4D40125"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\admin\\validation.js",
+    "sha256": "16B3E6E7B651A9F33C74ECF2F51ACB7E2BF399E09327A0E04858769D3FE0F037"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\admin.js",
+    "sha256": "1798D93317A58257867E0E90B9CD8A6405C1498D0A7A6F615314F79E98DD177C"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\admin.test.js",
+    "sha256": "F979781C9BBDD2A9C1D7061F0A2EA58860312E261131DCF8B9D5AA7839798349"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\adminOrders.js",
+    "sha256": "884F08387655DB12F2490C9DF1CF5B28DA85C283892676D2DAC8B0EB087CDCE9"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\adminOrders.test.js",
+    "sha256": "EA2FA7A86EB8C4A369314FF260578EFFBC1D5EE6011D03ACC5284D44DDEC8A62"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\auth.js",
+    "sha256": "D1834A580736E64EA8EF36420841C09472BC0CCA8BAF3033A934213B17AA96FD"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\authentication.test.js",
+    "sha256": "5E0A0E3E0E77F665340B8DF318E0DC4BEDB5CF3C93BE485074A33A5156FAE549"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\catalog.js",
+    "sha256": "DFCDD8664BB388A80AA32C455E6D4284B8E9F8B004CF275FDF8E3814F6E53582"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\catalog.test.js",
+    "sha256": "58A1E4DE9866DA8EFCE87B35A025BD61D8F85B206C6FB54E71F57E2D32B9E25E"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\http.js",
+    "sha256": "5DDC9F209ECAB0B7ED912459262B56DFF0A7EE46CE837B980F5109596A951D53"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\http.test.js",
+    "sha256": "AAD49FAC929EF0F99665A3D329996AAC18507CE4929DA87C338FE11FF1FB298E"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\orders.js",
+    "sha256": "370BE80D54BCBA70672F094EE036C38D0156CB996736876B71C5C185DF74CF62"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\orders.test.js",
+    "sha256": "0D9FC1340AF677B0ECC289FD97A3547D7D1821C91F5F42E5F2905232E2A85771"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\statistics.js",
+    "sha256": "A785A8DF20C4CFE34147D2848112B3DE93AD20F9CB7DCED947AD10F4C09DAB7A"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\statistics.test.js",
+    "sha256": "9643145573ABB76EDB023073767FEAD9D35F20B77F8E340EE97763A39ED7FA41"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\api\\users.js",
+    "sha256": "D06E966F6184830C7259F5CA1B87006F82BD386358F1AABA1D9682ACFDBB7D61"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\auth\\accountPages.test.js",
+    "sha256": "EB0BAFC1E763433A7EE004E89E677AA6BFFFB90662EA57F80772860F85BC1DB5"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\auth\\login.test.js",
+    "sha256": "C94973B41E2028A3CA3A860A43D0859801683C1708BF1F08EBD7862A338E8F12"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\catalog\\useMerchantCatalog.js",
+    "sha256": "EEA17D612252AE6FE47C7E4DD89A1EB0D5FF9A24C48EB2D23E945609DC15FFD7"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\catalog\\validation.js",
+    "sha256": "26BC168E41BFCCFC3B3286B8DC5C245045B43B852C5FB5B21F2D39F240504039"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\catalog\\validation.test.js",
+    "sha256": "B6DFB98EACFC0B6F4B22D7D14F3C26FC7157C5463E24CB088B081783A58B861E"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\admin\\AdminPagination.vue",
+    "sha256": "7A12D2547424B99EC6B545030E74814B72EEB925738191B3A2EA38853755111C"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\admin\\FieldErrors.vue",
+    "sha256": "6E0C9FF340450E892F01CF13E79BEDB5C754D5FA8503BC590E08D5E1C9A783EA"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\admin\\MerchantFilter.vue",
+    "sha256": "280788F86989D6BA56BF046AECC0A4586AD24546A4CFF99E8D8E4EDD674ACDE2"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\admin\\StatusConfirm.vue",
+    "sha256": "A357AB98A7E8436C16FE5CD72F7293A7DCE07F36F9634631BEE6F014D6FABA72"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\business\\Amount.vue",
+    "sha256": "566A6536F6326D82EE2855EFE494ECF5888B3A0FE2778DE0C694F29DAA43A865"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\business\\business.test.js",
+    "sha256": "5EEDE15897EF3FA201D00F68702917D20DEFB531A5FD9D20BAF3049AC6B741E9"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\business\\ChartContainer.vue",
+    "sha256": "53F10C9F7F81434090955538BF841F2E27EE4E9E0BAD0F840A3A9DDF8CD19392"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\business\\MerchantCard.vue",
+    "sha256": "F634F4C2F4EFCC02EFD055D89CEABE2CDD58DAB59D5C61ED194C5D91B8CBE764"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\business\\OrderStatus.vue",
+    "sha256": "D936074A1B5873786775666A3959F9CA7867FAE1A1861F18BB6737F937EB1789"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\business\\OrderTimeline.vue",
+    "sha256": "A6C59E9258074C432CDD6A1F10B0790CE18355489C91CBAFEED2FA70F2DE60B6"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\business\\ProductSummary.vue",
+    "sha256": "B194CB30379E056B667F678962B62D865B6EF4F57371C00CC6A302DEA48DC2AB"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\business\\StatCard.vue",
+    "sha256": "900F075C68D602D9B5B006B22405B82AF7DBA6550EED01177D8FF5C5AEF57C12"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\business\\StatisticsRange.vue",
+    "sha256": "96A091B506A3933031D7797888C71462E516217761E53CEA61F185E679A3231B"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\catalog\\ConfirmDialog.vue",
+    "sha256": "6B46FE8327DDF3B4C0F72A44B77534DE6A0AC2A2548C0BCDA9666D0EA8E90AE4"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\catalog\\ProductImage.vue",
+    "sha256": "496EC9B3F4AC7FE2F2C8ADB731A99435D52C4F0015028594CD4DCB102B043075"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\Button.vue",
+    "sha256": "E62F94E51B8C0C2AB4D229D8EDE0CBC7CADB27988C205667F0D1A8938C535646"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\Card.vue",
+    "sha256": "9A2F54808A9F805C8B46CC5134EBD4A3957C93DC8A67344894668D7687E23A8D"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\components.test.js",
+    "sha256": "90FAC2EB71CB2B05645F7EF167F9FFDC1508E7C3D8784ABE276EB6B8BE94190A"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\ConfirmDialog.vue",
+    "sha256": "00C22BC4AC228719AA4A2310C6FD5C0314BAC3416BA8C4D64DB4F529C9B10AE3"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\EmptyState.vue",
+    "sha256": "99ECDCD2EA505B7F6187F201E0E7CB5F679C5C7740FF79452E555FAA6596758E"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\ErrorState.vue",
+    "sha256": "0A44F8D61B078ED8734BD490E05B5BC5C3FE0FEE0CDD2CC11BA2F8E42C854331"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\feedback.integration.test.js",
+    "sha256": "77B70DCF2B5C0E0878DF6BD1291CC10E6466127A5965F82B314DBF3639850A7C"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\Form.vue",
+    "sha256": "DB21F789DF7A967D142935A672D40C28D6ECFFA7169D688820CCE6353823CAE1"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\formContext.js",
+    "sha256": "F5DDC3523B6AF02E54B53B1DED00F5D69763E42CA9D472257C9DA1E7A4B7F0B8"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\Input.vue",
+    "sha256": "D37485C0B571ACA5ACB844D1359831853F69A4576D7953044AA47FC663E24169"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\LoadingState.vue",
+    "sha256": "E983D2B78336960DAD9A2FB325F4035F8593A94A7F4C45CF9F00D92E50FF1328"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\Pagination.vue",
+    "sha256": "8C87BDAE6362C64BD529F054EB4051B7F216EA55756EF9F9C5AD4A08FD87D702"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\Select.vue",
+    "sha256": "23CBA3F108CF128CB1306798CB14A5D824E296C8BF6A398606A2F25E386A4EFB"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\StatusTag.vue",
+    "sha256": "9A8628F236EAA8939698D23C7C12D36C2994BD065C55429DBC4391F51A76678A"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\ui\\Table.vue",
+    "sha256": "92CAB4A725F2A2C1FDD8F204FABD48843F2D6C09C3EA47E52940FE9D3E01FA29"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\__tests__\\Phase9Preview.vue",
+    "sha256": "4471C70F84B2126D38E062C41580B6211E5799519E711E0D0EC27931805F2E82"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\components\\__tests__\\preview.js",
+    "sha256": "0E9541154FD640581F9A767E77F2D2E851C32C47DC2FAD90A6AB285DFA777918"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\composables\\useSignOut.js",
+    "sha256": "4A4D68028248E33CC618A6E04F9DA9B474B72CFB16EC2D6F92F1D2945009EE4D"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\composables\\useSignOut.test.js",
+    "sha256": "88CB36EAB96A0CA2120B3592E34EDA87A4922B38868B82D43E2F8401A250415B"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\layouts\\AdminLayout.vue",
+    "sha256": "E7B3E51144587E6B6A3AF20A7EB1BA8DA8AE99C46DE9BA25021DEFE85BF38DC4"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\layouts\\CustomerLayout.vue",
+    "sha256": "1B29EA6BC9822D846D193F8633AF64413DED502D3A657B72DC943B925BE1BB92"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\layouts\\layouts.test.js",
+    "sha256": "38063CF995D11464484D94607D2C99E185D7B841E76E9556F0C184082F514078"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\layouts\\MerchantLayout.vue",
+    "sha256": "1904B20D0EE6485340C8A354EBF8C9CCC97896AECCA0B75FCB7603A0580E6234"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\layouts\\PageHeader.vue",
+    "sha256": "DE9BB1EDD9C953FAB3B74B3CC572C6CE6345FFFE4AB15B7C6CE377EA0549FCFE"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\layouts\\RoleLayout.vue",
+    "sha256": "DFC5822E259E62E9DB4F91E01B3E346218349EECE4415FFFF70250BA967CF786"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\merchantCatalog.test.js",
+    "sha256": "AB98BCE61360048F8B5E6424C03075372BD48E9816B97771795754C956D34DED"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\merchantOrders.test.js",
+    "sha256": "B864F37FF99C1F2E0D7FC82F2D4BB5D9899F9A28F11C13A8F0B26C82B19F71AC"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\merchantStatistics.test.js",
+    "sha256": "0D6ABB01BD17F34FBDCEB4B0CB1A5ADFB23D7614AFCE857F208756DA385B65A3"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\orderMonitor.js",
+    "sha256": "F540395A83D9DC203C850000D2426DEEEB406B734C9F0FEC5319466CB4521078"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\orderMonitor.test.js",
+    "sha256": "710BE18D313E8EF1C6901778E5987776FE5872B224B064A1D4B8007B64F2B0D2"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\orderRefresh.test.js",
+    "sha256": "72652EB3DB4C159F3441647DA09E731FB2741C4570FCABDA6F11567B51460DF5"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\orderSound.js",
+    "sha256": "F9584B8C7CF8D2CF81EEB58F01E7AA5A3FEFD66C2E6E3B44E44BB3F7DF2104C8"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\orderSound.test.js",
+    "sha256": "E89F7E3639BBE3343BB425383E453CD1244C2B7ADE9059BAF24BE286DF32E926"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\phase11-preview.js",
+    "sha256": "CFB6A04D42C4490CD2208D39334CC80690072A3849451C29B125FE8D913D66D9"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\phase11Session.test.js",
+    "sha256": "4AA507404DC38E898AF00CF3E4232165EE2AC5168F7AEFABBCC2398D325B7FD1"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\session-phase11-preview.js",
+    "sha256": "119C0A28E41D733EF6306D89740870AEA2BC806F38A384735B99F2E58F776757"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\statisticsCharts.js",
+    "sha256": "6AFF60A1068E5846D5EA081666C5993C210C56E9CBB74E00E9AF805D6C8AE67E"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\merchant\\statisticsCharts.test.js",
+    "sha256": "6FFD29874555A37109A867B22A280491E224A62C3B7E4773BF13511D68BEE2DE"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\router\\index.js",
+    "sha256": "2C370E8D91CB57F3FA89DD125EC28934BBCCFDEF85B6C5C5B27C9A0AA715A3F4"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\shop\\catalog.phase10.test.js",
+    "sha256": "5FF0CBF81558DBDE54246D93BFFB3854CDDB4657F413716850D3A2835B7377F3"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\shop\\orders.phase10.test.js",
+    "sha256": "5E98F5C110D9A38FC5B65815A49F85CF8387E1F1E8B72242126265573ADF2EBA"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\shop\\orders.test.js",
+    "sha256": "01A6CF63FBAFD0D960F0CFA53EF8F78D5B6126088FC905920FC690BFA526B882"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\shop\\phase10-preview.js",
+    "sha256": "F236D290F9FDAC86080BC9DA25DD635A5B7F22F2B813941C1104EE506713401A"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\shop\\shop.test.js",
+    "sha256": "16472B061D3DD4214952DACA2DA53A83D883AC19B45B3B9BB91F34B5962B6A4A"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\stores\\auth.js",
+    "sha256": "29D954F146D2CB15EB1C1DF2E6FCB9B96BDF6DDF1545E4F438D7708C1325B050"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\stores\\auth.test.js",
+    "sha256": "50C546C3D68E401E589DCF6E98E606F74DB614062B9008084548B8BA937DD0A4"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\stores\\cart.js",
+    "sha256": "CBB2AB4DF7806EFC82A5EFA9E0A8EC430320C72016ABF946D32F5EB0BD63844E"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\styles\\base.css",
+    "sha256": "1CD333704EA927BA347C7C9D1B2518EB44DF783E24295EE8A7D842FDB859B382"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\styles\\catalog.css",
+    "sha256": "CBA30DE35D269897848A03F069A78BD90CD2437C4D644C6238B11F12172A2058"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\styles\\foundation.css",
+    "sha256": "8F385665A06003179485D910C8AC61FCDC5AD759D10DE0C92724283D6726353A"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\styles\\login.css",
+    "sha256": "CB0D9DF43E8F2BC37E5419904C8A10ACA39FC0EFACAD05D4DBBACFFABD61BC3F"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\styles\\merchant-dashboard.css",
+    "sha256": "C5A59688D3FA77F102A07E13972C8316DBFECEACFFEC0AEEBAB421D9F5011596"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\styles\\phase11-catalog.css",
+    "sha256": "ABB02E92DA670243398F8E7583064D683950C0272528F7A75AB0CA41C2ACEF29"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\styles\\tokens.css",
+    "sha256": "690224BEBC30B92B1DD96194089339F7BE09A111C72A5873FEF29ADEB5E51CF1"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\utils\\presentation.js",
+    "sha256": "2B25E63E92653D34697C6AB2F6ED0AB960A665AB212A828086B880E9AF1E7542"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\admin\\AdminDashboardView.vue",
+    "sha256": "3D5517C67A1DDF3646A38AE4373A7DF5C46E5DEBA29E84F73A9948EBEA6B848F"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\admin\\AdminOrdersView.vue",
+    "sha256": "7E7EB371154C75D4C4D8A819FE73D95BC443D2BC9EF39E21CD4EF8B38957071B"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\admin\\MerchantsView.vue",
+    "sha256": "C0AE5D2FDCFBFD3EC894782FE00D8B1DE30DF02279DB31DE0DA74BBDF3E87CF2"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\admin\\UsersView.vue",
+    "sha256": "E1C8EC77BD32F63473990E5DF6505E927E07E1345F50A291D8E61E52B73BF08C"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\auth\\LoginView.vue",
+    "sha256": "9826A316215F42BBE0B99B7D3FD098471499E5E6B86DFA8AC885DF1EF53B626D"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\auth\\RegisterView.vue",
+    "sha256": "26C84186694D51831DCEDE099B31997D09F34C3D828D847A7A44183BAD3EC1A2"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\auth\\validation.js",
+    "sha256": "80BCDFAC3E7D62692BEBEB3CF55EF55E40AA8CCCDC5E3B76135832F5C932B07E"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\merchant\\CategoriesView.vue",
+    "sha256": "86D86D74DE68F8D68AD4134DD8B9AB3EA5D9400818704CFC8FEF55DA1B217EAF"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\merchant\\DashboardView.vue",
+    "sha256": "592E8DC0B38C3D49FA30CD8D5C4A342E41CB907F6A4B19B845D3F2B9893622F5"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\merchant\\OrdersView.vue",
+    "sha256": "178815C47672B1FAD2AF7234D98A738AF654E273B80EA0BEA253EA7262146022"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\merchant\\ProductsView.vue",
+    "sha256": "84213AE83CAECBF3FFBBF79CFCA7BF18C8E81D8AE2F4BF961CBBD305266A5924"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\profile\\ProfileView.vue",
+    "sha256": "FE022B54A14137199AAD32C77A4B67B9124C7705B3F1272A80D3D2D7A3492267"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\shop\\CheckoutView.vue",
+    "sha256": "F4D015F8BEA144CB8B38D05DB4BA1024B3FDAC3219196AA772D2E54CA1C42FB4"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\shop\\MerchantDetailView.vue",
+    "sha256": "716C334B9DD6E25EF392B0277E2B5906ADC8349D4E57BBA9F2F8AC2879640B8F"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\shop\\MerchantsView.vue",
+    "sha256": "1B3B8BEFCD5406D08CB9B25139F9A542C1B99E22157BFD154B119F3ED9F2D9C4"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\shop\\MyOrdersView.vue",
+    "sha256": "FB4650089DB4F0E95DDF5F1880C299AEDFEEDB95D9F0CAEF998819CF7CB2FFCA"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\shop\\ProductDetailView.vue",
+    "sha256": "F9628EF1D6B3050224C6C071D0CC89217414EE7D9CFF40455D4E637DE7937B68"
+  },
+  {
+    "path": "D:\\study\\cake\\frontend\\src\\views\\shop\\ShopProductsView.vue",
+    "sha256": "50B03E69205B6EF10EB6659CD8864045B3CF7C146AD3F275E81640E8DFF73C75"
+  }
+]

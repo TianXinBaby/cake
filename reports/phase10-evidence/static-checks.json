@@ -1,0 +1,28 @@
+{
+  "diffCheckExit": 0,
+  "brokenReportLinks": [],
+  "outsideScope": [],
+  "deleted": [],
+  "staged": [],
+  "tests": {
+    "failed": 0,
+    "success": true,
+    "passed": 417,
+    "total": 417
+  },
+  "chrome": {
+    "screenshots": 30,
+    "checks": 122,
+    "result": "PASS"
+  },
+  "edge": {
+    "screenshots": 30,
+    "checks": 122,
+    "result": "PASS"
+  },
+  "ownedPortsStillListening": [],
+  "finalProductionSourceChanges": [],
+  "protectedFileChanges": [],
+  "modifiedPathCount": 22,
+  "addedPathCount": 89
+}

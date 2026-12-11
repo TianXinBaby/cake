@@ -1,0 +1,113 @@
+/* Phase 9：保留管理端蓝灰、顾客端奶油/莓红的既有定位。 */
+:root {
+  --cake-color-brand: #a34a4f;
+  --cake-color-primary: #3567d4;
+  --cake-color-primary-hover: #2959bd;
+  --cake-color-primary-soft: #edf3ff;
+  --cake-color-secondary: #6b4c3d;
+  --cake-color-bg: #f5f7fa;
+  --cake-color-surface: #ffffff;
+  --cake-color-surface-soft: #f8f9fc;
+  --cake-color-text: #253047;
+  --cake-color-text-muted: #5b6577;
+  --cake-color-text-subtle: #69758b;
+  --cake-color-border: #d9dfe8;
+  --cake-color-border-soft: #e6eaf0;
+  --cake-color-control-border: #8791a3;
+  --cake-color-success: #1b7153;
+  --cake-color-success-soft: #eaf7f1;
+  --cake-color-warning: #885619;
+  --cake-color-warning-soft: #fff4e5;
+  --cake-color-danger: #b33240;
+  --cake-color-danger-soft: #fff2f3;
+  --cake-color-info: #285cc6;
+  --cake-color-info-soft: #edf3ff;
+  --cake-color-focus: #1f4fa3;
+  --cake-color-overlay: #17243c66;
+  --cake-font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --cake-font-size-xs: 12px;
+  --cake-font-size-sm: 13px;
+  --cake-font-size-md: 14px;
+  --cake-font-size-lg: 16px;
+  --cake-font-size-xl: 20px;
+  --cake-font-size-2xl: 26px;
+  --cake-font-size-3xl: 34px;
+  --cake-line-height: 1.6;
+  --cake-font-weight-regular: 400;
+  --cake-font-weight-medium: 600;
+  --cake-font-weight-bold: 700;
+  --cake-space-1: 4px;
+  --cake-space-2: 8px;
+  --cake-space-3: 12px;
+  --cake-space-4: 16px;
+  --cake-space-5: 20px;
+  --cake-space-6: 24px;
+  --cake-space-7: 28px;
+  --cake-space-8: 32px;
+  --cake-space-10: 40px;
+  --cake-space-12: 48px;
+  --cake-radius-sm: 6px;
+  --cake-radius-md: 10px;
+  --cake-radius-lg: 14px;
+  --cake-radius-xl: 20px;
+  --cake-radius-pill: 999px;
+  --cake-shadow-sm: 0 3px 15px #25304708;
+  --cake-shadow-md: 0 8px 26px #25304714;
+  --cake-shadow-lg: 0 16px 60px #14213d33;
+  --cake-border-width: 1px;
+  --cake-border-style: solid;
+  --cake-z-base: 0;
+  --cake-z-sticky: 10;
+  --cake-z-overlay: 50;
+  --cake-z-dialog: 100;
+  --cake-z-toast: 3000;
+  --cake-breakpoint-sm: 600px;
+  --cake-breakpoint-nav: 700px;
+  --cake-breakpoint-md: 900px;
+  --cake-breakpoint-lg: 1100px;
+  --cake-content-max: 1180px;
+  --cake-control-height: 40px;
+}
+
+.shop-shell, .login-shell, .customer-shell {
+  --cake-color-primary: #a34a4f;
+  --cake-color-primary-hover: #8f3e43;
+  --cake-color-primary-soft: #f8e8e4;
+  --cake-color-bg: #fbf7f2;
+  --cake-color-surface-soft: #fcf8f4;
+  --cake-color-text: #3d2f2a;
+  --cake-color-text-muted: #7a5a4c;
+  --cake-color-text-subtle: #8a6a58;
+  --cake-color-border: #e2cfc0;
+  --cake-color-border-soft: #efe2d6;
+  --cake-color-control-border: #9a8172;
+  --cake-color-focus: #8f3e43;
+}
+
+/* 仅覆盖 Element Plus 的公开 CSS 变量；不改其行为或后端契约。 */
+:root, .shop-shell, .login-shell, .customer-shell {
+  --el-color-primary: var(--cake-color-primary);
+  --el-color-primary-dark-2: var(--cake-color-primary-hover);
+  --el-color-primary-light-3: color-mix(in srgb, var(--cake-color-primary) 70%, white);
+  --el-color-primary-light-5: color-mix(in srgb, var(--cake-color-primary) 50%, white);
+  --el-color-primary-light-7: color-mix(in srgb, var(--cake-color-primary) 30%, white);
+  --el-color-primary-light-8: color-mix(in srgb, var(--cake-color-primary) 20%, white);
+  --el-color-primary-light-9: var(--cake-color-primary-soft);
+  --el-color-success: var(--cake-color-success);
+  --el-color-success-light-9: var(--cake-color-success-soft);
+  --el-color-warning: var(--cake-color-warning);
+  --el-color-warning-light-9: var(--cake-color-warning-soft);
+  --el-color-danger: var(--cake-color-danger);
+  --el-color-danger-light-9: var(--cake-color-danger-soft);
+  --el-color-error: var(--cake-color-danger);
+  --el-color-info: var(--cake-color-text-muted);
+  --el-color-info-light-9: var(--cake-color-surface-soft);
+  --el-font-family: var(--cake-font-family);
+  --el-font-size-base: var(--cake-font-size-md);
+  --el-border-radius-base: var(--cake-radius-sm);
+  --el-border-color: var(--cake-color-border);
+  --el-text-color-primary: var(--cake-color-text);
+  --el-text-color-regular: var(--cake-color-text-muted);
+  --el-bg-color: var(--cake-color-surface);
+  --el-mask-color-extra-light: var(--cake-color-overlay);
+}

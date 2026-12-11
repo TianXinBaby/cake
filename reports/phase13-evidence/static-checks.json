@@ -1,0 +1,167 @@
+{
+  "at": "2026-12-11T11:36:30.845Z",
+  "branch": "lihaideyonghu-dev",
+  "head": "f3e679bb3781be3d7b916da8d79eacc44c74956c",
+  "phase10Report": {
+    "modifiedThisRound": false,
+    "sha256": "6589C2EC87374984BC8298AF50A4F9CF76CC6452EBF737158EBF4B2CC057ADDF",
+    "note": "Phase 10 PARTIAL 原文保持，未提前修改。"
+  },
+  "originalDocx": [
+    {
+      "name": "Web应用开发项目分析设计报告.docx",
+      "sha256": "FE08DC644A7E453ED6D433B7DC508EFDB61BAAA99D2E27D8CED94A3BF63D25AD"
+    },
+    {
+      "name": "第5组+肖琳+蛋糕店订单管理系统需求说明书.docx",
+      "sha256": "6E2CA1BED2B6085A445C22BA8BFF1775FDC4E6D0C5EDD6B70FB8C1FE85B6DBE7"
+    }
+  ],
+  "finalTests": {
+    "at": "2026-12-11T11:34:26.169Z",
+    "command": "npm.cmd test -- --reporter=default --reporter=json --outputFile=../reports/phase13-evidence/final-tests.json",
+    "testFiles": 36,
+    "describeGroups": 103,
+    "tests": 662,
+    "passed": 662,
+    "failed": 0,
+    "pending": 0,
+    "success": true,
+    "exitCode": 0
+  },
+  "baselineTests": {
+    "files": 34,
+    "tests": 624
+  },
+  "build": {
+    "success": true,
+    "exitCode": 0,
+    "modules": 2358,
+    "duration": "7.32s",
+    "evidence": "reports/phase13-evidence/build.log",
+    "chunkWarningPreserved": true
+  },
+  "http": {
+    "status": "PASS",
+    "requestChecks": 69,
+    "auditStatus": "PASS",
+    "auditChecks": 10
+  },
+  "browser": {
+    "chrome": {
+      "result": "PASS",
+      "checks": 120,
+      "failures": 0,
+      "screenshots": 35,
+      "apiMode": "REAL HTTP backend + REAL MySQL isolated test DB; no mock adapter"
+    },
+    "edge": {
+      "result": "PASS",
+      "checks": 120,
+      "failures": 0,
+      "screenshots": 35,
+      "apiMode": "REAL HTTP backend + REAL MySQL isolated test DB; no mock adapter"
+    },
+    "screenshotsTotal": 70
+  },
+  "database": {
+    "finalCounts": {
+      "sys_user": 0,
+      "cake_merchant": 0,
+      "cake_category": 0,
+      "cake_product": 0,
+      "cake_order": 0,
+      "cake_order_item": 0
+    },
+    "devDatabaseUntouched": true,
+    "cleanupMethod": "exact primary-key ranges/IDs recorded during this round, single transaction, no TRUNCATE/DROP/DDL, AUTO_INCREMENT not reset"
+  },
+  "runtimeCleanup": {
+    "jarStopped": true,
+    "viteStopped": true,
+    "mysqlService": "Running (pre-existing local service; not started or stopped by this round)"
+  },
+  "markdownLinks": {
+    "checked": 103,
+    "dead": []
+  },
+  "secretScan": {
+    "scannedFiles": 30,
+    "hits": []
+  },
+  "workspaceNote": "工作区根目录 .acl-recovery/ 为会话早期修复 Windows 文件夹权限的诊断备份，非本轮项目产物，未纳入交付、未删除；入场既有 Phase 12 未提交成果保持原样。",
+  "git": {
+    "branch": "lihaideyonghu-dev",
+    "head": "f3e679bb3781be3d7b916da8d79eacc44c74956c",
+    "writeOperations": 0,
+    "statusEntries": 39,
+    "diffCheckExit": 0,
+    "diffCheckWarnings": "仅 Git LF/CRLF 提示",
+    "statusEvidence": "reports/phase13-evidence/git-status-final.txt",
+    "diffCheckEvidence": "reports/phase13-evidence/git-diff-check.txt"
+  },
+  "changedFilesByThisRound": [
+    {
+      "path": "frontend/src/views/shop/MyOrdersView.vue",
+      "sha256": "D557459A6306D930557F05A6D562ABFDC2431E507E9E02F51BFB223C6F4D95C8"
+    },
+    {
+      "path": "frontend/src/api/orders.js",
+      "sha256": "9FAB3411CCDAA28C8368A95468CB1F8309907A53D36EA0662A7A084A861CDDC0"
+    },
+    {
+      "path": "frontend/src/merchant/orderMonitor.js",
+      "sha256": "5FC20A988F518F1BFED6F5A3D761608732DEFC737925675E9519CBF681493A2E"
+    },
+    {
+      "path": "frontend/src/composables/orderMonitor.js",
+      "sha256": "F91DFC48018EB2720EA12F8AFDA38C033859F99A8B848CD059891CD1D1638F0A"
+    },
+    {
+      "path": "frontend/src/shop/orderRefresh.js",
+      "sha256": "50D5F01C7D26407CAFBC81B0BB46F109D13D9919323A1EBD93D4E181A2B70742"
+    },
+    {
+      "path": "frontend/src/shop/orderRefresh.test.js",
+      "sha256": "2D55B808E8108526CD438ACE2923073E5CF2C07AF0094C8E879C265856234AF6"
+    },
+    {
+      "path": "frontend/src/shop/ordersRefresh.test.js",
+      "sha256": "2D51935537B448A60C8F619CDCC72D7E7B3C136A1AFEA9784B671B6BB25D7DA1"
+    },
+    {
+      "path": "frontend/src/shop/phase13-browser.mjs",
+      "sha256": "6719856E0E5EBBEAEA6D9509E9710249F00D173A10AEFFB7162B5AF6A4A89586"
+    },
+    {
+      "path": "reports/PHASE_13_REPORT.md",
+      "sha256": "A0DB741AE5A2C43373CEB58444B1326DAE95EE773E9EFCEAB8171DDBA5BC4511"
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "CABBAD38EF87C63FFED99475F842A3EAD7E54A1BAA30FEBB54146B06C7338FAB"
+    },
+    {
+      "path": "TODO.md",
+      "sha256": "AD00F69765BAC88F6361A946C1447CF1D5B9D9DA54F5BB11F41A9769A927F2AC"
+    },
+    {
+      "path": "docs/plan/PHASE_PLAN.md",
+      "sha256": "6797C27AEE18F26F6DB2AB509BD254C6487E9E0694D95CECC2F1560BD592B3C7"
+    },
+    {
+      "path": "docs/requirements/TRACEABILITY_MATRIX.md",
+      "sha256": "FCA44B2DBF72E8127226C623AC15DA1A6E128B3ED5A5EDA852E2439D29053B0A"
+    }
+  ],
+  "protectedFiles": 186,
+  "evidenceInventory": {
+    "baselineTests": 1,
+    "finalTests": 2,
+    "build": 1,
+    "integrationJson": 6,
+    "browserChecks": 2,
+    "screenshots": 70,
+    "logs": 5
+  }
+}

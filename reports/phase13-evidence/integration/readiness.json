@@ -1,0 +1,29 @@
+﻿{
+    "ready":  true,
+    "startedAt":  "2026-12-11T19:15:21.7323108+08:00",
+    "appPid":  13344,
+    "port":  8080,
+    "baseUrl":  "http://127.0.0.1:8080",
+    "database":  "cake_order_system_phase2_test",
+    "transport":  "127.0.0.1:3306 dedicated test database; dev DB cake_order_system untouched",
+    "jarSha256":  "1FAF9498CAE37BDF1B009987D34679BB9C1B53CF566DBAF01DCBD8CF9852F159",
+    "jarPath":  "D:\\study\\cake\\backend\\target\\cake-order-platform-0.0.1-SNAPSHOT.jar",
+    "fixturePath":  "D:\\study\\cake\\backend\\target\\phase13-evidence\\fixture.json",
+    "timeoutTask":  "disabled for this round via --cake.order.timeout-initial-delay-ms=7200000 --cake.order.timeout-scan-ms=7200000 so expired fixtures reach HTTP 40908",
+    "mysql":  {
+                  "exe":  "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe",
+                  "host":  "127.0.0.1",
+                  "port":  3306,
+                  "user":  "root",
+                  "database":  "cake_order_system_phase2_test",
+                  "note":  "audit counts written by Lead to db-audit-before.json; credential not recorded"
+              },
+    "rowCountsBefore":  {
+                            "sys_user":  3,
+                            "cake_merchant":  1,
+                            "cake_category":  1,
+                            "cake_product":  2,
+                            "cake_order":  3,
+                            "cake_order_item":  3
+                        }
+}
