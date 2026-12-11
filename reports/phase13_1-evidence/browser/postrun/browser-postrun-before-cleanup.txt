@@ -1,0 +1,36 @@
+# Phase 13.1 browser-runner 正式执行后、清理前六表快照
+-- 2026-12-11 22:53:44 post-run BEFORE cleanup
+COUNT|sys_user=5
+COUNT|cake_merchant=2
+COUNT|cake_category=5
+COUNT|cake_product=9
+COUNT|cake_order=3
+COUNT|cake_order_item=3
+-- rows ----
+SYS_USER|1|13900000001|MERCHANT|1
+SYS_USER|2|13800000000|ADMIN|1
+SYS_USER|22|13930000002|CUSTOMER|1
+SYS_USER|23|13931000001|MERCHANT|1
+SYS_USER|24|13930000004|CUSTOMER|1
+MERCHANT|1|1|奶油星球|1
+MERCHANT|5|23|浏览器验收二号店|1
+CATEGORY|1|1|奶油蛋糕|0
+CATEGORY|2|1|慕斯蛋糕|1
+CATEGORY|3|1|芝士蛋糕|2
+CATEGORY|4|1|节日限定|3
+CATEGORY|12|5|验收分类|1
+PRODUCT|1|1|1|经典草莓奶油蛋糕|1|32
+PRODUCT|2|1|1|巧克力熔岩蛋糕|1|15
+PRODUCT|3|1|2|芒果慕斯蛋糕|1|24
+PRODUCT|4|1|2|提拉米苏|1|18
+PRODUCT|5|1|3|原味重芝士蛋糕|1|0
+PRODUCT|6|1|1|红丝绒蛋糕|0|10
+PRODUCT|7|1|4|圣诞姜饼限定蛋糕|1|5
+PRODUCT|8|1|1|荔浦芋泥麻薯千层|1|26
+PRODUCT|44|5|12|快照验收蛋糕（改名后）|1|19
+ORDER|51|24|5|0
+ORDER|52|24|1|3
+ORDER|53|24|1|1
+ITEM|69|51|44
+ITEM|70|52|8
+ITEM|71|53|8

@@ -1,0 +1,337 @@
+{
+  "rounds": 130,
+  "warmups": 52,
+  "overall": {
+    "minMs": 4.468,
+    "p50Ms": 29.658,
+    "p95Ms": 120.314,
+    "p99Ms": 153.191,
+    "maxMs": 162.869,
+    "meanMs": 43.734,
+    "ttfbP50Ms": 29.405,
+    "ttfbP95Ms": 120.113,
+    "under100ms": 118,
+    "under200ms": 130
+  },
+  "perScenario": [
+    {
+      "id": "07-page1-default",
+      "api": "API-07",
+      "min": 9.828,
+      "median": 26.455,
+      "max": 28.333,
+      "p95": 28.333,
+      "pass": true
+    },
+    {
+      "id": "07-status3-filtered",
+      "api": "API-07",
+      "min": 22.763,
+      "median": 25.263,
+      "max": 27.383,
+      "p95": 27.383,
+      "pass": true
+    },
+    {
+      "id": "07-create-range-status3",
+      "api": "API-07",
+      "min": 28.029,
+      "median": 29.621,
+      "max": 33.449,
+      "p95": 33.449,
+      "pass": true
+    },
+    {
+      "id": "07-page-deep",
+      "api": "API-07",
+      "min": 25.75,
+      "median": 28.671,
+      "max": 60.318,
+      "p95": 60.318,
+      "pass": true
+    },
+    {
+      "id": "42-page1-default",
+      "api": "API-42",
+      "min": 63.536,
+      "median": 64.427,
+      "max": 66.167,
+      "p95": 66.167,
+      "pass": true
+    },
+    {
+      "id": "42-merchant-filtered",
+      "api": "API-42",
+      "min": 24.927,
+      "median": 25.597,
+      "max": 26.8,
+      "p95": 26.8,
+      "pass": true
+    },
+    {
+      "id": "42-create-range-status3",
+      "api": "API-42",
+      "min": 33.812,
+      "median": 49.891,
+      "max": 59.024,
+      "p95": 59.024,
+      "pass": true
+    },
+    {
+      "id": "42-page-deep",
+      "api": "API-42",
+      "min": 65.401,
+      "median": 79.395,
+      "max": 81.419,
+      "p95": 81.419,
+      "pass": true
+    },
+    {
+      "id": "23-page1-default",
+      "api": "API-23",
+      "min": 43.173,
+      "median": 45.248,
+      "max": 48.723,
+      "p95": 48.723,
+      "pass": true
+    },
+    {
+      "id": "23-status3-filtered",
+      "api": "API-23",
+      "min": 26.139,
+      "median": 38.864,
+      "max": 44.102,
+      "p95": 44.102,
+      "pass": true
+    },
+    {
+      "id": "23-page-deep",
+      "api": "API-23",
+      "min": 46.405,
+      "median": 47.237,
+      "max": 49.107,
+      "p95": 49.107,
+      "pass": true
+    },
+    {
+      "id": "09-sales-day-361",
+      "api": "API-09",
+      "min": 14.969,
+      "median": 29.859,
+      "max": 30.817,
+      "p95": 30.817,
+      "pass": true
+    },
+    {
+      "id": "09-sales-month-12",
+      "api": "API-09",
+      "min": 26.767,
+      "median": 27.897,
+      "max": 29.987,
+      "p95": 29.987,
+      "pass": true
+    },
+    {
+      "id": "44-sales-all-day-361",
+      "api": "API-44",
+      "min": 29.342,
+      "median": 31.698,
+      "max": 34.427,
+      "p95": 34.427,
+      "pass": true
+    },
+    {
+      "id": "44-sales-all-month-12",
+      "api": "API-44",
+      "min": 28.749,
+      "median": 30.384,
+      "max": 31.414,
+      "p95": 31.414,
+      "pass": true
+    },
+    {
+      "id": "44-sales-merchant-month-12",
+      "api": "API-44",
+      "min": 27.472,
+      "median": 28.208,
+      "max": 32.934,
+      "p95": 32.934,
+      "pass": true
+    },
+    {
+      "id": "32-hot-full-361",
+      "api": "API-32",
+      "min": 96.213,
+      "median": 111.814,
+      "max": 145.388,
+      "p95": 145.388,
+      "pass": true
+    },
+    {
+      "id": "32-hot-recent",
+      "api": "API-32",
+      "min": 40.894,
+      "median": 41.607,
+      "max": 49.598,
+      "p95": 49.598,
+      "pass": true
+    },
+    {
+      "id": "45-hot-all-full-361",
+      "api": "API-45",
+      "min": 115.245,
+      "median": 138.702,
+      "max": 162.869,
+      "p95": 162.869,
+      "pass": true
+    },
+    {
+      "id": "45-hot-merchant-full-361",
+      "api": "API-45",
+      "min": 84.772,
+      "median": 106.321,
+      "max": 120.314,
+      "p95": 120.314,
+      "pass": true
+    },
+    {
+      "id": "27-merchant-detail",
+      "api": "API-27",
+      "min": 21.741,
+      "median": 23.266,
+      "max": 25.64,
+      "p95": 25.64,
+      "pass": true
+    },
+    {
+      "id": "43-admin-detail",
+      "api": "API-43",
+      "min": 21.433,
+      "median": 22.626,
+      "max": 25.588,
+      "p95": 25.588,
+      "pass": true
+    },
+    {
+      "id": "24-customer-detail",
+      "api": "API-24",
+      "min": 21.758,
+      "median": 24.049,
+      "max": 26.099,
+      "p95": 26.099,
+      "pass": true
+    },
+    {
+      "id": "04-merchant-products",
+      "api": "API-04",
+      "min": 23.127,
+      "median": 23.352,
+      "max": 24.862,
+      "p95": 24.862,
+      "pass": true
+    },
+    {
+      "id": "02-public-products",
+      "api": "API-02",
+      "min": 20.033,
+      "median": 21.858,
+      "max": 22.753,
+      "p95": 22.753,
+      "pass": true
+    },
+    {
+      "id": "16-public-merchants",
+      "api": "API-16",
+      "min": 4.468,
+      "median": 20.653,
+      "max": 21.266,
+      "p95": 21.266,
+      "pass": true
+    }
+  ],
+  "slowestByMax": [
+    {
+      "id": "45-hot-all-full-361",
+      "api": "API-45",
+      "min": 115.245,
+      "median": 138.702,
+      "max": 162.869,
+      "p95": 162.869,
+      "pass": true
+    },
+    {
+      "id": "32-hot-full-361",
+      "api": "API-32",
+      "min": 96.213,
+      "median": 111.814,
+      "max": 145.388,
+      "p95": 145.388,
+      "pass": true
+    },
+    {
+      "id": "45-hot-merchant-full-361",
+      "api": "API-45",
+      "min": 84.772,
+      "median": 106.321,
+      "max": 120.314,
+      "p95": 120.314,
+      "pass": true
+    },
+    {
+      "id": "42-page-deep",
+      "api": "API-42",
+      "min": 65.401,
+      "median": 79.395,
+      "max": 81.419,
+      "p95": 81.419,
+      "pass": true
+    },
+    {
+      "id": "42-page1-default",
+      "api": "API-42",
+      "min": 63.536,
+      "median": 64.427,
+      "max": 66.167,
+      "p95": 66.167,
+      "pass": true
+    }
+  ],
+  "failedScenarios": [],
+  "allMeet": true,
+  "thresholdMs": 2000,
+  "window": {
+    "start": "2026-12-11T22:44:10.072+08:00",
+    "end": "2026-12-11T22:44:25.811+08:00",
+    "totalDurationMs": 15739
+  },
+  "backendStartInfo": {
+    "PID": "34228",
+    "startedAt": "2026-12-11 22:40:35.407 +08:00",
+    "SERVER_ADDRESS": "127.0.0.1",
+    "SERVER_PORT": "8082",
+    "SPRING_PROFILES_ACTIVE": "dev",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "3319",
+    "DB_NAME": "cake_order_system_phase13_1_perf",
+    "ENV_FILE": "C:\\Users\\xiaochao\\AppData\\Local\\Temp\\cake-phase13_1-acceptance\\env.ps1",
+    "JAVA_HOME": "D:\\study\\jdk18",
+    "JAVA_EXE": "D:\\study\\jdk18\\bin\\java.exe",
+    "JAR": "D:\\study\\cake\\backend\\target\\cake-order-platform-0.0.1-SNAPSHOT.jar",
+    "JAR_BYTES": "41085067",
+    "JAR_SHA256": "99B0211C25AEA54929AF8F689E6A8AECE04BCED13F83FB4B780FC2E91CEA349A",
+    "JAR_LAST_WRITE_TIME": "2026-12-11 22:38:43.302 +08:00",
+    "TIMEOUT_SCAN_OVERRIDE": "cake.order.timeout-initial-delay-ms=3600000,cake.order.timeout-scan-ms=3600000",
+    "stdoutLog": "D:\\study\\cake\\reports\\phase13_1-evidence\\performance\\logs\\8082-backend.out.log",
+    "stderrLog": "D:\\study\\cake\\reports\\phase13_1-evidence\\performance\\logs\\8082-backend.err.log",
+    "readyAfterSeconds": "5.7"
+  },
+  "clientEnvironment": {
+    "node": "v24.20.0",
+    "platform": "win32 10.0.26200 x64",
+    "cpuModel": "AMD Ryzen 9 7945HX with Radeon Graphics        ",
+    "cpuLogicalCount": 32,
+    "totalMemoryBytes": 16844877824,
+    "freeMemoryBytes": 6526697472,
+    "processUptimeSeconds": 16
+  }
+}

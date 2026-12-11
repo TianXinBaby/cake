@@ -1,0 +1,32 @@
+# Phase 13.1 browser-runner 预检：功能库六表行数快照（只读）
+# 时间：2026-12-11 22:40 ~ 22:41（Asia/Shanghai）
+# 库：127.0.0.1:3319 / cake_order_system_phase13_1_test
+# 说明：此快照为 task-3（acceptance-runner）并发运行期间的瞬时值，非种子基线；
+#       种子基线为 2/1/4/8/0/0，见 acceptance/pre-run-baseline.txt（22:39:46）。
+
+timestamp=2026-12-11 22:40:xx  (第一次查询)
+table.sys_user=13
+table.cake_merchant=3
+table.cake_category=10
+table.cake_product=38
+table.cake_order=15
+table.cake_order_item=17
+
+timestamp=2026-12-11 22:41:xx  (第二次查询，并发夹具仍在增长)
+table.sys_user=14
+table.cake_merchant=3
+table.cake_category=10
+table.cake_product=38
+table.cake_order=15
+table.cake_order_item=17
+
+# 基线（Lead 初始化 + acceptance 预跑基线文件）：
+baseline.sys_user=2
+baseline.cake_merchant=1
+baseline.cake_category=4
+baseline.cake_product=8
+baseline.cake_order=0
+baseline.cake_order_item=0
+
+# 判断：当前差异由 task-3 正在创建/清理的夹具造成（如“验收店铺A/B-P1320261211223946”等）；
+#       browser-runner 未删除/修改任何他人数据。正式矩阵执行前将重新核对 2/1/4/8/0/0。

@@ -13,3 +13,11 @@ spring:
       idle-timeout: 600000
       max-lifetime: 1800000
       initialization-fail-timeout: -1
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+knife4j:
+  enable: false
+  production: true

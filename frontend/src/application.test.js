@@ -4,17 +4,31 @@ import { createMemoryHistory } from 'vue-router'
 import { defineStore } from 'pinia'
 import { ElButton } from 'element-plus'
 import { createApplication } from './application.js'
+import http from './api/http.js'
 
 let mountedApp
+let originalAdapter
 
 afterEach(() => {
   mountedApp?.unmount()
   mountedApp = undefined
   document.body.innerHTML = ''
+  if (originalAdapter) {
+    http.defaults.adapter = originalAdapter
+    originalAdapter = undefined
+  }
 })
 
 describe('Vue 基础初始化', () => {
-  it('挂载真实应用和空路由出口，不生成业务页面', async () => {
+  it('挂载真实应用并在根路径渲染顾客端首页', async () => {
+    // 首页店铺模块会请求真实公开接口；本测试只验证挂载与根路由，用空页响应隔离网络。
+    originalAdapter = http.defaults.adapter
+    http.defaults.adapter = async (config) => ({
+      data: JSON.stringify({ code: 200, msg: 'success', data: { records: [], total: 0, page: 1, size: 3 } }),
+      status: 200,
+      headers: {},
+      config,
+    })
     const { app, router } = createApplication({ history: createMemoryHistory() })
     document.body.innerHTML = '<div id="app"></div>'
     await router.isReady()
@@ -23,7 +37,8 @@ describe('Vue 基础初始化', () => {
     await nextTick()
 
     expect(document.querySelector('#app').hasAttribute('data-v-app')).toBe(true)
-    expect(document.querySelector('#app').textContent).toBe('')
+    expect(document.querySelector('#app').textContent).not.toBe('')
+    expect(document.querySelector('#home-hero-title').textContent).toContain('把每一份甜蜜')
   })
 
   it('注册真实 Element Plus 组件与消息入口', () => {

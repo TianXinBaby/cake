@@ -1,0 +1,221 @@
+{
+    "verifiedAt":  "2026-12-11 20:44:41.773 +08:00",
+    "verifiedAtUtc":  "2026-12-11T12:44:41.773Z",
+    "database":  "cake_order_system_phase13_perf",
+    "mysqlEndpoint":  "127.0.0.1:3319",
+    "sixTableCounts":  {
+                           "sys_user":  6,
+                           "cake_merchant":  2,
+                           "cake_category":  8,
+                           "cake_product":  32,
+                           "cake_order":  10000,
+                           "cake_order_item":  25000
+                       },
+    "expectedTableCounts":  {
+                                "sys_user":  6,
+                                "cake_merchant":  2,
+                                "cake_category":  8,
+                                "cake_product":  32,
+                                "cake_order":  10000,
+                                "cake_order_item":  25000
+                            },
+    "countsMatchManifest":  true,
+    "distribution":  {
+                         "byStatus":  [
+                                          "0=1000",
+                                          "1=500",
+                                          "2=250",
+                                          "3=6000",
+                                          "4=1000",
+                                          "5=500",
+                                          "6=250",
+                                          "7=500"
+                                      ],
+                         "byOrderType":  [
+                                             "1=6585",
+                                             "2=3415"
+                                         ],
+                         "byMerchant":  [
+                                            "920000001=6000",
+                                            "920000002=4000"
+                                        ],
+                         "byCustomer":  [
+                                            "910000004=5000",
+                                            "910000005=3000",
+                                            "910000006=2000"
+                                        ],
+                         "itemsPerOrder":  [
+                                               "1=2500",
+                                               "2=2500",
+                                               "3=2500",
+                                               "4=2500"
+                                           ],
+                         "completedByMonth":  [
+                                                  "2025-12=264",
+                                                  "2026-01=547",
+                                                  "2026-02=453",
+                                                  "2026-03=540",
+                                                  "2026-04=481",
+                                                  "2026-05=544",
+                                                  "2026-06=482",
+                                                  "2026-07=544",
+                                                  "2026-08=492",
+                                                  "2026-09=505",
+                                                  "2026-10=487",
+                                                  "2026-11=504",
+                                                  "2026-12=157"
+                                              ]
+                     },
+    "timeRanges":  {
+                       "databaseNowAndZone":  "2026-12-11 20:44:40.663000|+08:00|+08:00",
+                       "createTimeMinMax":  "2025-12-15 00:00:00.000000|2026-12-11 20:42:12.768000",
+                       "completeTimeMinMax":  "2025-12-15 01:30:00.000000|2026-12-10 23:59:59.999000",
+                       "boundaryOrders":  [
+                                              "950000001|P13B1000000|2025-12-31 22:00:00.000000|2026-01-01 00:00:00.000000",
+                                              "950000002|P13B1000001|2025-12-31 22:00:00.001000|2026-01-01 00:00:00.001000",
+                                              "950000003|P13B1000002|2026-01-31 21:59:59.999000|2026-01-31 23:59:59.999000",
+                                              "950000004|P13B1000003|2026-01-31 22:00:00.000000|2026-02-01 00:00:00.000000",
+                                              "950000005|P13B1000004|2026-11-30 22:00:00.000000|2026-12-01 00:00:00.000000",
+                                              "950000006|P13B1000005|2026-10-31 22:00:00.000000|2026-11-01 00:00:00.000000",
+                                              "950000007|P13B1000006|2026-11-30 21:59:59.999000|2026-11-30 23:59:59.999000",
+                                              "950000008|P13B1000007|2026-12-10 21:59:59.999000|2026-12-10 23:59:59.999000"
+                                          ]
+                   },
+    "integrity":  {
+                      "orderTotalAmountVsItemSubtotalMismatchRows":  0,
+                      "orderAmountSumVsItemSubtotalSum":  "3424723.50|3424723.50",
+                      "completedOrdersWithoutItems":  0,
+                      "orderMerchantNameSnapshotMismatch":  0,
+                      "pendingPaymentExpiredAtVerifyTime":  0,
+                      "chineseUtf8SpotChecks":  {
+                                                    "merchant_name_char7_hex":  "E7949C",
+                                                    "merchant_name_char7_expected":  "E7949C",
+                                                    "user_nickname_char6_hex":  "E59586",
+                                                    "user_nickname_char6_expected":  "E59586",
+                                                    "product_name_char7_hex":  "E59586",
+                                                    "product_name_char7_expected":  "E59586"
+                                                }
+                  },
+    "manifest":  {
+                     "idRanges":  {
+                                      "sys_user":  {
+                                                       "start":  "910000001",
+                                                       "end":  "910000006",
+                                                       "count":  6
+                                                   },
+                                      "cake_merchant":  {
+                                                            "start":  "920000001",
+                                                            "end":  "920000002",
+                                                            "count":  2
+                                                        },
+                                      "cake_category":  {
+                                                            "start":  "930000001",
+                                                            "end":  "930000008",
+                                                            "count":  8
+                                                        },
+                                      "cake_product":  {
+                                                           "start":  "940000001",
+                                                           "end":  "940000032",
+                                                           "count":  32
+                                                       },
+                                      "cake_order":  {
+                                                         "start":  "950000001",
+                                                         "end":  "950010000",
+                                                         "count":  10000
+                                                     },
+                                      "cake_order_item":  {
+                                                              "start":  "960000001",
+                                                              "end":  "960025000",
+                                                              "count":  25000
+                                                          }
+                                  },
+                     "batch":  "P13B1",
+                     "accounts":  {
+                                      "admin":  {
+                                                    "userId":  "910000001",
+                                                    "phone":  "13950000001",
+                                                    "role":  "ADMIN",
+                                                    "passwordHashPolicy":  "任务提供的 ADMIN BCrypt 散列"
+                                                },
+                                      "merchantA":  {
+                                                        "userId":  "910000002",
+                                                        "phone":  "13950000002",
+                                                        "role":  "MERCHANT",
+                                                        "merchantId":  "920000001"
+                                                    },
+                                      "merchantB":  {
+                                                        "userId":  "910000003",
+                                                        "phone":  "13950000003",
+                                                        "role":  "MERCHANT",
+                                                        "merchantId":  "920000002"
+                                                    },
+                                      "customer1":  {
+                                                        "userId":  "910000004",
+                                                        "phone":  "13950000004",
+                                                        "role":  "CUSTOMER"
+                                                    },
+                                      "customer2":  {
+                                                        "userId":  "910000005",
+                                                        "phone":  "13950000005",
+                                                        "role":  "CUSTOMER"
+                                                    },
+                                      "customer3":  {
+                                                        "userId":  "910000006",
+                                                        "phone":  "13950000006",
+                                                        "role":  "CUSTOMER"
+                                                    }
+                                  },
+                     "expectedDistribution":  {
+                                                  "byStatus":  {
+                                                                   "0":  1000,
+                                                                   "1":  500,
+                                                                   "2":  250,
+                                                                   "3":  6000,
+                                                                   "4":  1000,
+                                                                   "5":  500,
+                                                                   "6":  250,
+                                                                   "7":  500
+                                                               },
+                                                  "byOrderType":  {
+                                                                      "1":  6585,
+                                                                      "2":  3415
+                                                                  },
+                                                  "byMerchant":  {
+                                                                     "a":  6000,
+                                                                     "b":  4000
+                                                                 },
+                                                  "byCustomer":  {
+                                                                     "customer1":  5000,
+                                                                     "customer2":  3000,
+                                                                     "customer3":  2000
+                                                                 }
+                                              },
+                     "generatedAtShanghai":  "2026-12-11 20:43:42.768"
+                 },
+    "apiExpectations":  {
+                            "07_default_total":  6000,
+                            "07_status3_total":  4000,
+                            "07_range_status3_total":  3816,
+                            "42_default_total":  10000,
+                            "42_merchant_total":  6000,
+                            "42_range_status3_total":  5724,
+                            "23_default_total":  5000,
+                            "23_status3_total":  3500,
+                            "09_day_order_count":  4000,
+                            "09_month_order_count":  3825,
+                            "44_day_order_count":  6000,
+                            "44_month_order_count":  5736,
+                            "44_merchant_month_order_count":  3825,
+                            "32_hot_full_items":  10,
+                            "32_hot_recent_items":  10,
+                            "45_hot_full_items":  10,
+                            "45_hot_merchant_full_items":  10,
+                            "27_detail_order_no":  "P13B1000000",
+                            "27_detail_items":  1,
+                            "27_detail_status":  3,
+                            "27_detail_total_amount":  "28.50",
+                            "04_merchant_products_total":  16,
+                            "02_public_products_total":  16,
+                            "16_public_merchants_total":  2
+                        }
+}

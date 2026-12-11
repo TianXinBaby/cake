@@ -19,3 +19,12 @@ mybatis-plus:
 logging:
   level:
     com.cake.platform.sql.events: DEBUG
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn

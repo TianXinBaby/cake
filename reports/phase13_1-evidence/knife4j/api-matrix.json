@@ -1,0 +1,2508 @@
+{
+  "generatedAt": "2026-12-11T14:45:37.531Z",
+  "runTag": "KJ20261211144537",
+  "baseUrl": "http://127.0.0.1:8080",
+  "kind": "TC-37 Knife4j/OpenAPI 45 API 矩阵",
+  "expectations": {
+    "apiCount": 45,
+    "moduleCount": 10,
+    "modules": [
+      {
+        "key": "M01",
+        "name": "用户认证与个人资料",
+        "apis": [
+          "API-01",
+          "API-10",
+          "API-11",
+          "API-12",
+          "API-13",
+          "API-14"
+        ]
+      },
+      {
+        "key": "M02",
+        "name": "公开商家与商品浏览",
+        "apis": [
+          "API-02",
+          "API-15",
+          "API-16",
+          "API-33",
+          "API-34"
+        ]
+      },
+      {
+        "key": "M03",
+        "name": "顾客订单及模拟支付",
+        "apis": [
+          "API-06",
+          "API-23",
+          "API-24",
+          "API-25",
+          "API-26"
+        ]
+      },
+      {
+        "key": "M04",
+        "name": "商家商品、分类和库存",
+        "apis": [
+          "API-03",
+          "API-04",
+          "API-05",
+          "API-17",
+          "API-18",
+          "API-19",
+          "API-20",
+          "API-21",
+          "API-22",
+          "API-29",
+          "API-30",
+          "API-31"
+        ]
+      },
+      {
+        "key": "M05",
+        "name": "商家订单履约",
+        "apis": [
+          "API-07",
+          "API-08",
+          "API-27",
+          "API-28",
+          "API-41"
+        ]
+      },
+      {
+        "key": "M06",
+        "name": "商家销售统计",
+        "apis": [
+          "API-09",
+          "API-32"
+        ]
+      },
+      {
+        "key": "M07",
+        "name": "平台商家管理",
+        "apis": [
+          "API-35",
+          "API-36",
+          "API-37",
+          "API-38"
+        ]
+      },
+      {
+        "key": "M08",
+        "name": "平台用户管理",
+        "apis": [
+          "API-39",
+          "API-40"
+        ]
+      },
+      {
+        "key": "M09",
+        "name": "平台订单查询",
+        "apis": [
+          "API-42",
+          "API-43"
+        ]
+      },
+      {
+        "key": "M10",
+        "name": "平台销售统计",
+        "apis": [
+          "API-44",
+          "API-45"
+        ]
+      }
+    ]
+  },
+  "openapiOverview": {
+    "openapiVersion": "3.1.0",
+    "apiDocsEndpoint": "http://127.0.0.1:8080/v3/api-docs",
+    "docHtmlEndpoint": "http://127.0.0.1:8080/doc.html",
+    "pathCount": 37,
+    "operationCount": 45,
+    "businessPathCount": 37,
+    "businessOperationCount": 45,
+    "documentOperationCount": 0,
+    "documentPaths": [],
+    "businessPaths": [
+      "/api/admin/merchants",
+      "/api/admin/merchants/{id}",
+      "/api/admin/merchants/{id}/status",
+      "/api/admin/orders",
+      "/api/admin/orders/{id}",
+      "/api/admin/stats/hot-products",
+      "/api/admin/stats/sales",
+      "/api/admin/users",
+      "/api/admin/users/{id}/status",
+      "/api/auth/login",
+      "/api/auth/logout",
+      "/api/auth/register",
+      "/api/categories",
+      "/api/merchant/categories",
+      "/api/merchant/categories/{id}",
+      "/api/merchant/categories/{id}/status",
+      "/api/merchant/orders",
+      "/api/merchant/orders/{id}",
+      "/api/merchant/orders/{id}/accept",
+      "/api/merchant/orders/{id}/cancel",
+      "/api/merchant/orders/{id}/status",
+      "/api/merchant/products",
+      "/api/merchant/products/{id}",
+      "/api/merchant/products/{id}/status",
+      "/api/merchant/products/{id}/stock",
+      "/api/merchant/stats/hot-products",
+      "/api/merchant/stats/sales",
+      "/api/merchants",
+      "/api/merchants/{id}",
+      "/api/orders",
+      "/api/orders/{id}",
+      "/api/orders/{id}/cancel",
+      "/api/orders/{id}/payment",
+      "/api/products",
+      "/api/products/{id}",
+      "/api/users/me",
+      "/api/users/me/password"
+    ],
+    "tagCount": 10,
+    "tags": [
+      "4. 商家商品、分类和库存",
+      "7. 平台商家管理",
+      "3. 顾客订单及模拟支付",
+      "5. 商家订单履约",
+      "1. 用户认证与个人资料",
+      "8. 平台用户管理",
+      "2. 公开商家与商品浏览",
+      "6. 商家销售统计",
+      "10. 平台销售统计",
+      "9. 平台订单查询"
+    ],
+    "globalSecurity": [
+      {
+        "bearerAuth": []
+      }
+    ],
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "description": "JWT Bearer 认证：登录接口返回 token，放入请求头 Authorization: Bearer <token>",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "counts": {
+    "pass": 45,
+    "fail": 0,
+    "total": 45,
+    "controllerRouteMissing": 0,
+    "openapiMissing": 0,
+    "operationIdMismatch": 0,
+    "securityMismatch": 0,
+    "duplicateOperationIds": [],
+    "expectedUniquePathCount": 37
+  },
+  "moduleGrouping": [
+    {
+      "moduleKey": "M01",
+      "moduleName": "用户认证与个人资料",
+      "expectedApis": [
+        "API-01",
+        "API-10",
+        "API-11",
+        "API-12",
+        "API-13",
+        "API-14"
+      ],
+      "actualTags": [
+        "1. 用户认证与个人资料"
+      ],
+      "singleTag": true,
+      "nameMatches": true,
+      "conclusion": "PASS"
+    },
+    {
+      "moduleKey": "M02",
+      "moduleName": "公开商家与商品浏览",
+      "expectedApis": [
+        "API-02",
+        "API-15",
+        "API-16",
+        "API-33",
+        "API-34"
+      ],
+      "actualTags": [
+        "2. 公开商家与商品浏览"
+      ],
+      "singleTag": true,
+      "nameMatches": true,
+      "conclusion": "PASS"
+    },
+    {
+      "moduleKey": "M03",
+      "moduleName": "顾客订单及模拟支付",
+      "expectedApis": [
+        "API-06",
+        "API-23",
+        "API-24",
+        "API-25",
+        "API-26"
+      ],
+      "actualTags": [
+        "3. 顾客订单及模拟支付"
+      ],
+      "singleTag": true,
+      "nameMatches": true,
+      "conclusion": "PASS"
+    },
+    {
+      "moduleKey": "M04",
+      "moduleName": "商家商品、分类和库存",
+      "expectedApis": [
+        "API-03",
+        "API-04",
+        "API-05",
+        "API-17",
+        "API-18",
+        "API-19",
+        "API-20",
+        "API-21",
+        "API-22",
+        "API-29",
+        "API-30",
+        "API-31"
+      ],
+      "actualTags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "singleTag": true,
+      "nameMatches": true,
+      "conclusion": "PASS"
+    },
+    {
+      "moduleKey": "M05",
+      "moduleName": "商家订单履约",
+      "expectedApis": [
+        "API-07",
+        "API-08",
+        "API-27",
+        "API-28",
+        "API-41"
+      ],
+      "actualTags": [
+        "5. 商家订单履约"
+      ],
+      "singleTag": true,
+      "nameMatches": true,
+      "conclusion": "PASS"
+    },
+    {
+      "moduleKey": "M06",
+      "moduleName": "商家销售统计",
+      "expectedApis": [
+        "API-09",
+        "API-32"
+      ],
+      "actualTags": [
+        "6. 商家销售统计"
+      ],
+      "singleTag": true,
+      "nameMatches": true,
+      "conclusion": "PASS"
+    },
+    {
+      "moduleKey": "M07",
+      "moduleName": "平台商家管理",
+      "expectedApis": [
+        "API-35",
+        "API-36",
+        "API-37",
+        "API-38"
+      ],
+      "actualTags": [
+        "7. 平台商家管理"
+      ],
+      "singleTag": true,
+      "nameMatches": true,
+      "conclusion": "PASS"
+    },
+    {
+      "moduleKey": "M08",
+      "moduleName": "平台用户管理",
+      "expectedApis": [
+        "API-39",
+        "API-40"
+      ],
+      "actualTags": [
+        "8. 平台用户管理"
+      ],
+      "singleTag": true,
+      "nameMatches": true,
+      "conclusion": "PASS"
+    },
+    {
+      "moduleKey": "M09",
+      "moduleName": "平台订单查询",
+      "expectedApis": [
+        "API-42",
+        "API-43"
+      ],
+      "actualTags": [
+        "9. 平台订单查询"
+      ],
+      "singleTag": true,
+      "nameMatches": true,
+      "conclusion": "PASS"
+    },
+    {
+      "moduleKey": "M10",
+      "moduleName": "平台销售统计",
+      "expectedApis": [
+        "API-44",
+        "API-45"
+      ],
+      "actualTags": [
+        "10. 平台销售统计"
+      ],
+      "singleTag": true,
+      "nameMatches": true,
+      "conclusion": "PASS"
+    }
+  ],
+  "tagPartition": {
+    "expectedModuleCount": 10,
+    "actualTagCount": 10,
+    "expectedModules": [
+      {
+        "moduleKey": "M01",
+        "expectedTag": "用户认证与个人资料",
+        "actualTag": "1. 用户认证与个人资料",
+        "expectedApis": [
+          "API-01",
+          "API-10",
+          "API-11",
+          "API-12",
+          "API-13",
+          "API-14"
+        ],
+        "actualApis": [
+          "API-01",
+          "API-10",
+          "API-11",
+          "API-12",
+          "API-13",
+          "API-14"
+        ],
+        "tagExists": true,
+        "apiSetMatches": true
+      },
+      {
+        "moduleKey": "M02",
+        "expectedTag": "公开商家与商品浏览",
+        "actualTag": "2. 公开商家与商品浏览",
+        "expectedApis": [
+          "API-02",
+          "API-15",
+          "API-16",
+          "API-33",
+          "API-34"
+        ],
+        "actualApis": [
+          "API-02",
+          "API-15",
+          "API-16",
+          "API-33",
+          "API-34"
+        ],
+        "tagExists": true,
+        "apiSetMatches": true
+      },
+      {
+        "moduleKey": "M03",
+        "expectedTag": "顾客订单及模拟支付",
+        "actualTag": "3. 顾客订单及模拟支付",
+        "expectedApis": [
+          "API-06",
+          "API-23",
+          "API-24",
+          "API-25",
+          "API-26"
+        ],
+        "actualApis": [
+          "API-06",
+          "API-23",
+          "API-24",
+          "API-25",
+          "API-26"
+        ],
+        "tagExists": true,
+        "apiSetMatches": true
+      },
+      {
+        "moduleKey": "M04",
+        "expectedTag": "商家商品、分类和库存",
+        "actualTag": "4. 商家商品、分类和库存",
+        "expectedApis": [
+          "API-03",
+          "API-04",
+          "API-05",
+          "API-17",
+          "API-18",
+          "API-19",
+          "API-20",
+          "API-21",
+          "API-22",
+          "API-29",
+          "API-30",
+          "API-31"
+        ],
+        "actualApis": [
+          "API-03",
+          "API-04",
+          "API-05",
+          "API-17",
+          "API-18",
+          "API-19",
+          "API-20",
+          "API-21",
+          "API-22",
+          "API-29",
+          "API-30",
+          "API-31"
+        ],
+        "tagExists": true,
+        "apiSetMatches": true
+      },
+      {
+        "moduleKey": "M05",
+        "expectedTag": "商家订单履约",
+        "actualTag": "5. 商家订单履约",
+        "expectedApis": [
+          "API-07",
+          "API-08",
+          "API-27",
+          "API-28",
+          "API-41"
+        ],
+        "actualApis": [
+          "API-07",
+          "API-08",
+          "API-27",
+          "API-28",
+          "API-41"
+        ],
+        "tagExists": true,
+        "apiSetMatches": true
+      },
+      {
+        "moduleKey": "M06",
+        "expectedTag": "商家销售统计",
+        "actualTag": "6. 商家销售统计",
+        "expectedApis": [
+          "API-09",
+          "API-32"
+        ],
+        "actualApis": [
+          "API-09",
+          "API-32"
+        ],
+        "tagExists": true,
+        "apiSetMatches": true
+      },
+      {
+        "moduleKey": "M07",
+        "expectedTag": "平台商家管理",
+        "actualTag": "7. 平台商家管理",
+        "expectedApis": [
+          "API-35",
+          "API-36",
+          "API-37",
+          "API-38"
+        ],
+        "actualApis": [
+          "API-35",
+          "API-36",
+          "API-37",
+          "API-38"
+        ],
+        "tagExists": true,
+        "apiSetMatches": true
+      },
+      {
+        "moduleKey": "M08",
+        "expectedTag": "平台用户管理",
+        "actualTag": "8. 平台用户管理",
+        "expectedApis": [
+          "API-39",
+          "API-40"
+        ],
+        "actualApis": [
+          "API-39",
+          "API-40"
+        ],
+        "tagExists": true,
+        "apiSetMatches": true
+      },
+      {
+        "moduleKey": "M09",
+        "expectedTag": "平台订单查询",
+        "actualTag": "9. 平台订单查询",
+        "expectedApis": [
+          "API-42",
+          "API-43"
+        ],
+        "actualApis": [
+          "API-42",
+          "API-43"
+        ],
+        "tagExists": true,
+        "apiSetMatches": true
+      },
+      {
+        "moduleKey": "M10",
+        "expectedTag": "平台销售统计",
+        "actualTag": "10. 平台销售统计",
+        "expectedApis": [
+          "API-44",
+          "API-45"
+        ],
+        "actualApis": [
+          "API-44",
+          "API-45"
+        ],
+        "tagExists": true,
+        "apiSetMatches": true
+      }
+    ],
+    "unexpectedTags": [],
+    "actualSets": [
+      {
+        "tag": "1. 用户认证与个人资料",
+        "apis": [
+          "API-01",
+          "API-10",
+          "API-11",
+          "API-12",
+          "API-13",
+          "API-14"
+        ]
+      },
+      {
+        "tag": "2. 公开商家与商品浏览",
+        "apis": [
+          "API-02",
+          "API-15",
+          "API-16",
+          "API-33",
+          "API-34"
+        ]
+      },
+      {
+        "tag": "4. 商家商品、分类和库存",
+        "apis": [
+          "API-03",
+          "API-04",
+          "API-05",
+          "API-17",
+          "API-18",
+          "API-19",
+          "API-20",
+          "API-21",
+          "API-22",
+          "API-29",
+          "API-30",
+          "API-31"
+        ]
+      },
+      {
+        "tag": "3. 顾客订单及模拟支付",
+        "apis": [
+          "API-06",
+          "API-23",
+          "API-24",
+          "API-25",
+          "API-26"
+        ]
+      },
+      {
+        "tag": "5. 商家订单履约",
+        "apis": [
+          "API-07",
+          "API-08",
+          "API-27",
+          "API-28",
+          "API-41"
+        ]
+      },
+      {
+        "tag": "6. 商家销售统计",
+        "apis": [
+          "API-09",
+          "API-32"
+        ]
+      },
+      {
+        "tag": "7. 平台商家管理",
+        "apis": [
+          "API-35",
+          "API-36",
+          "API-37",
+          "API-38"
+        ]
+      },
+      {
+        "tag": "8. 平台用户管理",
+        "apis": [
+          "API-39",
+          "API-40"
+        ]
+      },
+      {
+        "tag": "9. 平台订单查询",
+        "apis": [
+          "API-42",
+          "API-43"
+        ]
+      },
+      {
+        "tag": "10. 平台销售统计",
+        "apis": [
+          "API-44",
+          "API-45"
+        ]
+      }
+    ],
+    "conclusion": "PASS"
+  },
+  "rows": [
+    {
+      "apiId": "API-01",
+      "expectedName": "三角色统一登录",
+      "expectedMethod": "POST",
+      "expectedPath": "/api/auth/login",
+      "expectedAuth": "PUBLIC",
+      "expectedModule": "M01",
+      "expectedModuleName": "用户认证与个人资料",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/auth/AuthController.java",
+      "controllerRouteLine": 54,
+      "openapiFound": true,
+      "actualMethod": "POST",
+      "actualPath": "/api/auth/login",
+      "operationId": "API-01",
+      "tags": [
+        "1. 用户认证与个人资料"
+      ],
+      "summary": "三角色统一登录",
+      "secured": false,
+      "securityRequirementKeys": [],
+      "parameterCount": 0,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-02",
+      "expectedName": "匿名商品分页",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/products",
+      "expectedAuth": "PUBLIC",
+      "expectedModule": "M02",
+      "expectedModuleName": "公开商家与商品浏览",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/PublicCatalogController.java",
+      "controllerRouteLine": 54,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/products",
+      "operationId": "API-02",
+      "tags": [
+        "2. 公开商家与商品浏览"
+      ],
+      "summary": "匿名分页浏览所选店铺的上架商品",
+      "secured": false,
+      "securityRequirementKeys": [],
+      "parameterCount": 5,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-03",
+      "expectedName": "新增商品",
+      "expectedMethod": "POST",
+      "expectedPath": "/api/merchant/products",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 86,
+      "openapiFound": true,
+      "actualMethod": "POST",
+      "actualPath": "/api/merchant/products",
+      "operationId": "API-03",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家新增本店商品",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 0,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-04",
+      "expectedName": "编辑商品",
+      "expectedMethod": "PUT",
+      "expectedPath": "/api/merchant/products/{id}",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 116,
+      "openapiFound": true,
+      "actualMethod": "PUT",
+      "actualPath": "/api/merchant/products/{id}",
+      "operationId": "API-04",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家编辑本店商品基本信息",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-05",
+      "expectedName": "删除商品",
+      "expectedMethod": "DELETE",
+      "expectedPath": "/api/merchant/products/{id}",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 133,
+      "openapiFound": true,
+      "actualMethod": "DELETE",
+      "actualPath": "/api/merchant/products/{id}",
+      "operationId": "API-05",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家删除无历史订单引用的商品",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-06",
+      "expectedName": "顾客下单",
+      "expectedMethod": "POST",
+      "expectedPath": "/api/orders",
+      "expectedAuth": "CUSTOMER",
+      "expectedModule": "M03",
+      "expectedModuleName": "顾客订单及模拟支付",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/CustomerOrderController.java",
+      "controllerRouteLine": 56,
+      "openapiFound": true,
+      "actualMethod": "POST",
+      "actualPath": "/api/orders",
+      "operationId": "API-06",
+      "tags": [
+        "3. 顾客订单及模拟支付"
+      ],
+      "summary": "顾客本人下单（幂等重放）",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 0,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-07",
+      "expectedName": "商家订单分页",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/merchant/orders",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M05",
+      "expectedModuleName": "商家订单履约",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/MerchantOrderController.java",
+      "controllerRouteLine": 72,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/merchant/orders",
+      "operationId": "API-07",
+      "tags": [
+        "5. 商家订单履约"
+      ],
+      "summary": "商家分页查询本店订单",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 8,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-08",
+      "expectedName": "商家推进订单状态",
+      "expectedMethod": "PATCH",
+      "expectedPath": "/api/merchant/orders/{id}/status",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M05",
+      "expectedModuleName": "商家订单履约",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/MerchantOrderController.java",
+      "controllerRouteLine": 126,
+      "openapiFound": true,
+      "actualMethod": "PATCH",
+      "actualPath": "/api/merchant/orders/{id}/status",
+      "operationId": "API-08",
+      "tags": [
+        "5. 商家订单履约"
+      ],
+      "summary": "商家推进订单状态",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-09",
+      "expectedName": "商家销售统计",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/merchant/stats/sales",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M06",
+      "expectedModuleName": "商家销售统计",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/stats/MerchantStatisticsController.java",
+      "controllerRouteLine": 52,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/merchant/stats/sales",
+      "operationId": "API-09",
+      "tags": [
+        "6. 商家销售统计"
+      ],
+      "summary": "商家销售统计（日/月）",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 3,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-10",
+      "expectedName": "顾客注册",
+      "expectedMethod": "POST",
+      "expectedPath": "/api/auth/register",
+      "expectedAuth": "PUBLIC",
+      "expectedModule": "M01",
+      "expectedModuleName": "用户认证与个人资料",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/auth/AuthController.java",
+      "controllerRouteLine": 38,
+      "openapiFound": true,
+      "actualMethod": "POST",
+      "actualPath": "/api/auth/register",
+      "operationId": "API-10",
+      "tags": [
+        "1. 用户认证与个人资料"
+      ],
+      "summary": "公开注册顾客账号",
+      "secured": false,
+      "securityRequirementKeys": [],
+      "parameterCount": 0,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-11",
+      "expectedName": "退出登录",
+      "expectedMethod": "POST",
+      "expectedPath": "/api/auth/logout",
+      "expectedAuth": "LOGIN",
+      "expectedModule": "M01",
+      "expectedModuleName": "用户认证与个人资料",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/auth/AuthController.java",
+      "controllerRouteLine": 68,
+      "openapiFound": true,
+      "actualMethod": "POST",
+      "actualPath": "/api/auth/logout",
+      "operationId": "API-11",
+      "tags": [
+        "1. 用户认证与个人资料"
+      ],
+      "summary": "退出登录并注销旧令牌",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 0,
+      "hasQueryParameters": false,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-12",
+      "expectedName": "查询本人资料",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/users/me",
+      "expectedAuth": "LOGIN",
+      "expectedModule": "M01",
+      "expectedModuleName": "用户认证与个人资料",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/user/UserController.java",
+      "controllerRouteLine": 33,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/users/me",
+      "operationId": "API-12",
+      "tags": [
+        "1. 用户认证与个人资料"
+      ],
+      "summary": "查询本人公开资料",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 0,
+      "hasQueryParameters": false,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-13",
+      "expectedName": "修改本人昵称",
+      "expectedMethod": "PATCH",
+      "expectedPath": "/api/users/me",
+      "expectedAuth": "LOGIN",
+      "expectedModule": "M01",
+      "expectedModuleName": "用户认证与个人资料",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/user/UserController.java",
+      "controllerRouteLine": 45,
+      "openapiFound": true,
+      "actualMethod": "PATCH",
+      "actualPath": "/api/users/me",
+      "operationId": "API-13",
+      "tags": [
+        "1. 用户认证与个人资料"
+      ],
+      "summary": "修改本人昵称",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 0,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-14",
+      "expectedName": "修改本人密码",
+      "expectedMethod": "PATCH",
+      "expectedPath": "/api/users/me/password",
+      "expectedAuth": "LOGIN",
+      "expectedModule": "M01",
+      "expectedModuleName": "用户认证与个人资料",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/user/UserController.java",
+      "controllerRouteLine": 59,
+      "openapiFound": true,
+      "actualMethod": "PATCH",
+      "actualPath": "/api/users/me/password",
+      "operationId": "API-14",
+      "tags": [
+        "1. 用户认证与个人资料"
+      ],
+      "summary": "修改本人密码并注销旧令牌",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 0,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-15",
+      "expectedName": "公开商品详情",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/products/{id}",
+      "expectedAuth": "PUBLIC",
+      "expectedModule": "M02",
+      "expectedModuleName": "公开商家与商品浏览",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/PublicCatalogController.java",
+      "controllerRouteLine": 65,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/products/{id}",
+      "operationId": "API-15",
+      "tags": [
+        "2. 公开商家与商品浏览"
+      ],
+      "summary": "匿名查看上架商品详情",
+      "secured": false,
+      "securityRequirementKeys": [],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-16",
+      "expectedName": "公开分类查询",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/categories",
+      "expectedAuth": "PUBLIC",
+      "expectedModule": "M02",
+      "expectedModuleName": "公开商家与商品浏览",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/PublicCatalogController.java",
+      "controllerRouteLine": 81,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/categories",
+      "operationId": "API-16",
+      "tags": [
+        "2. 公开商家与商品浏览"
+      ],
+      "summary": "匿名查询所选店铺的启用分类",
+      "secured": false,
+      "securityRequirementKeys": [],
+      "parameterCount": 1,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-17",
+      "expectedName": "商家商品分页",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/merchant/products",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 70,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/merchant/products",
+      "operationId": "API-17",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家分页查询本店商品",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 5,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-18",
+      "expectedName": "商家商品详情",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/merchant/products/{id}",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 101,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/merchant/products/{id}",
+      "operationId": "API-18",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家查看本店商品详情",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-19",
+      "expectedName": "商家分类查询",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/merchant/categories",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 185,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/merchant/categories",
+      "operationId": "API-19",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家查询本店全部分类",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-20",
+      "expectedName": "新增分类",
+      "expectedMethod": "POST",
+      "expectedPath": "/api/merchant/categories",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 201,
+      "openapiFound": true,
+      "actualMethod": "POST",
+      "actualPath": "/api/merchant/categories",
+      "operationId": "API-20",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家新增本店分类",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 0,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-21",
+      "expectedName": "编辑分类",
+      "expectedMethod": "PUT",
+      "expectedPath": "/api/merchant/categories/{id}",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 217,
+      "openapiFound": true,
+      "actualMethod": "PUT",
+      "actualPath": "/api/merchant/categories/{id}",
+      "operationId": "API-21",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家编辑本店分类名称与排序",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-22",
+      "expectedName": "删除分类",
+      "expectedMethod": "DELETE",
+      "expectedPath": "/api/merchant/categories/{id}",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 234,
+      "openapiFound": true,
+      "actualMethod": "DELETE",
+      "actualPath": "/api/merchant/categories/{id}",
+      "operationId": "API-22",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家删除本店空分类",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-23",
+      "expectedName": "本人订单分页",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/orders",
+      "expectedAuth": "CUSTOMER",
+      "expectedModule": "M03",
+      "expectedModuleName": "顾客订单及模拟支付",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/CustomerOrderController.java",
+      "controllerRouteLine": 93,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/orders",
+      "operationId": "API-23",
+      "tags": [
+        "3. 顾客订单及模拟支付"
+      ],
+      "summary": "顾客分页查询本人订单",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 7,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-24",
+      "expectedName": "本人订单详情",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/orders/{id}",
+      "expectedAuth": "CUSTOMER",
+      "expectedModule": "M03",
+      "expectedModuleName": "顾客订单及模拟支付",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/CustomerOrderController.java",
+      "controllerRouteLine": 104,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/orders/{id}",
+      "operationId": "API-24",
+      "tags": [
+        "3. 顾客订单及模拟支付"
+      ],
+      "summary": "顾客查看本人订单详情",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-25",
+      "expectedName": "模拟支付",
+      "expectedMethod": "POST",
+      "expectedPath": "/api/orders/{id}/payment",
+      "expectedAuth": "CUSTOMER",
+      "expectedModule": "M03",
+      "expectedModuleName": "顾客订单及模拟支付",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/CustomerOrderController.java",
+      "controllerRouteLine": 120,
+      "openapiFound": true,
+      "actualMethod": "POST",
+      "actualPath": "/api/orders/{id}/payment",
+      "operationId": "API-25",
+      "tags": [
+        "3. 顾客订单及模拟支付"
+      ],
+      "summary": "顾客模拟支付本人待付款订单",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-26",
+      "expectedName": "顾客取消订单",
+      "expectedMethod": "POST",
+      "expectedPath": "/api/orders/{id}/cancel",
+      "expectedAuth": "CUSTOMER",
+      "expectedModule": "M03",
+      "expectedModuleName": "顾客订单及模拟支付",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/CustomerOrderController.java",
+      "controllerRouteLine": 138,
+      "openapiFound": true,
+      "actualMethod": "POST",
+      "actualPath": "/api/orders/{id}/cancel",
+      "operationId": "API-26",
+      "tags": [
+        "3. 顾客订单及模拟支付"
+      ],
+      "summary": "顾客取消本人待付款订单",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-27",
+      "expectedName": "商家订单详情",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/merchant/orders/{id}",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M05",
+      "expectedModuleName": "商家订单履约",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/MerchantOrderController.java",
+      "controllerRouteLine": 83,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/merchant/orders/{id}",
+      "operationId": "API-27",
+      "tags": [
+        "5. 商家订单履约"
+      ],
+      "summary": "商家查看本店订单详情",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-28",
+      "expectedName": "商家取消订单",
+      "expectedMethod": "POST",
+      "expectedPath": "/api/merchant/orders/{id}/cancel",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M05",
+      "expectedModuleName": "商家订单履约",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/MerchantOrderController.java",
+      "controllerRouteLine": 111,
+      "openapiFound": true,
+      "actualMethod": "POST",
+      "actualPath": "/api/merchant/orders/{id}/cancel",
+      "operationId": "API-28",
+      "tags": [
+        "5. 商家订单履约"
+      ],
+      "summary": "商家取消本店订单",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-29",
+      "expectedName": "调整库存",
+      "expectedMethod": "PATCH",
+      "expectedPath": "/api/merchant/products/{id}/stock",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 148,
+      "openapiFound": true,
+      "actualMethod": "PATCH",
+      "actualPath": "/api/merchant/products/{id}/stock",
+      "operationId": "API-29",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家按增减量条件调整本店库存",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-30",
+      "expectedName": "商品上下架",
+      "expectedMethod": "PATCH",
+      "expectedPath": "/api/merchant/products/{id}/status",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 166,
+      "openapiFound": true,
+      "actualMethod": "PATCH",
+      "actualPath": "/api/merchant/products/{id}/status",
+      "operationId": "API-30",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家上架/下架本店商品",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-31",
+      "expectedName": "分类启停",
+      "expectedMethod": "PATCH",
+      "expectedPath": "/api/merchant/categories/{id}/status",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M04",
+      "expectedModuleName": "商家商品、分类和库存",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "controllerRouteLine": 248,
+      "openapiFound": true,
+      "actualMethod": "PATCH",
+      "actualPath": "/api/merchant/categories/{id}/status",
+      "operationId": "API-31",
+      "tags": [
+        "4. 商家商品、分类和库存"
+      ],
+      "summary": "商家启用/禁用本店分类",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-32",
+      "expectedName": "商家热销排行",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/merchant/stats/hot-products",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M06",
+      "expectedModuleName": "商家销售统计",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/stats/MerchantStatisticsController.java",
+      "controllerRouteLine": 73,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/merchant/stats/hot-products",
+      "operationId": "API-32",
+      "tags": [
+        "6. 商家销售统计"
+      ],
+      "summary": "商家热销商品前十",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 2,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-33",
+      "expectedName": "公开商家分页",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/merchants",
+      "expectedAuth": "PUBLIC",
+      "expectedModule": "M02",
+      "expectedModuleName": "公开商家与商品浏览",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/merchant/PublicMerchantController.java",
+      "controllerRouteLine": 46,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/merchants",
+      "operationId": "API-33",
+      "tags": [
+        "2. 公开商家与商品浏览"
+      ],
+      "summary": "匿名分页查询启用店铺",
+      "secured": false,
+      "securityRequirementKeys": [],
+      "parameterCount": 3,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-34",
+      "expectedName": "公开商家详情",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/merchants/{id}",
+      "expectedAuth": "PUBLIC",
+      "expectedModule": "M02",
+      "expectedModuleName": "公开商家与商品浏览",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/merchant/PublicMerchantController.java",
+      "controllerRouteLine": 57,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/merchants/{id}",
+      "operationId": "API-34",
+      "tags": [
+        "2. 公开商家与商品浏览"
+      ],
+      "summary": "匿名查看启用店铺详情",
+      "secured": false,
+      "securityRequirementKeys": [],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-35",
+      "expectedName": "平台商家分页",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/admin/merchants",
+      "expectedAuth": "ADMIN",
+      "expectedModule": "M07",
+      "expectedModuleName": "平台商家管理",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/admin/AdminController.java",
+      "controllerRouteLine": 49,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/admin/merchants",
+      "operationId": "API-35",
+      "tags": [
+        "7. 平台商家管理"
+      ],
+      "summary": "平台分页查询商家",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 4,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-36",
+      "expectedName": "平台创建商家",
+      "expectedMethod": "POST",
+      "expectedPath": "/api/admin/merchants",
+      "expectedAuth": "ADMIN",
+      "expectedModule": "M07",
+      "expectedModuleName": "平台商家管理",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/admin/AdminController.java",
+      "controllerRouteLine": 62,
+      "openapiFound": true,
+      "actualMethod": "POST",
+      "actualPath": "/api/admin/merchants",
+      "operationId": "API-36",
+      "tags": [
+        "7. 平台商家管理"
+      ],
+      "summary": "平台创建商家账号与店铺",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 0,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "201",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-37",
+      "expectedName": "平台编辑店铺",
+      "expectedMethod": "PUT",
+      "expectedPath": "/api/admin/merchants/{id}",
+      "expectedAuth": "ADMIN",
+      "expectedModule": "M07",
+      "expectedModuleName": "平台商家管理",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/admin/AdminController.java",
+      "controllerRouteLine": 79,
+      "openapiFound": true,
+      "actualMethod": "PUT",
+      "actualPath": "/api/admin/merchants/{id}",
+      "operationId": "API-37",
+      "tags": [
+        "7. 平台商家管理"
+      ],
+      "summary": "平台编辑商家店铺资料",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-38",
+      "expectedName": "平台启停店铺",
+      "expectedMethod": "PATCH",
+      "expectedPath": "/api/admin/merchants/{id}/status",
+      "expectedAuth": "ADMIN",
+      "expectedModule": "M07",
+      "expectedModuleName": "平台商家管理",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/admin/AdminController.java",
+      "controllerRouteLine": 94,
+      "openapiFound": true,
+      "actualMethod": "PATCH",
+      "actualPath": "/api/admin/merchants/{id}/status",
+      "operationId": "API-38",
+      "tags": [
+        "7. 平台商家管理"
+      ],
+      "summary": "平台启停商家店铺",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-39",
+      "expectedName": "平台用户分页",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/admin/users",
+      "expectedAuth": "ADMIN",
+      "expectedModule": "M08",
+      "expectedModuleName": "平台用户管理",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/admin/AdminController.java",
+      "controllerRouteLine": 120,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/admin/users",
+      "operationId": "API-39",
+      "tags": [
+        "8. 平台用户管理"
+      ],
+      "summary": "平台分页查询顾客",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 4,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-40",
+      "expectedName": "平台启停用户",
+      "expectedMethod": "PATCH",
+      "expectedPath": "/api/admin/users/{id}/status",
+      "expectedAuth": "ADMIN",
+      "expectedModule": "M08",
+      "expectedModuleName": "平台用户管理",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/admin/AdminController.java",
+      "controllerRouteLine": 131,
+      "openapiFound": true,
+      "actualMethod": "PATCH",
+      "actualPath": "/api/admin/users/{id}/status",
+      "operationId": "API-40",
+      "tags": [
+        "8. 平台用户管理"
+      ],
+      "summary": "平台启停顾客账号",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-41",
+      "expectedName": "商家接单",
+      "expectedMethod": "POST",
+      "expectedPath": "/api/merchant/orders/{id}/accept",
+      "expectedAuth": "MERCHANT",
+      "expectedModule": "M05",
+      "expectedModuleName": "商家订单履约",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/MerchantOrderController.java",
+      "controllerRouteLine": 96,
+      "openapiFound": true,
+      "actualMethod": "POST",
+      "actualPath": "/api/merchant/orders/{id}/accept",
+      "operationId": "API-41",
+      "tags": [
+        "5. 商家订单履约"
+      ],
+      "summary": "商家接单",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": true,
+      "requestContentTypes": [
+        "application/json"
+      ],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-42",
+      "expectedName": "平台订单分页",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/admin/orders",
+      "expectedAuth": "ADMIN",
+      "expectedModule": "M09",
+      "expectedModuleName": "平台订单查询",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/AdminOrderController.java",
+      "controllerRouteLine": 67,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/admin/orders",
+      "operationId": "API-42",
+      "tags": [
+        "9. 平台订单查询"
+      ],
+      "summary": "平台分页查询全平台订单",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 9,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-43",
+      "expectedName": "平台订单详情",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/admin/orders/{id}",
+      "expectedAuth": "ADMIN",
+      "expectedModule": "M09",
+      "expectedModuleName": "平台订单查询",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/order/AdminOrderController.java",
+      "controllerRouteLine": 77,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/admin/orders/{id}",
+      "operationId": "API-43",
+      "tags": [
+        "9. 平台订单查询"
+      ],
+      "summary": "平台查看订单详情（只读）",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 1,
+      "hasQueryParameters": false,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-44",
+      "expectedName": "平台销售统计",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/admin/stats/sales",
+      "expectedAuth": "ADMIN",
+      "expectedModule": "M10",
+      "expectedModuleName": "平台销售统计",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/stats/AdminStatisticsController.java",
+      "controllerRouteLine": 55,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/admin/stats/sales",
+      "operationId": "API-44",
+      "tags": [
+        "10. 平台销售统计"
+      ],
+      "summary": "平台销售统计（全平台或指定商家）",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 4,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    },
+    {
+      "apiId": "API-45",
+      "expectedName": "平台热销排行",
+      "expectedMethod": "GET",
+      "expectedPath": "/api/admin/stats/hot-products",
+      "expectedAuth": "ADMIN",
+      "expectedModule": "M10",
+      "expectedModuleName": "平台销售统计",
+      "controllerRouteExists": true,
+      "controllerRouteFile": "backend/src/main/java/com/cake/platform/controller/stats/AdminStatisticsController.java",
+      "controllerRouteLine": 79,
+      "openapiFound": true,
+      "actualMethod": "GET",
+      "actualPath": "/api/admin/stats/hot-products",
+      "operationId": "API-45",
+      "tags": [
+        "10. 平台销售统计"
+      ],
+      "summary": "平台热销商品前十（全平台或指定商家）",
+      "secured": true,
+      "securityRequirementKeys": [
+        "bearerAuth"
+      ],
+      "parameterCount": 3,
+      "hasQueryParameters": true,
+      "hasRequestBody": false,
+      "requestContentTypes": [],
+      "responseCodes": [
+        "200",
+        "400",
+        "401",
+        "403",
+        "404",
+        "409",
+        "423",
+        "500"
+      ],
+      "conclusion": "PASS",
+      "reasons": []
+    }
+  ],
+  "conclusion": "PASS"
+}

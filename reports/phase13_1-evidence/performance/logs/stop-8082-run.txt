@@ -1,0 +1,5 @@
+﻿pid 34228 process=java
+pid 34228 commandLineMatchesBackendJar=True
+port 8082 owners before stop: 34228
+stopped pid 34228
+127.0.0.1:8082 listening: False

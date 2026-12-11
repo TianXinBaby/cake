@@ -1,0 +1,133 @@
+{
+    "startedAt":  "2026-12-11T22:39:07+08:00",
+    "profile":  "prod",
+    "baseUrl":  "http://127.0.0.1:8081",
+    "probes":  [
+                   "GET /doc.html -\u003e 401",
+                   {
+                       "name":  "doc.html (anonymous)",
+                       "method":  "GET",
+                       "path":  "/doc.html",
+                       "status":  401,
+                       "contentType":  "application/json;charset=UTF-8",
+                       "bodyLength":  0,
+                       "bodyPreview":  "",
+                       "error":  null
+                   },
+                   "GET /v3/api-docs -\u003e 401",
+                   {
+                       "name":  "v3/api-docs (anonymous)",
+                       "method":  "GET",
+                       "path":  "/v3/api-docs",
+                       "status":  401,
+                       "contentType":  "application/json;charset=UTF-8",
+                       "bodyLength":  0,
+                       "bodyPreview":  "",
+                       "error":  null
+                   },
+                   "GET /v3/api-docs/swagger-config -\u003e 401",
+                   {
+                       "name":  "v3/api-docs/swagger-config (anonymous)",
+                       "method":  "GET",
+                       "path":  "/v3/api-docs/swagger-config",
+                       "status":  401,
+                       "contentType":  "application/json;charset=UTF-8",
+                       "bodyLength":  0,
+                       "bodyPreview":  "",
+                       "error":  null
+                   },
+                   "GET /swagger-ui/index.html -\u003e 401",
+                   {
+                       "name":  "swagger-ui/index.html (anonymous)",
+                       "method":  "GET",
+                       "path":  "/swagger-ui/index.html",
+                       "status":  401,
+                       "contentType":  "application/json;charset=UTF-8",
+                       "bodyLength":  0,
+                       "bodyPreview":  "",
+                       "error":  null
+                   },
+                   "GET /knife4j/config -\u003e 401",
+                   {
+                       "name":  "knife4j/config (anonymous)",
+                       "method":  "GET",
+                       "path":  "/knife4j/config",
+                       "status":  401,
+                       "contentType":  "application/json;charset=UTF-8",
+                       "bodyLength":  0,
+                       "bodyPreview":  "",
+                       "error":  null
+                   },
+                   "GET /api/merchants?page=1\u0026size=10 -\u003e 200",
+                   {
+                       "name":  "business api anonymous (merchants)",
+                       "method":  "GET",
+                       "path":  "/api/merchants?page=1\u0026size=10",
+                       "status":  200,
+                       "contentType":  "application/json;charset=UTF-8",
+                       "bodyLength":  200,
+                       "bodyPreview":  "{\"code\":200,\"msg\":\"success\",\"data\":{\"records\":[{\"id\":\"1\",\"name\":\"奶油星球\",\"phone\":\"18800188800\",\"address\":\"星空\",\"description\":\"主打创意动物奶油蛋糕，坚持每日新鲜现做，打造舌尖上的甜蜜小星球。\",\"status\":1}],\"total\":1,\"page\":1,\"size\":10}}",
+                       "error":  null
+                   },
+                   "GET /api/products?merchantId=1\u0026page=1\u0026size=10 -\u003e 200",
+                   {
+                       "name":  "business api anonymous (products)",
+                       "method":  "GET",
+                       "path":  "/api/products?merchantId=1\u0026page=1\u0026size=10",
+                       "status":  200,
+                       "contentType":  "application/json;charset=UTF-8",
+                       "bodyLength":  1615,
+                       "bodyPreview":  "{\"code\":200,\"msg\":\"success\",\"data\":{\"records\":[{\"id\":\"8\",\"merchantId\":\"1\",\"merchantName\":\"奶油星球\",\"categoryId\":\"1\",\"categoryName\":\"奶油蛋糕\",\"name\":\"荔浦芋泥麻薯千层\",\"spec\":\"6寸\",\"price\":\"138.00\",\"stock\":28,\"image\":\"/images/cake-08.png\",\"description\":\"手工现煎千层皮，搭配绵密荔浦芋泥与Q弹麻薯\",\"status\":1},{\"id\":\"7\",\"merchantId\":\"1\",\"merchantName\":\"奶油星球\",\"categoryId\":\"4\",\"categoryName\":\"节日限定\",\"name\":\"圣诞姜饼限定蛋糕\",\"spec\":\"6寸\",\"price\":\"",
+                       "error":  null
+                   },
+                   "POST /api/auth/login -\u003e 200",
+                   {
+                       "name":  "admin login",
+                       "method":  "POST",
+                       "path":  "/api/auth/login",
+                       "status":  200,
+                       "contentType":  "application/json;charset=UTF-8",
+                       "bodyLength":  440,
+                       "bodyPreview":  "{\"code\":200,\"msg\":\"success\",\"data\":{\"token\":\"***REDACTED***\",\"tokenType\":\"Bearer\",\"expiresAt\":\"2026-12-12T00:39:13.000+08:00\",\"user\":{\"id\":\"2\",\"username\":\"13800000000\",\"nickname\":\"平台管理员\",\"phone\":\"13800000000\",\"role\":\"ADMIN\",\"status\":1,\"create",
+                       "error":  null
+                   },
+                   "GET /doc.html -\u003e 403",
+                   {
+                       "name":  "doc.html (authenticated ADMIN)",
+                       "method":  "GET",
+                       "path":  "/doc.html",
+                       "status":  403,
+                       "contentType":  "application/json;charset=UTF-8",
+                       "bodyLength":  0,
+                       "bodyPreview":  "",
+                       "error":  null
+                   },
+                   "GET /v3/api-docs -\u003e 403",
+                   {
+                       "name":  "v3/api-docs (authenticated ADMIN)",
+                       "method":  "GET",
+                       "path":  "/v3/api-docs",
+                       "status":  403,
+                       "contentType":  "application/json;charset=UTF-8",
+                       "bodyLength":  0,
+                       "bodyPreview":  "",
+                       "error":  null
+                   },
+                   "GET /api/admin/merchants?page=1\u0026size=10 -\u003e 200",
+                   {
+                       "name":  "admin api (authenticated ADMIN)",
+                       "method":  "GET",
+                       "path":  "/api/admin/merchants?page=1\u0026size=10",
+                       "status":  200,
+                       "contentType":  "application/json;charset=UTF-8",
+                       "bodyLength":  328,
+                       "bodyPreview":  "{\"code\":200,\"msg\":\"success\",\"data\":{\"records\":[{\"id\":\"1\",\"name\":\"奶油星球\",\"phone\":\"18800188800\",\"address\":\"星空\",\"description\":\"主打创意动物奶油蛋糕，坚持每日新鲜现做，打造舌尖上的甜蜜小星球。\",\"status\":1,\"userId\":\"1\",\"username\":\"13900000001\",\"createTime\":\"2026-12-11T22:15:56.462+08:00\",\"updateTime\":\"2026-12-11T22:15:56.462+08:00\"}],\"total\":1,\"page\":1,\"size\":10}}",
+                       "error":  null
+                   }
+               ],
+    "ready":  true,
+    "loginSucceeded":  true,
+    "conclusion":  "completed",
+    "appExited":  true,
+    "stoppedAt":  "2026-12-11T22:39:15+08:00"
+}

@@ -1,0 +1,19 @@
+PID=34228
+startedAt=2026-12-11 22:40:35.407 +08:00
+SERVER_ADDRESS=127.0.0.1
+SERVER_PORT=8082
+SPRING_PROFILES_ACTIVE=dev
+DB_HOST=127.0.0.1
+DB_PORT=3319
+DB_NAME=cake_order_system_phase13_1_perf
+ENV_FILE=C:\Users\xiaochao\AppData\Local\Temp\cake-phase13_1-acceptance\env.ps1
+JAVA_HOME=D:\study\jdk18
+JAVA_EXE=D:\study\jdk18\bin\java.exe
+JAR=D:\study\cake\backend\target\cake-order-platform-0.0.1-SNAPSHOT.jar
+JAR_BYTES=41085067
+JAR_SHA256=99B0211C25AEA54929AF8F689E6A8AECE04BCED13F83FB4B780FC2E91CEA349A
+JAR_LAST_WRITE_TIME=2026-12-11 22:38:43.302 +08:00
+TIMEOUT_SCAN_OVERRIDE=cake.order.timeout-initial-delay-ms=3600000,cake.order.timeout-scan-ms=3600000
+stdoutLog=D:\study\cake\reports\phase13_1-evidence\performance\logs\8082-backend.out.log
+stderrLog=D:\study\cake\reports\phase13_1-evidence\performance\logs\8082-backend.err.log
+readyAfterSeconds=5.7

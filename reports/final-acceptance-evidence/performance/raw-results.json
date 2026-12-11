@@ -1,0 +1,4985 @@
+{
+  "meta": {
+    "task": "task-5 / Phase 13 NFR-01 万单性能测试",
+    "generatedAt": "2026-12-11T20:47:03.470+08:00",
+    "baseUrl": "http://127.0.0.1:8082",
+    "rounds": 5,
+    "warmupRounds": 2,
+    "thresholdMs": 2000,
+    "latencyDefinition": "客户端 wall clock：fetch 发起 -> 响应体全部读取完成（totalMs）；ttfbMs 为 fetch 返回响应头时刻。单客户端串行，无并发请求。",
+    "measuredAtStart": "2026-12-11T20:46:47.989+08:00",
+    "measuredAtEnd": "2026-12-11T20:47:03.469+08:00",
+    "totalDurationMs": 15480,
+    "totalMeasuredRequests": 130,
+    "totalWarmupRequests": 52,
+    "clientEnvironment": {
+      "node": "v24.20.0",
+      "platform": "win32 10.0.26200 x64",
+      "cpuModel": "AMD Ryzen 9 7945HX with Radeon Graphics        ",
+      "cpuLogicalCount": 32,
+      "totalMemoryBytes": 16844877824,
+      "freeMemoryBytes": 5967290368,
+      "processUptimeSeconds": 16
+    },
+    "backendStartInfo": {
+      "PID": "30000",
+      "startedAt": "2026-12-11 20:45:05.734 +08:00",
+      "SERVER_ADDRESS": "127.0.0.1",
+      "SERVER_PORT": "8082",
+      "SPRING_PROFILES_ACTIVE": "dev",
+      "DB_HOST": "127.0.0.1",
+      "DB_PORT": "3319",
+      "DB_NAME": "cake_order_system_phase13_perf",
+      "JAVA_HOME": "D:\\study\\jdk18",
+      "JAVA_EXE": "D:\\study\\jdk18\\bin\\java.exe",
+      "JAR": "D:\\study\\cake\\backend\\target\\cake-order-platform-0.0.1-SNAPSHOT.jar",
+      "TIMEOUT_SCAN_OVERRIDE": "cake.order.timeout-initial-delay-ms=3600000,cake.order.timeout-scan-ms=3600000",
+      "stdoutLog": "D:\\study\\cake\\reports\\final-acceptance-evidence\\performance\\logs\\8082-backend.out.log",
+      "stderrLog": "D:\\study\\cake\\reports\\final-acceptance-evidence\\performance\\logs\\8082-backend.err.log",
+      "readyAfterSeconds": "5.4"
+    },
+    "dataset": {
+      "database": "cake_order_system_phase13_perf",
+      "mysqlEndpoint": "127.0.0.1:3319",
+      "verifiedAt": "2026-12-11 20:44:41.773 +08:00",
+      "sixTableCounts": {
+        "sys_user": 6,
+        "cake_merchant": 2,
+        "cake_category": 8,
+        "cake_product": 32,
+        "cake_order": 10000,
+        "cake_order_item": 25000
+      },
+      "distribution": {
+        "byStatus": [
+          "0=1000",
+          "1=500",
+          "2=250",
+          "3=6000",
+          "4=1000",
+          "5=500",
+          "6=250",
+          "7=500"
+        ],
+        "byOrderType": [
+          "1=6585",
+          "2=3415"
+        ],
+        "byMerchant": [
+          "920000001=6000",
+          "920000002=4000"
+        ],
+        "byCustomer": [
+          "910000004=5000",
+          "910000005=3000",
+          "910000006=2000"
+        ],
+        "itemsPerOrder": [
+          "1=2500",
+          "2=2500",
+          "3=2500",
+          "4=2500"
+        ],
+        "completedByMonth": [
+          "2025-12=264",
+          "2026-01=547",
+          "2026-02=453",
+          "2026-03=540",
+          "2026-04=481",
+          "2026-05=544",
+          "2026-06=482",
+          "2026-07=544",
+          "2026-08=492",
+          "2026-09=505",
+          "2026-10=487",
+          "2026-11=504",
+          "2026-12=157"
+        ]
+      },
+      "timeRanges": {
+        "databaseNowAndZone": "2026-12-11 20:44:40.663000|+08:00|+08:00",
+        "createTimeMinMax": "2025-12-15 00:00:00.000000|2026-12-11 20:42:12.768000",
+        "completeTimeMinMax": "2025-12-15 01:30:00.000000|2026-12-10 23:59:59.999000",
+        "boundaryOrders": [
+          "950000001|P13B1000000|2025-12-31 22:00:00.000000|2026-01-01 00:00:00.000000",
+          "950000002|P13B1000001|2025-12-31 22:00:00.001000|2026-01-01 00:00:00.001000",
+          "950000003|P13B1000002|2026-01-31 21:59:59.999000|2026-01-31 23:59:59.999000",
+          "950000004|P13B1000003|2026-01-31 22:00:00.000000|2026-02-01 00:00:00.000000",
+          "950000005|P13B1000004|2026-11-30 22:00:00.000000|2026-12-01 00:00:00.000000",
+          "950000006|P13B1000005|2026-10-31 22:00:00.000000|2026-11-01 00:00:00.000000",
+          "950000007|P13B1000006|2026-11-30 21:59:59.999000|2026-11-30 23:59:59.999000",
+          "950000008|P13B1000007|2026-12-10 21:59:59.999000|2026-12-10 23:59:59.999000"
+        ]
+      },
+      "batch": "P13B1",
+      "idRanges": {
+        "sys_user": {
+          "start": "910000001",
+          "end": "910000006",
+          "count": 6
+        },
+        "cake_merchant": {
+          "start": "920000001",
+          "end": "920000002",
+          "count": 2
+        },
+        "cake_category": {
+          "start": "930000001",
+          "end": "930000008",
+          "count": 8
+        },
+        "cake_product": {
+          "start": "940000001",
+          "end": "940000032",
+          "count": 32
+        },
+        "cake_order": {
+          "start": "950000001",
+          "end": "950010000",
+          "count": 10000
+        },
+        "cake_order_item": {
+          "start": "960000001",
+          "end": "960025000",
+          "count": 25000
+        }
+      }
+    },
+    "accounts": {
+      "admin": {
+        "httpStatus": 200,
+        "totalMs": 81.004,
+        "role": "ADMIN",
+        "username": "13950000001"
+      },
+      "merchant": {
+        "httpStatus": 200,
+        "totalMs": 56.052,
+        "role": "MERCHANT",
+        "username": "13950000002"
+      },
+      "customer": {
+        "httpStatus": 200,
+        "totalMs": 70.129,
+        "role": "CUSTOMER",
+        "username": "13950000004"
+      }
+    },
+    "fixedScenarios": [
+      "API-07:07-page1-default",
+      "API-07:07-status3-filtered",
+      "API-07:07-create-range-status3",
+      "API-07:07-page-deep",
+      "API-42:42-page1-default",
+      "API-42:42-merchant-filtered",
+      "API-42:42-create-range-status3",
+      "API-42:42-page-deep",
+      "API-23:23-page1-default",
+      "API-23:23-status3-filtered",
+      "API-23:23-page-deep",
+      "API-09:09-sales-day-361",
+      "API-09:09-sales-month-12",
+      "API-44:44-sales-all-day-361",
+      "API-44:44-sales-all-month-12",
+      "API-44:44-sales-merchant-month-12",
+      "API-32:32-hot-full-361",
+      "API-32:32-hot-recent",
+      "API-45:45-hot-all-full-361",
+      "API-45:45-hot-merchant-full-361",
+      "API-27:27-merchant-detail",
+      "API-43:43-admin-detail",
+      "API-24:24-customer-detail",
+      "API-04:04-merchant-products",
+      "API-02:02-public-products",
+      "API-16:16-public-merchants"
+    ],
+    "notes": [
+      "测量前先执行 2 轮 warmup（同场景同 URL），warmup 不计入判定。",
+      "每个测量轮次都校验响应 HTTP 200 / api code 200 / total、series、items、订单号、金额等断言，失败即不能算达标。",
+      "后端 8082 使用 dev profile，Hikari maximum-pool-size=5，JVM 为 JDK 18.0.2.1 默认参数。",
+      "同机 8080/5173/3319 上存在其他验收任务；测量期间在 environment.md 记录并行负载。"
+    ]
+  },
+  "warmups": [
+    {
+      "round": 1,
+      "scenarioId": "07-page1-default",
+      "api": "API-07",
+      "url": "http://127.0.0.1:8082/api/merchant/orders?page=1&size=20",
+      "startedAt": "2026-12-11T20:46:48.386+08:00",
+      "ttfbMs": 28.281,
+      "totalMs": 28.645,
+      "responseBytes": 8908,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 6000,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "07-status3-filtered",
+      "api": "API-07",
+      "url": "http://127.0.0.1:8082/api/merchant/orders?page=1&size=20&status=3",
+      "startedAt": "2026-12-11T20:46:48.450+08:00",
+      "ttfbMs": 26.328,
+      "totalMs": 26.616,
+      "responseBytes": 10379,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 4000,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "07-create-range-status3",
+      "api": "API-07",
+      "url": "http://127.0.0.1:8082/api/merchant/orders?page=1&size=50&status=3&startTime=2026-01-01T00%3A00%3A00%2B08%3A00&endTime=2026-12-11T00%3A00%3A00%2B08%3A00",
+      "startedAt": "2026-12-11T20:46:48.496+08:00",
+      "ttfbMs": 30.108,
+      "totalMs": 30.904,
+      "responseBytes": 25826,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 3816,
+          "records": 50,
+          "page": 1,
+          "size": 50
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "07-page-deep",
+      "api": "API-07",
+      "url": "http://127.0.0.1:8082/api/merchant/orders?page=100&size=20",
+      "startedAt": "2026-12-11T20:46:48.559+08:00",
+      "ttfbMs": 27.97,
+      "totalMs": 28.227,
+      "responseBytes": 10219,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 6000,
+          "records": 20,
+          "page": 100,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "42-page1-default",
+      "api": "API-42",
+      "url": "http://127.0.0.1:8082/api/admin/orders?page=1&size=20",
+      "startedAt": "2026-12-11T20:46:48.621+08:00",
+      "ttfbMs": 79.384,
+      "totalMs": 79.562,
+      "responseBytes": 8702,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 10000,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "42-merchant-filtered",
+      "api": "API-42",
+      "url": "http://127.0.0.1:8082/api/admin/orders?page=1&size=20&merchantId=920000001",
+      "startedAt": "2026-12-11T20:46:48.730+08:00",
+      "ttfbMs": 28.048,
+      "totalMs": 28.253,
+      "responseBytes": 8748,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 6000,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "42-create-range-status3",
+      "api": "API-42",
+      "url": "http://127.0.0.1:8082/api/admin/orders?page=1&size=50&status=3&startTime=2026-01-01T00%3A00%3A00%2B08%3A00&endTime=2026-12-11T00%3A00%3A00%2B08%3A00",
+      "startedAt": "2026-12-11T20:46:48.792+08:00",
+      "ttfbMs": 48.963,
+      "totalMs": 49.315,
+      "responseBytes": 25780,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 5724,
+          "records": 50,
+          "page": 1,
+          "size": 50
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "42-page-deep",
+      "api": "API-42",
+      "url": "http://127.0.0.1:8082/api/admin/orders?page=100&size=20",
+      "startedAt": "2026-12-11T20:46:48.871+08:00",
+      "ttfbMs": 80.738,
+      "totalMs": 80.924,
+      "responseBytes": 10173,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 10000,
+          "records": 20,
+          "page": 100,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "23-page1-default",
+      "api": "API-23",
+      "url": "http://127.0.0.1:8082/api/orders?page=1&size=20",
+      "startedAt": "2026-12-11T20:46:48.981+08:00",
+      "ttfbMs": 168.018,
+      "totalMs": 168.232,
+      "responseBytes": 8561,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 5000,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "23-status3-filtered",
+      "api": "API-23",
+      "url": "http://127.0.0.1:8082/api/orders?page=1&size=20&status=3",
+      "startedAt": "2026-12-11T20:46:49.181+08:00",
+      "ttfbMs": 40.813,
+      "totalMs": 40.987,
+      "responseBytes": 9940,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 3500,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "23-page-deep",
+      "api": "API-23",
+      "url": "http://127.0.0.1:8082/api/orders?page=100&size=20",
+      "startedAt": "2026-12-11T20:46:49.244+08:00",
+      "ttfbMs": 47.007,
+      "totalMs": 47.142,
+      "responseBytes": 9722,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 5000,
+          "records": 20,
+          "page": 100,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "09-sales-day-361",
+      "api": "API-09",
+      "url": "http://127.0.0.1:8082/api/merchant/stats/sales?granularity=day&startDate=2025-12-15&endDate=2026-12-11",
+      "startedAt": "2026-12-11T20:46:49.323+08:00",
+      "ttfbMs": 30.096,
+      "totalMs": 30.27,
+      "responseBytes": 23222,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "granularity": "day",
+          "series": 361,
+          "orderCount": 4000,
+          "salesAmount": "1477147.05"
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "09-sales-month-12",
+      "api": "API-09",
+      "url": "http://127.0.0.1:8082/api/merchant/stats/sales?granularity=month&startDate=2026-01-01&endDate=2027-01-01",
+      "startedAt": "2026-12-11T20:46:49.385+08:00",
+      "ttfbMs": 29.99,
+      "totalMs": 30.168,
+      "responseBytes": 966,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "granularity": "month",
+          "series": 12,
+          "orderCount": 3825,
+          "salesAmount": "1411160.40"
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "44-sales-all-day-361",
+      "api": "API-44",
+      "url": "http://127.0.0.1:8082/api/admin/stats/sales?granularity=day&startDate=2025-12-15&endDate=2026-12-11",
+      "startedAt": "2026-12-11T20:46:49.449+08:00",
+      "ttfbMs": 31.913,
+      "totalMs": 32.079,
+      "responseBytes": 23295,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": null,
+          "granularity": "day",
+          "series": 361,
+          "orderCount": 6000,
+          "salesAmount": "2034237.15"
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "44-sales-all-month-12",
+      "api": "API-44",
+      "url": "http://127.0.0.1:8082/api/admin/stats/sales?granularity=month&startDate=2026-01-01&endDate=2027-01-01",
+      "startedAt": "2026-12-11T20:46:49.510+08:00",
+      "ttfbMs": 30.629,
+      "totalMs": 30.81,
+      "responseBytes": 959,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": null,
+          "granularity": "month",
+          "series": 12,
+          "orderCount": 5736,
+          "salesAmount": "1942826.10"
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "44-sales-merchant-month-12",
+      "api": "API-44",
+      "url": "http://127.0.0.1:8082/api/admin/stats/sales?granularity=month&startDate=2026-01-01&endDate=2027-01-01&merchantId=920000001",
+      "startedAt": "2026-12-11T20:46:49.572+08:00",
+      "ttfbMs": 29.509,
+      "totalMs": 29.752,
+      "responseBytes": 966,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "granularity": "month",
+          "series": 12,
+          "orderCount": 3825,
+          "salesAmount": "1411160.40"
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "32-hot-full-361",
+      "api": "API-32",
+      "url": "http://127.0.0.1:8082/api/merchant/stats/hot-products?startDate=2025-12-15&endDate=2026-12-11",
+      "startedAt": "2026-12-11T20:46:49.634+08:00",
+      "ttfbMs": 90.484,
+      "totalMs": 90.641,
+      "responseBytes": 2084,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "items": 10,
+          "top1": {
+            "rank": 1,
+            "merchantId": "920000001",
+            "merchantName": "P13B1-甜心蛋糕店A",
+            "productId": "940000013",
+            "productName": "P13B1-商品113",
+            "productSpec": "6寸",
+            "quantity": 2003,
+            "salesAmount": "94942.20"
+          }
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "32-hot-recent",
+      "api": "API-32",
+      "url": "http://127.0.0.1:8082/api/merchant/stats/hot-products?startDate=2026-11-01&endDate=2027-01-01",
+      "startedAt": "2026-12-11T20:46:49.759+08:00",
+      "ttfbMs": 39.877,
+      "totalMs": 40.016,
+      "responseBytes": 2065,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "items": 10,
+          "top1": {
+            "rank": 1,
+            "merchantId": "920000001",
+            "merchantName": "P13B1-甜心蛋糕店A",
+            "productId": "940000016",
+            "productName": "P13B1-商品116",
+            "productSpec": "标准份",
+            "quantity": 248,
+            "salesAmount": "18786.00"
+          }
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "45-hot-all-full-361",
+      "api": "API-45",
+      "url": "http://127.0.0.1:8082/api/admin/stats/hot-products?startDate=2025-12-15&endDate=2026-12-11",
+      "startedAt": "2026-12-11T20:46:49.821+08:00",
+      "ttfbMs": 122.03,
+      "totalMs": 122.289,
+      "responseBytes": 2077,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": null,
+          "items": 10,
+          "top1": {
+            "rank": 1,
+            "merchantId": "920000001",
+            "merchantName": "P13B1-甜心蛋糕店A",
+            "productId": "940000013",
+            "productName": "P13B1-商品113",
+            "productSpec": "6寸",
+            "quantity": 2003,
+            "salesAmount": "94942.20"
+          }
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "45-hot-merchant-full-361",
+      "api": "API-45",
+      "url": "http://127.0.0.1:8082/api/admin/stats/hot-products?startDate=2025-12-15&endDate=2026-12-11&merchantId=920000001",
+      "startedAt": "2026-12-11T20:46:49.976+08:00",
+      "ttfbMs": 122.455,
+      "totalMs": 122.624,
+      "responseBytes": 2084,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "items": 10,
+          "top1": {
+            "rank": 1,
+            "merchantId": "920000001",
+            "merchantName": "P13B1-甜心蛋糕店A",
+            "productId": "940000013",
+            "productName": "P13B1-商品113",
+            "productSpec": "6寸",
+            "quantity": 2003,
+            "salesAmount": "94942.20"
+          }
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "27-merchant-detail",
+      "api": "API-27",
+      "url": "http://127.0.0.1:8082/api/merchant/orders/950000001",
+      "startedAt": "2026-12-11T20:46:50.130+08:00",
+      "ttfbMs": 24.989,
+      "totalMs": 25.129,
+      "responseBytes": 927,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "orderNo": "P13B1000000",
+          "status": 3,
+          "items": 1,
+          "totalAmount": "28.50"
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "43-admin-detail",
+      "api": "API-43",
+      "url": "http://127.0.0.1:8082/api/admin/orders/950000001",
+      "startedAt": "2026-12-11T20:46:50.177+08:00",
+      "ttfbMs": 24.425,
+      "totalMs": 24.625,
+      "responseBytes": 927,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "orderNo": "P13B1000000",
+          "status": 3,
+          "items": 1,
+          "totalAmount": "28.50"
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "24-customer-detail",
+      "api": "API-24",
+      "url": "http://127.0.0.1:8082/api/orders/950000001",
+      "startedAt": "2026-12-11T20:46:50.224+08:00",
+      "ttfbMs": 25.095,
+      "totalMs": 25.264,
+      "responseBytes": 906,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "orderNo": "P13B1000000",
+          "status": 3,
+          "items": 1,
+          "totalAmount": "28.50"
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "04-merchant-products",
+      "api": "API-04",
+      "url": "http://127.0.0.1:8082/api/merchant/products?page=1&size=20",
+      "startedAt": "2026-12-11T20:46:50.270+08:00",
+      "ttfbMs": 30.648,
+      "totalMs": 30.852,
+      "responseBytes": 5984,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 16,
+          "records": 16
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "02-public-products",
+      "api": "API-02",
+      "url": "http://127.0.0.1:8082/api/products?merchantId=920000001&page=1&size=20",
+      "startedAt": "2026-12-11T20:46:50.332+08:00",
+      "ttfbMs": 25.873,
+      "totalMs": 26.018,
+      "responseBytes": 4544,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 16,
+          "records": 16
+        }
+      }
+    },
+    {
+      "round": 1,
+      "scenarioId": "16-public-merchants",
+      "api": "API-16",
+      "url": "http://127.0.0.1:8082/api/merchants?page=1&size=20",
+      "startedAt": "2026-12-11T20:46:50.379+08:00",
+      "ttfbMs": 21.285,
+      "totalMs": 21.428,
+      "responseBytes": 425,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 2,
+          "records": 2
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "07-page1-default",
+      "api": "API-07",
+      "url": "http://127.0.0.1:8082/api/merchant/orders?page=1&size=20",
+      "startedAt": "2026-12-11T20:46:50.425+08:00",
+      "ttfbMs": 26.486,
+      "totalMs": 26.664,
+      "responseBytes": 8908,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 6000,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "07-status3-filtered",
+      "api": "API-07",
+      "url": "http://127.0.0.1:8082/api/merchant/orders?page=1&size=20&status=3",
+      "startedAt": "2026-12-11T20:46:50.486+08:00",
+      "ttfbMs": 27.943,
+      "totalMs": 28.13,
+      "responseBytes": 10379,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 4000,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "07-create-range-status3",
+      "api": "API-07",
+      "url": "http://127.0.0.1:8082/api/merchant/orders?page=1&size=50&status=3&startTime=2026-01-01T00%3A00%3A00%2B08%3A00&endTime=2026-12-11T00%3A00%3A00%2B08%3A00",
+      "startedAt": "2026-12-11T20:46:50.548+08:00",
+      "ttfbMs": 30.281,
+      "totalMs": 30.567,
+      "responseBytes": 25826,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 3816,
+          "records": 50,
+          "page": 1,
+          "size": 50
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "07-page-deep",
+      "api": "API-07",
+      "url": "http://127.0.0.1:8082/api/merchant/orders?page=100&size=20",
+      "startedAt": "2026-12-11T20:46:50.610+08:00",
+      "ttfbMs": 28.998,
+      "totalMs": 29.194,
+      "responseBytes": 10219,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 6000,
+          "records": 20,
+          "page": 100,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "42-page1-default",
+      "api": "API-42",
+      "url": "http://127.0.0.1:8082/api/admin/orders?page=1&size=20",
+      "startedAt": "2026-12-11T20:46:50.672+08:00",
+      "ttfbMs": 79.278,
+      "totalMs": 79.448,
+      "responseBytes": 8702,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 10000,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "42-merchant-filtered",
+      "api": "API-42",
+      "url": "http://127.0.0.1:8082/api/admin/orders?page=1&size=20&merchantId=920000001",
+      "startedAt": "2026-12-11T20:46:50.780+08:00",
+      "ttfbMs": 24.218,
+      "totalMs": 24.369,
+      "responseBytes": 8748,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 6000,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "42-create-range-status3",
+      "api": "API-42",
+      "url": "http://127.0.0.1:8082/api/admin/orders?page=1&size=50&status=3&startTime=2026-01-01T00%3A00%3A00%2B08%3A00&endTime=2026-12-11T00%3A00%3A00%2B08%3A00",
+      "startedAt": "2026-12-11T20:46:50.826+08:00",
+      "ttfbMs": 48.835,
+      "totalMs": 49.064,
+      "responseBytes": 25780,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 5724,
+          "records": 50,
+          "page": 1,
+          "size": 50
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "42-page-deep",
+      "api": "API-42",
+      "url": "http://127.0.0.1:8082/api/admin/orders?page=100&size=20",
+      "startedAt": "2026-12-11T20:46:50.906+08:00",
+      "ttfbMs": 78.945,
+      "totalMs": 79.111,
+      "responseBytes": 10173,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 10000,
+          "records": 20,
+          "page": 100,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "23-page1-default",
+      "api": "API-23",
+      "url": "http://127.0.0.1:8082/api/orders?page=1&size=20",
+      "startedAt": "2026-12-11T20:46:51.013+08:00",
+      "ttfbMs": 51.016,
+      "totalMs": 51.146,
+      "responseBytes": 8561,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 5000,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "23-status3-filtered",
+      "api": "API-23",
+      "url": "http://127.0.0.1:8082/api/orders?page=1&size=20&status=3",
+      "startedAt": "2026-12-11T20:46:51.091+08:00",
+      "ttfbMs": 43.253,
+      "totalMs": 43.526,
+      "responseBytes": 9940,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 3500,
+          "records": 20,
+          "page": 1,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "23-page-deep",
+      "api": "API-23",
+      "url": "http://127.0.0.1:8082/api/orders?page=100&size=20",
+      "startedAt": "2026-12-11T20:46:51.168+08:00",
+      "ttfbMs": 50.244,
+      "totalMs": 50.397,
+      "responseBytes": 9722,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 5000,
+          "records": 20,
+          "page": 100,
+          "size": 20
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "09-sales-day-361",
+      "api": "API-09",
+      "url": "http://127.0.0.1:8082/api/merchant/stats/sales?granularity=day&startDate=2025-12-15&endDate=2026-12-11",
+      "startedAt": "2026-12-11T20:46:51.246+08:00",
+      "ttfbMs": 29.989,
+      "totalMs": 30.181,
+      "responseBytes": 23222,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "granularity": "day",
+          "series": 361,
+          "orderCount": 4000,
+          "salesAmount": "1477147.05"
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "09-sales-month-12",
+      "api": "API-09",
+      "url": "http://127.0.0.1:8082/api/merchant/stats/sales?granularity=month&startDate=2026-01-01&endDate=2027-01-01",
+      "startedAt": "2026-12-11T20:46:51.309+08:00",
+      "ttfbMs": 29.218,
+      "totalMs": 29.38,
+      "responseBytes": 966,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "granularity": "month",
+          "series": 12,
+          "orderCount": 3825,
+          "salesAmount": "1411160.40"
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "44-sales-all-day-361",
+      "api": "API-44",
+      "url": "http://127.0.0.1:8082/api/admin/stats/sales?granularity=day&startDate=2025-12-15&endDate=2026-12-11",
+      "startedAt": "2026-12-11T20:46:51.371+08:00",
+      "ttfbMs": 30.899,
+      "totalMs": 31.062,
+      "responseBytes": 23295,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": null,
+          "granularity": "day",
+          "series": 361,
+          "orderCount": 6000,
+          "salesAmount": "2034237.15"
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "44-sales-all-month-12",
+      "api": "API-44",
+      "url": "http://127.0.0.1:8082/api/admin/stats/sales?granularity=month&startDate=2026-01-01&endDate=2027-01-01",
+      "startedAt": "2026-12-11T20:46:51.434+08:00",
+      "ttfbMs": 30.289,
+      "totalMs": 30.43,
+      "responseBytes": 959,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": null,
+          "granularity": "month",
+          "series": 12,
+          "orderCount": 5736,
+          "salesAmount": "1942826.10"
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "44-sales-merchant-month-12",
+      "api": "API-44",
+      "url": "http://127.0.0.1:8082/api/admin/stats/sales?granularity=month&startDate=2026-01-01&endDate=2027-01-01&merchantId=920000001",
+      "startedAt": "2026-12-11T20:46:51.497+08:00",
+      "ttfbMs": 27.511,
+      "totalMs": 27.633,
+      "responseBytes": 966,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "granularity": "month",
+          "series": 12,
+          "orderCount": 3825,
+          "salesAmount": "1411160.40"
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "32-hot-full-361",
+      "api": "API-32",
+      "url": "http://127.0.0.1:8082/api/merchant/stats/hot-products?startDate=2025-12-15&endDate=2026-12-11",
+      "startedAt": "2026-12-11T20:46:51.558+08:00",
+      "ttfbMs": 83.149,
+      "totalMs": 83.297,
+      "responseBytes": 2084,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "items": 10,
+          "top1": {
+            "rank": 1,
+            "merchantId": "920000001",
+            "merchantName": "P13B1-甜心蛋糕店A",
+            "productId": "940000013",
+            "productName": "P13B1-商品113",
+            "productSpec": "6寸",
+            "quantity": 2003,
+            "salesAmount": "94942.20"
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "32-hot-recent",
+      "api": "API-32",
+      "url": "http://127.0.0.1:8082/api/merchant/stats/hot-products?startDate=2026-11-01&endDate=2027-01-01",
+      "startedAt": "2026-12-11T20:46:51.668+08:00",
+      "ttfbMs": 41.152,
+      "totalMs": 41.272,
+      "responseBytes": 2065,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "items": 10,
+          "top1": {
+            "rank": 1,
+            "merchantId": "920000001",
+            "merchantName": "P13B1-甜心蛋糕店A",
+            "productId": "940000016",
+            "productName": "P13B1-商品116",
+            "productSpec": "标准份",
+            "quantity": 248,
+            "salesAmount": "18786.00"
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "45-hot-all-full-361",
+      "api": "API-45",
+      "url": "http://127.0.0.1:8082/api/admin/stats/hot-products?startDate=2025-12-15&endDate=2026-12-11",
+      "startedAt": "2026-12-11T20:46:51.730+08:00",
+      "ttfbMs": 117.728,
+      "totalMs": 118.077,
+      "responseBytes": 2077,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": null,
+          "items": 10,
+          "top1": {
+            "rank": 1,
+            "merchantId": "920000001",
+            "merchantName": "P13B1-甜心蛋糕店A",
+            "productId": "940000013",
+            "productName": "P13B1-商品113",
+            "productSpec": "6寸",
+            "quantity": 2003,
+            "salesAmount": "94942.20"
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "45-hot-merchant-full-361",
+      "api": "API-45",
+      "url": "http://127.0.0.1:8082/api/admin/stats/hot-products?startDate=2025-12-15&endDate=2026-12-11&merchantId=920000001",
+      "startedAt": "2026-12-11T20:46:51.870+08:00",
+      "ttfbMs": 101.968,
+      "totalMs": 102.173,
+      "responseBytes": 2084,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "merchantId": "920000001",
+          "items": 10,
+          "top1": {
+            "rank": 1,
+            "merchantId": "920000001",
+            "merchantName": "P13B1-甜心蛋糕店A",
+            "productId": "940000013",
+            "productName": "P13B1-商品113",
+            "productSpec": "6寸",
+            "quantity": 2003,
+            "salesAmount": "94942.20"
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "27-merchant-detail",
+      "api": "API-27",
+      "url": "http://127.0.0.1:8082/api/merchant/orders/950000001",
+      "startedAt": "2026-12-11T20:46:51.994+08:00",
+      "ttfbMs": 23.634,
+      "totalMs": 23.759,
+      "responseBytes": 927,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "orderNo": "P13B1000000",
+          "status": 3,
+          "items": 1,
+          "totalAmount": "28.50"
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "43-admin-detail",
+      "api": "API-43",
+      "url": "http://127.0.0.1:8082/api/admin/orders/950000001",
+      "startedAt": "2026-12-11T20:46:52.040+08:00",
+      "ttfbMs": 26.658,
+      "totalMs": 26.85,
+      "responseBytes": 927,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "orderNo": "P13B1000000",
+          "status": 3,
+          "items": 1,
+          "totalAmount": "28.50"
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "24-customer-detail",
+      "api": "API-24",
+      "url": "http://127.0.0.1:8082/api/orders/950000001",
+      "startedAt": "2026-12-11T20:46:52.087+08:00",
+      "ttfbMs": 25.165,
+      "totalMs": 25.306,
+      "responseBytes": 906,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "orderNo": "P13B1000000",
+          "status": 3,
+          "items": 1,
+          "totalAmount": "28.50"
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "04-merchant-products",
+      "api": "API-04",
+      "url": "http://127.0.0.1:8082/api/merchant/products?page=1&size=20",
+      "startedAt": "2026-12-11T20:46:52.133+08:00",
+      "ttfbMs": 24.979,
+      "totalMs": 25.13,
+      "responseBytes": 5984,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 16,
+          "records": 16
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "02-public-products",
+      "api": "API-02",
+      "url": "http://127.0.0.1:8082/api/products?merchantId=920000001&page=1&size=20",
+      "startedAt": "2026-12-11T20:46:52.179+08:00",
+      "ttfbMs": 21.912,
+      "totalMs": 22.084,
+      "responseBytes": 4544,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 16,
+          "records": 16
+        }
+      }
+    },
+    {
+      "round": 2,
+      "scenarioId": "16-public-merchants",
+      "api": "API-16",
+      "url": "http://127.0.0.1:8082/api/merchants?page=1&size=20",
+      "startedAt": "2026-12-11T20:46:52.225+08:00",
+      "ttfbMs": 21.407,
+      "totalMs": 21.547,
+      "responseBytes": 425,
+      "httpStatus": 200,
+      "apiCode": 200,
+      "assertions": {
+        "ok": true,
+        "failures": [],
+        "observed": {
+          "total": 2,
+          "records": 2
+        }
+      }
+    }
+  ],
+  "warmupByScenario": {
+    "07-page1-default": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:48.386+08:00",
+        "ttfbMs": 28.281,
+        "totalMs": 28.645,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:50.425+08:00",
+        "ttfbMs": 26.486,
+        "totalMs": 26.664,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "07-status3-filtered": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:48.450+08:00",
+        "ttfbMs": 26.328,
+        "totalMs": 26.616,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:50.486+08:00",
+        "ttfbMs": 27.943,
+        "totalMs": 28.13,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "07-create-range-status3": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:48.496+08:00",
+        "ttfbMs": 30.108,
+        "totalMs": 30.904,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:50.548+08:00",
+        "ttfbMs": 30.281,
+        "totalMs": 30.567,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "07-page-deep": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:48.559+08:00",
+        "ttfbMs": 27.97,
+        "totalMs": 28.227,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:50.610+08:00",
+        "ttfbMs": 28.998,
+        "totalMs": 29.194,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "42-page1-default": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:48.621+08:00",
+        "ttfbMs": 79.384,
+        "totalMs": 79.562,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:50.672+08:00",
+        "ttfbMs": 79.278,
+        "totalMs": 79.448,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "42-merchant-filtered": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:48.730+08:00",
+        "ttfbMs": 28.048,
+        "totalMs": 28.253,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:50.780+08:00",
+        "ttfbMs": 24.218,
+        "totalMs": 24.369,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "42-create-range-status3": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:48.792+08:00",
+        "ttfbMs": 48.963,
+        "totalMs": 49.315,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:50.826+08:00",
+        "ttfbMs": 48.835,
+        "totalMs": 49.064,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "42-page-deep": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:48.871+08:00",
+        "ttfbMs": 80.738,
+        "totalMs": 80.924,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:50.906+08:00",
+        "ttfbMs": 78.945,
+        "totalMs": 79.111,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "23-page1-default": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:48.981+08:00",
+        "ttfbMs": 168.018,
+        "totalMs": 168.232,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.013+08:00",
+        "ttfbMs": 51.016,
+        "totalMs": 51.146,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "23-status3-filtered": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:49.181+08:00",
+        "ttfbMs": 40.813,
+        "totalMs": 40.987,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.091+08:00",
+        "ttfbMs": 43.253,
+        "totalMs": 43.526,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "23-page-deep": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:49.244+08:00",
+        "ttfbMs": 47.007,
+        "totalMs": 47.142,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.168+08:00",
+        "ttfbMs": 50.244,
+        "totalMs": 50.397,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "09-sales-day-361": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:49.323+08:00",
+        "ttfbMs": 30.096,
+        "totalMs": 30.27,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.246+08:00",
+        "ttfbMs": 29.989,
+        "totalMs": 30.181,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "09-sales-month-12": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:49.385+08:00",
+        "ttfbMs": 29.99,
+        "totalMs": 30.168,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.309+08:00",
+        "ttfbMs": 29.218,
+        "totalMs": 29.38,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "44-sales-all-day-361": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:49.449+08:00",
+        "ttfbMs": 31.913,
+        "totalMs": 32.079,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.371+08:00",
+        "ttfbMs": 30.899,
+        "totalMs": 31.062,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "44-sales-all-month-12": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:49.510+08:00",
+        "ttfbMs": 30.629,
+        "totalMs": 30.81,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.434+08:00",
+        "ttfbMs": 30.289,
+        "totalMs": 30.43,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "44-sales-merchant-month-12": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:49.572+08:00",
+        "ttfbMs": 29.509,
+        "totalMs": 29.752,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.497+08:00",
+        "ttfbMs": 27.511,
+        "totalMs": 27.633,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "32-hot-full-361": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:49.634+08:00",
+        "ttfbMs": 90.484,
+        "totalMs": 90.641,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.558+08:00",
+        "ttfbMs": 83.149,
+        "totalMs": 83.297,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "32-hot-recent": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:49.759+08:00",
+        "ttfbMs": 39.877,
+        "totalMs": 40.016,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.668+08:00",
+        "ttfbMs": 41.152,
+        "totalMs": 41.272,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "45-hot-all-full-361": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:49.821+08:00",
+        "ttfbMs": 122.03,
+        "totalMs": 122.289,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.730+08:00",
+        "ttfbMs": 117.728,
+        "totalMs": 118.077,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "45-hot-merchant-full-361": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:49.976+08:00",
+        "ttfbMs": 122.455,
+        "totalMs": 122.624,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.870+08:00",
+        "ttfbMs": 101.968,
+        "totalMs": 102.173,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "27-merchant-detail": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:50.130+08:00",
+        "ttfbMs": 24.989,
+        "totalMs": 25.129,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:51.994+08:00",
+        "ttfbMs": 23.634,
+        "totalMs": 23.759,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "43-admin-detail": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:50.177+08:00",
+        "ttfbMs": 24.425,
+        "totalMs": 24.625,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:52.040+08:00",
+        "ttfbMs": 26.658,
+        "totalMs": 26.85,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "24-customer-detail": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:50.224+08:00",
+        "ttfbMs": 25.095,
+        "totalMs": 25.264,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:52.087+08:00",
+        "ttfbMs": 25.165,
+        "totalMs": 25.306,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "04-merchant-products": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:50.270+08:00",
+        "ttfbMs": 30.648,
+        "totalMs": 30.852,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:52.133+08:00",
+        "ttfbMs": 24.979,
+        "totalMs": 25.13,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "02-public-products": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:50.332+08:00",
+        "ttfbMs": 25.873,
+        "totalMs": 26.018,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:52.179+08:00",
+        "ttfbMs": 21.912,
+        "totalMs": 22.084,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ],
+    "16-public-merchants": [
+      {
+        "round": 1,
+        "startedAt": "2026-12-11T20:46:50.379+08:00",
+        "ttfbMs": 21.285,
+        "totalMs": 21.428,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      },
+      {
+        "round": 2,
+        "startedAt": "2026-12-11T20:46:52.225+08:00",
+        "ttfbMs": 21.407,
+        "totalMs": 21.547,
+        "httpStatus": 200,
+        "assertionsPassed": true
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "07-page1-default",
+      "api": "API-07",
+      "role": "merchant",
+      "method": "GET",
+      "path": "/api/merchant/orders?page=1&size=20",
+      "conditions": "page=1,size=20；无其它筛选（商家A 全店 6000 单）",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:52.272+08:00",
+          "ttfbMs": 28.934,
+          "totalMs": 29.098,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8908,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:54.525+08:00",
+          "ttfbMs": 25.734,
+          "totalMs": 25.942,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8908,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:56.750+08:00",
+          "ttfbMs": 27.755,
+          "totalMs": 28.025,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8908,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:58.916+08:00",
+          "ttfbMs": 23.675,
+          "totalMs": 23.81,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8908,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:01.264+08:00",
+          "ttfbMs": 24.047,
+          "totalMs": 24.208,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8908,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 23.81,
+        "medianMs": 25.942,
+        "maxMs": 29.098,
+        "meanMs": 26.217,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "07-status3-filtered",
+      "api": "API-07",
+      "role": "merchant",
+      "method": "GET",
+      "path": "/api/merchant/orders?page=1&size=20&status=3",
+      "conditions": "page=1,size=20,status=3；商家A 已完成订单",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:52.335+08:00",
+          "ttfbMs": 26.384,
+          "totalMs": 26.541,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10379,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 4000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:54.588+08:00",
+          "ttfbMs": 26.198,
+          "totalMs": 26.377,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10379,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 4000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:56.813+08:00",
+          "ttfbMs": 25.244,
+          "totalMs": 25.421,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10379,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 4000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:58.977+08:00",
+          "ttfbMs": 23.972,
+          "totalMs": 24.114,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10379,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 4000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:01.327+08:00",
+          "ttfbMs": 22.28,
+          "totalMs": 22.454,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10379,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 4000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 22.454,
+        "medianMs": 25.421,
+        "maxMs": 26.541,
+        "meanMs": 24.981,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "07-create-range-status3",
+      "api": "API-07",
+      "role": "merchant",
+      "method": "GET",
+      "path": "/api/merchant/orders?page=1&size=50&status=3&startTime=2026-01-01T00%3A00%3A00%2B08%3A00&endTime=2026-12-11T00%3A00%3A00%2B08%3A00",
+      "conditions": "page=1,size=50,status=3,startTime=2026-01-01T00:00:00+08:00,endTime=2026-12-11T00:00:00+08:00（创建时间半开区间）",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:52.397+08:00",
+          "ttfbMs": 27.734,
+          "totalMs": 28.174,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 25826,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 3816,
+            "records": 50,
+            "page": 1,
+            "size": 50
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:54.649+08:00",
+          "ttfbMs": 27.874,
+          "totalMs": 28.305,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 25826,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 3816,
+            "records": 50,
+            "page": 1,
+            "size": 50
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:56.876+08:00",
+          "ttfbMs": 26.343,
+          "totalMs": 26.55,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 25826,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 3816,
+            "records": 50,
+            "page": 1,
+            "size": 50
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.040+08:00",
+          "ttfbMs": 26.349,
+          "totalMs": 26.6,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 25826,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 3816,
+            "records": 50,
+            "page": 1,
+            "size": 50
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:01.388+08:00",
+          "ttfbMs": 26.592,
+          "totalMs": 26.819,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 25826,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 3816,
+            "records": 50,
+            "page": 1,
+            "size": 50
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 26.55,
+        "medianMs": 26.819,
+        "maxMs": 28.305,
+        "meanMs": 27.29,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "07-page-deep",
+      "api": "API-07",
+      "role": "merchant",
+      "method": "GET",
+      "path": "/api/merchant/orders?page=100&size=20",
+      "conditions": "page=100,size=20（offset 1980）；无筛选",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:52.460+08:00",
+          "ttfbMs": 29.006,
+          "totalMs": 29.2,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10219,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:54.712+08:00",
+          "ttfbMs": 28.084,
+          "totalMs": 28.214,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10219,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:56.938+08:00",
+          "ttfbMs": 26.074,
+          "totalMs": 26.202,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10219,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.102+08:00",
+          "ttfbMs": 25.772,
+          "totalMs": 25.929,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10219,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:01.451+08:00",
+          "ttfbMs": 25.456,
+          "totalMs": 25.606,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10219,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 25.606,
+        "medianMs": 26.202,
+        "maxMs": 29.2,
+        "meanMs": 27.03,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "42-page1-default",
+      "api": "API-42",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/admin/orders?page=1&size=20",
+      "conditions": "page=1,size=20；全平台 10000 单",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:52.523+08:00",
+          "ttfbMs": 80.031,
+          "totalMs": 80.236,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8702,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 10000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:54.774+08:00",
+          "ttfbMs": 80.452,
+          "totalMs": 80.631,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8702,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 10000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.001+08:00",
+          "ttfbMs": 80.53,
+          "totalMs": 80.665,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8702,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 10000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.165+08:00",
+          "ttfbMs": 78.811,
+          "totalMs": 78.954,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8702,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 10000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:01.511+08:00",
+          "ttfbMs": 78.281,
+          "totalMs": 78.424,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8702,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 10000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 78.424,
+        "medianMs": 80.236,
+        "maxMs": 80.665,
+        "meanMs": 79.782,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "42-merchant-filtered",
+      "api": "API-42",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/admin/orders?page=1&size=20&merchantId=920000001",
+      "conditions": "page=1,size=20,merchantId=920000001；指定商家A",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:52.632+08:00",
+          "ttfbMs": 25.281,
+          "totalMs": 25.449,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8748,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:54.883+08:00",
+          "ttfbMs": 25.887,
+          "totalMs": 26.037,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8748,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.111+08:00",
+          "ttfbMs": 22.854,
+          "totalMs": 23.019,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8748,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.273+08:00",
+          "ttfbMs": 24.598,
+          "totalMs": 24.741,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8748,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:01.618+08:00",
+          "ttfbMs": 24.884,
+          "totalMs": 25.025,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8748,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 6000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 23.019,
+        "medianMs": 25.025,
+        "maxMs": 26.037,
+        "meanMs": 24.854,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "42-create-range-status3",
+      "api": "API-42",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/admin/orders?page=1&size=50&status=3&startTime=2026-01-01T00%3A00%3A00%2B08%3A00&endTime=2026-12-11T00%3A00%3A00%2B08%3A00",
+      "conditions": "page=1,size=50,status=3,startTime/endTime 同 API-07 创建时间半开区间；全平台",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:52.693+08:00",
+          "ttfbMs": 49.898,
+          "totalMs": 50.195,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 25780,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5724,
+            "records": 50,
+            "page": 1,
+            "size": 50
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:54.945+08:00",
+          "ttfbMs": 48.005,
+          "totalMs": 48.23,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 25780,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5724,
+            "records": 50,
+            "page": 1,
+            "size": 50
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.172+08:00",
+          "ttfbMs": 45.87,
+          "totalMs": 46.088,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 25780,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5724,
+            "records": 50,
+            "page": 1,
+            "size": 50
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.335+08:00",
+          "ttfbMs": 47.41,
+          "totalMs": 47.608,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 25780,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5724,
+            "records": 50,
+            "page": 1,
+            "size": 50
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:01.682+08:00",
+          "ttfbMs": 43.343,
+          "totalMs": 43.55,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 25780,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5724,
+            "records": 50,
+            "page": 1,
+            "size": 50
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 43.55,
+        "medianMs": 47.608,
+        "maxMs": 50.195,
+        "meanMs": 47.134,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "42-page-deep",
+      "api": "API-42",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/admin/orders?page=100&size=20",
+      "conditions": "page=100,size=20（offset 1980）；全平台无筛选",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:52.771+08:00",
+          "ttfbMs": 78.672,
+          "totalMs": 78.825,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10173,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 10000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.023+08:00",
+          "ttfbMs": 80.046,
+          "totalMs": 80.211,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10173,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 10000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.250+08:00",
+          "ttfbMs": 78.844,
+          "totalMs": 78.997,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10173,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 10000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.412+08:00",
+          "ttfbMs": 77.894,
+          "totalMs": 78.037,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10173,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 10000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:01.759+08:00",
+          "ttfbMs": 79.965,
+          "totalMs": 80.117,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 10173,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 10000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 78.037,
+        "medianMs": 78.997,
+        "maxMs": 80.211,
+        "meanMs": 79.237,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "23-page1-default",
+      "api": "API-23",
+      "role": "customer",
+      "method": "GET",
+      "path": "/api/orders?page=1&size=20",
+      "conditions": "page=1,size=20；顾客1（13950000004）本人 5000 单",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:52.879+08:00",
+          "ttfbMs": 40.562,
+          "totalMs": 40.741,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8561,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.132+08:00",
+          "ttfbMs": 43.341,
+          "totalMs": 43.498,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8561,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.358+08:00",
+          "ttfbMs": 43.052,
+          "totalMs": 43.192,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8561,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.518+08:00",
+          "ttfbMs": 44.435,
+          "totalMs": 44.575,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8561,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:01.869+08:00",
+          "ttfbMs": 42.108,
+          "totalMs": 42.254,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 8561,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5000,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 40.741,
+        "medianMs": 43.192,
+        "maxMs": 44.575,
+        "meanMs": 42.852,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "23-status3-filtered",
+      "api": "API-23",
+      "role": "customer",
+      "method": "GET",
+      "path": "/api/orders?page=1&size=20&status=3",
+      "conditions": "page=1,size=20,status=3；顾客1 本人已完成订单",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:52.958+08:00",
+          "ttfbMs": 40.722,
+          "totalMs": 40.863,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 9940,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 3500,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.210+08:00",
+          "ttfbMs": 40.397,
+          "totalMs": 40.617,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 9940,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 3500,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.435+08:00",
+          "ttfbMs": 37.311,
+          "totalMs": 37.449,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 9940,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 3500,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.597+08:00",
+          "ttfbMs": 37.489,
+          "totalMs": 37.647,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 9940,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 3500,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:01.946+08:00",
+          "ttfbMs": 40.63,
+          "totalMs": 40.796,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 9940,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 3500,
+            "records": 20,
+            "page": 1,
+            "size": 20
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 37.449,
+        "medianMs": 40.617,
+        "maxMs": 40.863,
+        "meanMs": 39.474,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "23-page-deep",
+      "api": "API-23",
+      "role": "customer",
+      "method": "GET",
+      "path": "/api/orders?page=100&size=20",
+      "conditions": "page=100,size=20（offset 1980）；顾客1 无筛选",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.035+08:00",
+          "ttfbMs": 46.076,
+          "totalMs": 46.225,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 9722,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.287+08:00",
+          "ttfbMs": 47.685,
+          "totalMs": 47.832,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 9722,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.498+08:00",
+          "ttfbMs": 44.46,
+          "totalMs": 44.646,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 9722,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.674+08:00",
+          "ttfbMs": 51.457,
+          "totalMs": 51.618,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 9722,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.026+08:00",
+          "ttfbMs": 45.894,
+          "totalMs": 46.029,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 9722,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 5000,
+            "records": 20,
+            "page": 100,
+            "size": 20
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 44.646,
+        "medianMs": 46.225,
+        "maxMs": 51.618,
+        "meanMs": 47.27,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "09-sales-day-361",
+      "api": "API-09",
+      "role": "merchant",
+      "method": "GET",
+      "path": "/api/merchant/stats/sales?granularity=day&startDate=2025-12-15&endDate=2026-12-11",
+      "conditions": "granularity=day,startDate=2025-12-15,endDate=2026-12-11（361 个日桶，北京日期半开区间）；商家A",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.113+08:00",
+          "ttfbMs": 29.105,
+          "totalMs": 29.316,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 23222,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "day",
+            "series": 361,
+            "orderCount": 4000,
+            "salesAmount": "1477147.05"
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.365+08:00",
+          "ttfbMs": 28.598,
+          "totalMs": 28.807,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 23222,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "day",
+            "series": 361,
+            "orderCount": 4000,
+            "salesAmount": "1477147.05"
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.576+08:00",
+          "ttfbMs": 27.661,
+          "totalMs": 27.86,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 23222,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "day",
+            "series": 361,
+            "orderCount": 4000,
+            "salesAmount": "1477147.05"
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.751+08:00",
+          "ttfbMs": 28.204,
+          "totalMs": 28.422,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 23222,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "day",
+            "series": 361,
+            "orderCount": 4000,
+            "salesAmount": "1477147.05"
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.103+08:00",
+          "ttfbMs": 11.968,
+          "totalMs": 12.148,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 23222,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "day",
+            "series": 361,
+            "orderCount": 4000,
+            "salesAmount": "1477147.05"
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 12.148,
+        "medianMs": 28.422,
+        "maxMs": 29.316,
+        "meanMs": 25.311,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "09-sales-month-12",
+      "api": "API-09",
+      "role": "merchant",
+      "method": "GET",
+      "path": "/api/merchant/stats/sales?granularity=month&startDate=2026-01-01&endDate=2027-01-01",
+      "conditions": "granularity=month,startDate=2026-01-01,endDate=2027-01-01（12 个月桶）；商家A",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.175+08:00",
+          "ttfbMs": 39.984,
+          "totalMs": 40.175,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 966,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 3825,
+            "salesAmount": "1411160.40"
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.426+08:00",
+          "ttfbMs": 28.953,
+          "totalMs": 29.083,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 966,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 3825,
+            "salesAmount": "1411160.40"
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.639+08:00",
+          "ttfbMs": 26.141,
+          "totalMs": 26.303,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 966,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 3825,
+            "salesAmount": "1411160.40"
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.815+08:00",
+          "ttfbMs": 27.28,
+          "totalMs": 27.441,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 966,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 3825,
+            "salesAmount": "1411160.40"
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.149+08:00",
+          "ttfbMs": 25.921,
+          "totalMs": 26.031,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 966,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 3825,
+            "salesAmount": "1411160.40"
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 26.031,
+        "medianMs": 27.441,
+        "maxMs": 40.175,
+        "meanMs": 29.807,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "44-sales-all-day-361",
+      "api": "API-44",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/admin/stats/sales?granularity=day&startDate=2025-12-15&endDate=2026-12-11",
+      "conditions": "granularity=day,startDate=2025-12-15,endDate=2026-12-11；全平台（不传 merchantId）",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.253+08:00",
+          "ttfbMs": 32.692,
+          "totalMs": 32.901,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 23295,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "granularity": "day",
+            "series": 361,
+            "orderCount": 6000,
+            "salesAmount": "2034237.15"
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.488+08:00",
+          "ttfbMs": 29.702,
+          "totalMs": 29.874,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 23295,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "granularity": "day",
+            "series": 361,
+            "orderCount": 6000,
+            "salesAmount": "2034237.15"
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.702+08:00",
+          "ttfbMs": 28.347,
+          "totalMs": 28.541,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 23295,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "granularity": "day",
+            "series": 361,
+            "orderCount": 6000,
+            "salesAmount": "2034237.15"
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.877+08:00",
+          "ttfbMs": 29.314,
+          "totalMs": 29.504,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 23295,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "granularity": "day",
+            "series": 361,
+            "orderCount": 6000,
+            "salesAmount": "2034237.15"
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.210+08:00",
+          "ttfbMs": 29.681,
+          "totalMs": 29.892,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 23295,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "granularity": "day",
+            "series": 361,
+            "orderCount": 6000,
+            "salesAmount": "2034237.15"
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 28.541,
+        "medianMs": 29.874,
+        "maxMs": 32.901,
+        "meanMs": 30.142,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "44-sales-all-month-12",
+      "api": "API-44",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/admin/stats/sales?granularity=month&startDate=2026-01-01&endDate=2027-01-01",
+      "conditions": "granularity=month,startDate=2026-01-01,endDate=2027-01-01；全平台",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.315+08:00",
+          "ttfbMs": 29.594,
+          "totalMs": 29.714,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 959,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 5736,
+            "salesAmount": "1942826.10"
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.551+08:00",
+          "ttfbMs": 28.785,
+          "totalMs": 28.947,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 959,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 5736,
+            "salesAmount": "1942826.10"
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.764+08:00",
+          "ttfbMs": 28.025,
+          "totalMs": 28.238,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 959,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 5736,
+            "salesAmount": "1942826.10"
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:46:59.939+08:00",
+          "ttfbMs": 28.675,
+          "totalMs": 28.788,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 959,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 5736,
+            "salesAmount": "1942826.10"
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.271+08:00",
+          "ttfbMs": 28.247,
+          "totalMs": 28.406,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 959,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 5736,
+            "salesAmount": "1942826.10"
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 28.238,
+        "medianMs": 28.788,
+        "maxMs": 29.714,
+        "meanMs": 28.819,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "44-sales-merchant-month-12",
+      "api": "API-44",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/admin/stats/sales?granularity=month&startDate=2026-01-01&endDate=2027-01-01&merchantId=920000001",
+      "conditions": "granularity=month,startDate=2026-01-01,endDate=2027-01-01,merchantId=920000001；指定商家A",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.376+08:00",
+          "ttfbMs": 28.34,
+          "totalMs": 28.527,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 966,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 3825,
+            "salesAmount": "1411160.40"
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.614+08:00",
+          "ttfbMs": 27.568,
+          "totalMs": 27.698,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 966,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 3825,
+            "salesAmount": "1411160.40"
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.826+08:00",
+          "ttfbMs": 28.002,
+          "totalMs": 28.12,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 966,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 3825,
+            "salesAmount": "1411160.40"
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:47:00.002+08:00",
+          "ttfbMs": 26.355,
+          "totalMs": 26.474,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 966,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 3825,
+            "salesAmount": "1411160.40"
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.334+08:00",
+          "ttfbMs": 27.993,
+          "totalMs": 28.132,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 966,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "granularity": "month",
+            "series": 12,
+            "orderCount": 3825,
+            "salesAmount": "1411160.40"
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 26.474,
+        "medianMs": 28.12,
+        "maxMs": 28.527,
+        "meanMs": 27.79,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "32-hot-full-361",
+      "api": "API-32",
+      "role": "merchant",
+      "method": "GET",
+      "path": "/api/merchant/stats/hot-products?startDate=2025-12-15&endDate=2026-12-11",
+      "conditions": "startDate=2025-12-15,endDate=2026-12-11；商家A 完成明细热销前十",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.438+08:00",
+          "ttfbMs": 91.117,
+          "totalMs": 91.254,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2084,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.677+08:00",
+          "ttfbMs": 99.663,
+          "totalMs": 99.829,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2084,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:57.889+08:00",
+          "ttfbMs": 94.388,
+          "totalMs": 94.571,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2084,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:47:00.065+08:00",
+          "ttfbMs": 95.681,
+          "totalMs": 95.818,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2084,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.397+08:00",
+          "ttfbMs": 101.347,
+          "totalMs": 101.533,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2084,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 91.254,
+        "medianMs": 95.818,
+        "maxMs": 101.533,
+        "meanMs": 96.601,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "32-hot-recent",
+      "api": "API-32",
+      "role": "merchant",
+      "method": "GET",
+      "path": "/api/merchant/stats/hot-products?startDate=2026-11-01&endDate=2027-01-01",
+      "conditions": "startDate=2026-11-01,endDate=2027-01-01（近两月）；商家A",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.561+08:00",
+          "ttfbMs": 41.948,
+          "totalMs": 42.108,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2065,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000016",
+              "productName": "P13B1-商品116",
+              "productSpec": "标准份",
+              "quantity": 248,
+              "salesAmount": "18786.00"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.816+08:00",
+          "ttfbMs": 39.379,
+          "totalMs": 39.52,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2065,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000016",
+              "productName": "P13B1-商品116",
+              "productSpec": "标准份",
+              "quantity": 248,
+              "salesAmount": "18786.00"
+            }
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:58.014+08:00",
+          "ttfbMs": 37.802,
+          "totalMs": 37.941,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2065,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000016",
+              "productName": "P13B1-商品116",
+              "productSpec": "标准份",
+              "quantity": 248,
+              "salesAmount": "18786.00"
+            }
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:47:00.189+08:00",
+          "ttfbMs": 147.375,
+          "totalMs": 147.507,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2065,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000016",
+              "productName": "P13B1-商品116",
+              "productSpec": "标准份",
+              "quantity": 248,
+              "salesAmount": "18786.00"
+            }
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.535+08:00",
+          "ttfbMs": 41.017,
+          "totalMs": 41.144,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2065,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000016",
+              "productName": "P13B1-商品116",
+              "productSpec": "标准份",
+              "quantity": 248,
+              "salesAmount": "18786.00"
+            }
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 37.941,
+        "medianMs": 41.144,
+        "maxMs": 147.507,
+        "meanMs": 61.644,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "45-hot-all-full-361",
+      "api": "API-45",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/admin/stats/hot-products?startDate=2025-12-15&endDate=2026-12-11",
+      "conditions": "startDate=2025-12-15,endDate=2026-12-11；全平台（不传 merchantId）",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.638+08:00",
+          "ttfbMs": 117.029,
+          "totalMs": 117.152,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2077,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:55.895+08:00",
+          "ttfbMs": 115.794,
+          "totalMs": 117.943,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2077,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:58.091+08:00",
+          "ttfbMs": 114.779,
+          "totalMs": 114.922,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2077,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:47:00.375+08:00",
+          "ttfbMs": 104.537,
+          "totalMs": 104.684,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2077,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.612+08:00",
+          "ttfbMs": 123.884,
+          "totalMs": 124.008,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2077,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": null,
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 104.684,
+        "medianMs": 117.152,
+        "maxMs": 124.008,
+        "meanMs": 115.742,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "45-hot-merchant-full-361",
+      "api": "API-45",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/admin/stats/hot-products?startDate=2025-12-15&endDate=2026-12-11&merchantId=920000001",
+      "conditions": "startDate=2025-12-15,endDate=2026-12-11,merchantId=920000001；指定商家A",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.793+08:00",
+          "ttfbMs": 96.406,
+          "totalMs": 96.529,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2084,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:56.049+08:00",
+          "ttfbMs": 83.002,
+          "totalMs": 83.314,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2084,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:58.246+08:00",
+          "ttfbMs": 86.953,
+          "totalMs": 87.135,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2084,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:47:00.516+08:00",
+          "ttfbMs": 104.377,
+          "totalMs": 104.527,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2084,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.769+08:00",
+          "ttfbMs": 100.101,
+          "totalMs": 100.285,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 2084,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "merchantId": "920000001",
+            "items": 10,
+            "top1": {
+              "rank": 1,
+              "merchantId": "920000001",
+              "merchantName": "P13B1-甜心蛋糕店A",
+              "productId": "940000013",
+              "productName": "P13B1-商品113",
+              "productSpec": "6寸",
+              "quantity": 2003,
+              "salesAmount": "94942.20"
+            }
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 83.314,
+        "medianMs": 96.529,
+        "maxMs": 104.527,
+        "meanMs": 94.358,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "27-merchant-detail",
+      "api": "API-27",
+      "role": "merchant",
+      "method": "GET",
+      "path": "/api/merchant/orders/950000001",
+      "conditions": "订单 ID=950000001（商家A，status=3，1 条明细）",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.916+08:00",
+          "ttfbMs": 25.678,
+          "totalMs": 25.814,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 927,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:56.158+08:00",
+          "ttfbMs": 23.28,
+          "totalMs": 23.403,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 927,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:58.371+08:00",
+          "ttfbMs": 22.314,
+          "totalMs": 22.439,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 927,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:47:00.656+08:00",
+          "ttfbMs": 24.584,
+          "totalMs": 24.788,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 927,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.895+08:00",
+          "ttfbMs": 21.253,
+          "totalMs": 21.372,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 927,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 21.372,
+        "medianMs": 23.403,
+        "maxMs": 25.814,
+        "meanMs": 23.563,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "43-admin-detail",
+      "api": "API-43",
+      "role": "admin",
+      "method": "GET",
+      "path": "/api/admin/orders/950000001",
+      "conditions": "订单 ID=950000001（平台只读详情）",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:53.979+08:00",
+          "ttfbMs": 22.539,
+          "totalMs": 22.698,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 927,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:56.220+08:00",
+          "ttfbMs": 21.928,
+          "totalMs": 22.072,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 927,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:58.418+08:00",
+          "ttfbMs": 22.226,
+          "totalMs": 22.372,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 927,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:47:00.717+08:00",
+          "ttfbMs": 22.487,
+          "totalMs": 22.639,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 927,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.941+08:00",
+          "ttfbMs": 21.138,
+          "totalMs": 21.261,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 927,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 21.261,
+        "medianMs": 22.372,
+        "maxMs": 22.698,
+        "meanMs": 22.208,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "24-customer-detail",
+      "api": "API-24",
+      "role": "customer",
+      "method": "GET",
+      "path": "/api/orders/950000001",
+      "conditions": "订单 ID=950000001（顾客1 本人订单详情）",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:54.027+08:00",
+          "ttfbMs": 21.696,
+          "totalMs": 21.806,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 906,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:56.282+08:00",
+          "ttfbMs": 23.344,
+          "totalMs": 23.48,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 906,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:58.466+08:00",
+          "ttfbMs": 6.343,
+          "totalMs": 6.472,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 906,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:47:00.780+08:00",
+          "ttfbMs": 27.737,
+          "totalMs": 28.13,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 906,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:02.988+08:00",
+          "ttfbMs": 21.712,
+          "totalMs": 21.831,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 906,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "orderNo": "P13B1000000",
+            "status": 3,
+            "items": 1,
+            "totalAmount": "28.50"
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 6.472,
+        "medianMs": 21.831,
+        "maxMs": 28.13,
+        "meanMs": 20.344,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "04-merchant-products",
+      "api": "API-04",
+      "role": "merchant",
+      "method": "GET",
+      "path": "/api/merchant/products?page=1&size=20",
+      "conditions": "page=1,size=20；商家A 16 个商品",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:54.088+08:00",
+          "ttfbMs": 23.476,
+          "totalMs": 23.701,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 5984,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 16,
+            "records": 16
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:56.344+08:00",
+          "ttfbMs": 22.129,
+          "totalMs": 22.286,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 5984,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 16,
+            "records": 16
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:58.497+08:00",
+          "ttfbMs": 21.736,
+          "totalMs": 21.904,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 5984,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 16,
+            "records": 16
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:47:00.844+08:00",
+          "ttfbMs": 23.028,
+          "totalMs": 23.186,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 5984,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 16,
+            "records": 16
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:03.035+08:00",
+          "ttfbMs": 23.703,
+          "totalMs": 23.851,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 5984,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 16,
+            "records": 16
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 21.904,
+        "medianMs": 23.186,
+        "maxMs": 23.851,
+        "meanMs": 22.986,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "02-public-products",
+      "api": "API-02",
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/api/products?merchantId=920000001&page=1&size=20",
+      "conditions": "merchantId=920000001,page=1,size=20；匿名公开商品列表",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:54.151+08:00",
+          "ttfbMs": 23.37,
+          "totalMs": 23.551,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 4544,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 16,
+            "records": 16
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:56.406+08:00",
+          "ttfbMs": 20.709,
+          "totalMs": 20.872,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 4544,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 16,
+            "records": 16
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:58.544+08:00",
+          "ttfbMs": 21.135,
+          "totalMs": 21.283,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 4544,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 16,
+            "records": 16
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:47:00.906+08:00",
+          "ttfbMs": 20.483,
+          "totalMs": 20.662,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 4544,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 16,
+            "records": 16
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:03.096+08:00",
+          "ttfbMs": 21.669,
+          "totalMs": 21.809,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 4544,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 16,
+            "records": 16
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 20.662,
+        "medianMs": 21.283,
+        "maxMs": 23.551,
+        "meanMs": 21.635,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    },
+    {
+      "id": "16-public-merchants",
+      "api": "API-16",
+      "role": "anonymous",
+      "method": "GET",
+      "path": "/api/merchants?page=1&size=20",
+      "conditions": "page=1,size=20；匿名公开商家列表（2 家）",
+      "runs": [
+        {
+          "round": 1,
+          "startedAt": "2026-12-11T20:46:54.214+08:00",
+          "ttfbMs": 20.654,
+          "totalMs": 20.846,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 425,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 2,
+            "records": 2
+          }
+        },
+        {
+          "round": 2,
+          "startedAt": "2026-12-11T20:46:56.453+08:00",
+          "ttfbMs": 20.421,
+          "totalMs": 20.544,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 425,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 2,
+            "records": 2
+          }
+        },
+        {
+          "round": 3,
+          "startedAt": "2026-12-11T20:46:58.606+08:00",
+          "ttfbMs": 19.628,
+          "totalMs": 19.748,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 425,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 2,
+            "records": 2
+          }
+        },
+        {
+          "round": 4,
+          "startedAt": "2026-12-11T20:47:00.953+08:00",
+          "ttfbMs": 20.601,
+          "totalMs": 20.726,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 425,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 2,
+            "records": 2
+          }
+        },
+        {
+          "round": 5,
+          "startedAt": "2026-12-11T20:47:03.158+08:00",
+          "ttfbMs": 19.934,
+          "totalMs": 20.067,
+          "httpStatus": 200,
+          "apiCode": 200,
+          "responseBytes": 425,
+          "assertionsPassed": true,
+          "assertionFailures": [],
+          "observed": {
+            "total": 2,
+            "records": 2
+          }
+        }
+      ],
+      "stats": {
+        "minMs": 19.748,
+        "medianMs": 20.544,
+        "maxMs": 20.846,
+        "meanMs": 20.386,
+        "rounds": 5,
+        "allRoundsHttp200": true,
+        "allAssertionsPassed": true,
+        "meets2000msEveryRound": true
+      }
+    }
+  ],
+  "summary": {
+    "scenarioCount": 26,
+    "scenarioRanking": [
+      {
+        "id": "32-hot-recent",
+        "api": "API-32",
+        "minMs": 37.941,
+        "medianMs": 41.144,
+        "maxMs": 147.507,
+        "meets2000ms": true
+      },
+      {
+        "id": "45-hot-all-full-361",
+        "api": "API-45",
+        "minMs": 104.684,
+        "medianMs": 117.152,
+        "maxMs": 124.008,
+        "meets2000ms": true
+      },
+      {
+        "id": "45-hot-merchant-full-361",
+        "api": "API-45",
+        "minMs": 83.314,
+        "medianMs": 96.529,
+        "maxMs": 104.527,
+        "meets2000ms": true
+      },
+      {
+        "id": "32-hot-full-361",
+        "api": "API-32",
+        "minMs": 91.254,
+        "medianMs": 95.818,
+        "maxMs": 101.533,
+        "meets2000ms": true
+      },
+      {
+        "id": "42-page1-default",
+        "api": "API-42",
+        "minMs": 78.424,
+        "medianMs": 80.236,
+        "maxMs": 80.665,
+        "meets2000ms": true
+      },
+      {
+        "id": "42-page-deep",
+        "api": "API-42",
+        "minMs": 78.037,
+        "medianMs": 78.997,
+        "maxMs": 80.211,
+        "meets2000ms": true
+      },
+      {
+        "id": "23-page-deep",
+        "api": "API-23",
+        "minMs": 44.646,
+        "medianMs": 46.225,
+        "maxMs": 51.618,
+        "meets2000ms": true
+      },
+      {
+        "id": "42-create-range-status3",
+        "api": "API-42",
+        "minMs": 43.55,
+        "medianMs": 47.608,
+        "maxMs": 50.195,
+        "meets2000ms": true
+      },
+      {
+        "id": "23-page1-default",
+        "api": "API-23",
+        "minMs": 40.741,
+        "medianMs": 43.192,
+        "maxMs": 44.575,
+        "meets2000ms": true
+      },
+      {
+        "id": "23-status3-filtered",
+        "api": "API-23",
+        "minMs": 37.449,
+        "medianMs": 40.617,
+        "maxMs": 40.863,
+        "meets2000ms": true
+      },
+      {
+        "id": "09-sales-month-12",
+        "api": "API-09",
+        "minMs": 26.031,
+        "medianMs": 27.441,
+        "maxMs": 40.175,
+        "meets2000ms": true
+      },
+      {
+        "id": "44-sales-all-day-361",
+        "api": "API-44",
+        "minMs": 28.541,
+        "medianMs": 29.874,
+        "maxMs": 32.901,
+        "meets2000ms": true
+      },
+      {
+        "id": "44-sales-all-month-12",
+        "api": "API-44",
+        "minMs": 28.238,
+        "medianMs": 28.788,
+        "maxMs": 29.714,
+        "meets2000ms": true
+      },
+      {
+        "id": "09-sales-day-361",
+        "api": "API-09",
+        "minMs": 12.148,
+        "medianMs": 28.422,
+        "maxMs": 29.316,
+        "meets2000ms": true
+      },
+      {
+        "id": "07-page-deep",
+        "api": "API-07",
+        "minMs": 25.606,
+        "medianMs": 26.202,
+        "maxMs": 29.2,
+        "meets2000ms": true
+      },
+      {
+        "id": "07-page1-default",
+        "api": "API-07",
+        "minMs": 23.81,
+        "medianMs": 25.942,
+        "maxMs": 29.098,
+        "meets2000ms": true
+      },
+      {
+        "id": "44-sales-merchant-month-12",
+        "api": "API-44",
+        "minMs": 26.474,
+        "medianMs": 28.12,
+        "maxMs": 28.527,
+        "meets2000ms": true
+      },
+      {
+        "id": "07-create-range-status3",
+        "api": "API-07",
+        "minMs": 26.55,
+        "medianMs": 26.819,
+        "maxMs": 28.305,
+        "meets2000ms": true
+      },
+      {
+        "id": "24-customer-detail",
+        "api": "API-24",
+        "minMs": 6.472,
+        "medianMs": 21.831,
+        "maxMs": 28.13,
+        "meets2000ms": true
+      },
+      {
+        "id": "07-status3-filtered",
+        "api": "API-07",
+        "minMs": 22.454,
+        "medianMs": 25.421,
+        "maxMs": 26.541,
+        "meets2000ms": true
+      },
+      {
+        "id": "42-merchant-filtered",
+        "api": "API-42",
+        "minMs": 23.019,
+        "medianMs": 25.025,
+        "maxMs": 26.037,
+        "meets2000ms": true
+      },
+      {
+        "id": "27-merchant-detail",
+        "api": "API-27",
+        "minMs": 21.372,
+        "medianMs": 23.403,
+        "maxMs": 25.814,
+        "meets2000ms": true
+      },
+      {
+        "id": "04-merchant-products",
+        "api": "API-04",
+        "minMs": 21.904,
+        "medianMs": 23.186,
+        "maxMs": 23.851,
+        "meets2000ms": true
+      },
+      {
+        "id": "02-public-products",
+        "api": "API-02",
+        "minMs": 20.662,
+        "medianMs": 21.283,
+        "maxMs": 23.551,
+        "meets2000ms": true
+      },
+      {
+        "id": "43-admin-detail",
+        "api": "API-43",
+        "minMs": 21.261,
+        "medianMs": 22.372,
+        "maxMs": 22.698,
+        "meets2000ms": true
+      },
+      {
+        "id": "16-public-merchants",
+        "api": "API-16",
+        "minMs": 19.748,
+        "medianMs": 20.544,
+        "maxMs": 20.846,
+        "meets2000ms": true
+      }
+    ],
+    "allScenariosMeet2000msEveryRound": true,
+    "maxObservedMs": 147.507,
+    "slowestScenario": "32-hot-recent",
+    "failedScenarios": []
+  }
+}

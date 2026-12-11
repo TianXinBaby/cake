@@ -1,0 +1,2 @@
+﻿query plans captured -> D:\study\cake\reports\phase13_1-evidence\performance\logs\query-plans-raw.txt
+stderr -> D:\study\cake\reports\phase13_1-evidence\performance\logs\query-plans.stderr.log

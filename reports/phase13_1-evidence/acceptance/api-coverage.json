@@ -1,0 +1,1074 @@
+{
+  "runTag": "P1320261211223946",
+  "generatedAt": "2026-12-11T14:42:04.822Z",
+  "baseUrl": "http://127.0.0.1:8080",
+  "apis": [
+    {
+      "apiId": "API-01",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "name": "用户登录",
+      "calls": 30,
+      "successCalls": 20,
+      "statusesSeen": [
+        200,
+        401,
+        403,
+        423
+      ],
+      "codesSeen": [
+        200,
+        40101,
+        40301,
+        42301
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#2",
+        "http:#512"
+      ]
+    },
+    {
+      "apiId": "API-02",
+      "method": "GET",
+      "path": "/api/products",
+      "name": "公开商品分页查询",
+      "calls": 9,
+      "successCalls": 5,
+      "statusesSeen": [
+        200,
+        400,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40404
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#134",
+        "http:#529"
+      ]
+    },
+    {
+      "apiId": "API-03",
+      "method": "POST",
+      "path": "/api/merchant/products",
+      "name": "新增商品",
+      "calls": 44,
+      "successCalls": 35,
+      "statusesSeen": [
+        201,
+        400,
+        403,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40403
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#27",
+        "http:#584"
+      ]
+    },
+    {
+      "apiId": "API-04",
+      "method": "PUT",
+      "path": "/api/merchant/products/{id}",
+      "name": "编辑商品",
+      "calls": 10,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40401,
+        40403
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#144",
+        "http:#585"
+      ]
+    },
+    {
+      "apiId": "API-05",
+      "method": "DELETE",
+      "path": "/api/merchant/products/{id}",
+      "name": "删除无引用商品",
+      "calls": 5,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40401,
+        40910
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#156",
+        "http:#537"
+      ]
+    },
+    {
+      "apiId": "API-06",
+      "method": "POST",
+      "path": "/api/orders",
+      "name": "创建订单",
+      "calls": 82,
+      "successCalls": 50,
+      "statusesSeen": [
+        200,
+        201,
+        400,
+        403,
+        404,
+        409,
+        500
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40401,
+        40902,
+        40903,
+        40907,
+        40915,
+        50001
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#141",
+        "http:#572"
+      ]
+    },
+    {
+      "apiId": "API-07",
+      "method": "GET",
+      "path": "/api/merchant/orders",
+      "name": "商家订单分页查询",
+      "calls": 20,
+      "successCalls": 11,
+      "statusesSeen": [
+        200,
+        400,
+        401,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40102,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#230",
+        "http:#550"
+      ]
+    },
+    {
+      "apiId": "API-08",
+      "method": "PATCH",
+      "path": "/api/merchant/orders/{id}/status",
+      "name": "商家推进订单状态",
+      "calls": 54,
+      "successCalls": 40,
+      "statusesSeen": [
+        200,
+        400,
+        403,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40402,
+        40906
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#278",
+        "http:#583"
+      ]
+    },
+    {
+      "apiId": "API-09",
+      "method": "GET",
+      "path": "/api/merchant/stats/sales",
+      "name": "商家销售额与订单量统计",
+      "calls": 15,
+      "successCalls": 8,
+      "statusesSeen": [
+        200,
+        400,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#282",
+        "http:#549"
+      ]
+    },
+    {
+      "apiId": "API-10",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "name": "顾客注册",
+      "calls": 17,
+      "successCalls": 9,
+      "statusesSeen": [
+        201,
+        400,
+        403,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40901
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#7",
+        "http:#424"
+      ]
+    },
+    {
+      "apiId": "API-11",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "name": "退出登录",
+      "calls": 1,
+      "successCalls": 1,
+      "statusesSeen": [
+        200
+      ],
+      "codesSeen": [
+        200
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#114",
+        "http:#114"
+      ]
+    },
+    {
+      "apiId": "API-12",
+      "method": "GET",
+      "path": "/api/users/me",
+      "name": "读取本人资料",
+      "calls": 15,
+      "successCalls": 3,
+      "statusesSeen": [
+        200,
+        401,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40102,
+        40301
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#85",
+        "http:#511"
+      ]
+    },
+    {
+      "apiId": "API-13",
+      "method": "PATCH",
+      "path": "/api/users/me",
+      "name": "修改本人昵称",
+      "calls": 6,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        400,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#119",
+        "http:#317"
+      ]
+    },
+    {
+      "apiId": "API-14",
+      "method": "PATCH",
+      "path": "/api/users/me/password",
+      "name": "修改本人密码",
+      "calls": 3,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        400,
+        401
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40101
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#124",
+        "http:#126"
+      ]
+    },
+    {
+      "apiId": "API-15",
+      "method": "GET",
+      "path": "/api/products/{id}",
+      "name": "公开商品详情",
+      "calls": 7,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        400,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40401,
+        40404
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#136",
+        "http:#531"
+      ]
+    },
+    {
+      "apiId": "API-16",
+      "method": "GET",
+      "path": "/api/categories",
+      "name": "公开分类查询",
+      "calls": 4,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        400,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40404
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#133",
+        "http:#530"
+      ]
+    },
+    {
+      "apiId": "API-17",
+      "method": "GET",
+      "path": "/api/merchant/products",
+      "name": "后台商品分页查询",
+      "calls": 4,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#440",
+        "http:#461"
+      ]
+    },
+    {
+      "apiId": "API-18",
+      "method": "GET",
+      "path": "/api/merchant/products/{id}",
+      "name": "后台商品详情",
+      "calls": 2,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40401
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#145",
+        "http:#535"
+      ]
+    },
+    {
+      "apiId": "API-19",
+      "method": "GET",
+      "path": "/api/merchant/categories",
+      "name": "后台分类查询",
+      "calls": 5,
+      "successCalls": 3,
+      "statusesSeen": [
+        200,
+        400,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#171",
+        "http:#463"
+      ]
+    },
+    {
+      "apiId": "API-20",
+      "method": "POST",
+      "path": "/api/merchant/categories",
+      "name": "新增分类",
+      "calls": 8,
+      "successCalls": 7,
+      "statusesSeen": [
+        201,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40901
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#23",
+        "http:#165"
+      ]
+    },
+    {
+      "apiId": "API-21",
+      "method": "PUT",
+      "path": "/api/merchant/categories/{id}",
+      "name": "编辑分类",
+      "calls": 3,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40403,
+        40901
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#162",
+        "http:#540"
+      ]
+    },
+    {
+      "apiId": "API-22",
+      "method": "DELETE",
+      "path": "/api/merchant/categories/{id}",
+      "name": "删除空分类",
+      "calls": 4,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40403,
+        40909
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#153",
+        "http:#541"
+      ]
+    },
+    {
+      "apiId": "API-23",
+      "method": "GET",
+      "path": "/api/orders",
+      "name": "本人订单分页查询",
+      "calls": 6,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#225",
+        "http:#465"
+      ]
+    },
+    {
+      "apiId": "API-24",
+      "method": "GET",
+      "path": "/api/orders/{id}",
+      "name": "本人订单详情",
+      "calls": 9,
+      "successCalls": 7,
+      "statusesSeen": [
+        200,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40402
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#189",
+        "http:#492"
+      ]
+    },
+    {
+      "apiId": "API-25",
+      "method": "POST",
+      "path": "/api/orders/{id}/payment",
+      "name": "本人订单模拟支付",
+      "calls": 36,
+      "successCalls": 25,
+      "statusesSeen": [
+        200,
+        400,
+        401,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40102,
+        40402,
+        40904,
+        40906,
+        40908,
+        40914,
+        40915
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#222",
+        "http:#573"
+      ]
+    },
+    {
+      "apiId": "API-26",
+      "method": "POST",
+      "path": "/api/orders/{id}/cancel",
+      "name": "顾客取消本人待付款订单",
+      "calls": 11,
+      "successCalls": 5,
+      "statusesSeen": [
+        200,
+        400,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40402,
+        40905,
+        40906
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#256",
+        "http:#484"
+      ]
+    },
+    {
+      "apiId": "API-27",
+      "method": "GET",
+      "path": "/api/merchant/orders/{id}",
+      "name": "后台订单详情",
+      "calls": 4,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        400,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40402
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#231",
+        "http:#544"
+      ]
+    },
+    {
+      "apiId": "API-28",
+      "method": "POST",
+      "path": "/api/merchant/orders/{id}/cancel",
+      "name": "商家取消/拒单",
+      "calls": 14,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403,
+        404,
+        409,
+        500
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40402,
+        40905,
+        40906,
+        50001
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#265",
+        "http:#582"
+      ]
+    },
+    {
+      "apiId": "API-29",
+      "method": "PATCH",
+      "path": "/api/merchant/products/{id}/stock",
+      "name": "商家调整库存",
+      "calls": 12,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        400,
+        403,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40401,
+        40911
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#174",
+        "http:#586"
+      ]
+    },
+    {
+      "apiId": "API-30",
+      "method": "PATCH",
+      "path": "/api/merchant/products/{id}/status",
+      "name": "商家商品上下架",
+      "calls": 34,
+      "successCalls": 32,
+      "statusesSeen": [
+        200,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40401,
+        40913
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#28",
+        "http:#539"
+      ]
+    },
+    {
+      "apiId": "API-31",
+      "method": "PATCH",
+      "path": "/api/merchant/categories/{id}/status",
+      "name": "商家启停分类",
+      "calls": 5,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        403,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40403,
+        40909
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#164",
+        "http:#587"
+      ]
+    },
+    {
+      "apiId": "API-32",
+      "method": "GET",
+      "path": "/api/merchant/stats/hot-products",
+      "name": "商家热销排行",
+      "calls": 4,
+      "successCalls": 4,
+      "statusesSeen": [
+        200
+      ],
+      "codesSeen": [
+        200
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#357",
+        "http:#394"
+      ]
+    },
+    {
+      "apiId": "API-33",
+      "method": "GET",
+      "path": "/api/merchants",
+      "name": "公开商家分页查询",
+      "calls": 11,
+      "successCalls": 10,
+      "statusesSeen": [
+        200,
+        400
+      ],
+      "codesSeen": [
+        200,
+        40001
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#1",
+        "http:#527"
+      ]
+    },
+    {
+      "apiId": "API-34",
+      "method": "GET",
+      "path": "/api/merchants/{id}",
+      "name": "公开商家详情",
+      "calls": 10,
+      "successCalls": 6,
+      "statusesSeen": [
+        200,
+        400,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40404
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#82",
+        "http:#534"
+      ]
+    },
+    {
+      "apiId": "API-35",
+      "method": "GET",
+      "path": "/api/admin/merchants",
+      "name": "平台商家分页查询",
+      "calls": 6,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        400,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#414",
+        "http:#502"
+      ]
+    },
+    {
+      "apiId": "API-36",
+      "method": "POST",
+      "path": "/api/admin/merchants",
+      "name": "平台创建商家账号与店铺",
+      "calls": 9,
+      "successCalls": 3,
+      "statusesSeen": [
+        201,
+        400,
+        403,
+        409,
+        500
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40901,
+        50001
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#3",
+        "http:#501"
+      ]
+    },
+    {
+      "apiId": "API-37",
+      "method": "PUT",
+      "path": "/api/admin/merchants/{id}",
+      "name": "平台编辑店铺信息",
+      "calls": 6,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40404
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#316",
+        "http:#495"
+      ]
+    },
+    {
+      "apiId": "API-38",
+      "method": "PATCH",
+      "path": "/api/admin/merchants/{id}/status",
+      "name": "平台启停店铺",
+      "calls": 6,
+      "successCalls": 5,
+      "statusesSeen": [
+        200,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#496",
+        "http:#571"
+      ]
+    },
+    {
+      "apiId": "API-39",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "name": "平台用户分页查询",
+      "calls": 11,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        400,
+        401,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40102,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#106",
+        "http:#518"
+      ]
+    },
+    {
+      "apiId": "API-40",
+      "method": "PATCH",
+      "path": "/api/admin/users/{id}/status",
+      "name": "平台启停用户账号",
+      "calls": 8,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40405
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#100",
+        "http:#517"
+      ]
+    },
+    {
+      "apiId": "API-41",
+      "method": "POST",
+      "path": "/api/merchant/orders/{id}/accept",
+      "name": "商家接单",
+      "calls": 21,
+      "successCalls": 16,
+      "statusesSeen": [
+        200,
+        403,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40402,
+        40906
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#277",
+        "http:#581"
+      ]
+    },
+    {
+      "apiId": "API-42",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "name": "平台订单分页只读查询",
+      "calls": 9,
+      "successCalls": 8,
+      "statusesSeen": [
+        200,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#234",
+        "http:#579"
+      ]
+    },
+    {
+      "apiId": "API-43",
+      "method": "GET",
+      "path": "/api/admin/orders/{id}",
+      "name": "平台订单详情只读查询",
+      "calls": 4,
+      "successCalls": 3,
+      "statusesSeen": [
+        200,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40402
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#237",
+        "http:#580"
+      ]
+    },
+    {
+      "apiId": "API-44",
+      "method": "GET",
+      "path": "/api/admin/stats/sales",
+      "name": "平台销售额与订单量统计",
+      "calls": 5,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#355",
+        "http:#592"
+      ]
+    },
+    {
+      "apiId": "API-45",
+      "method": "GET",
+      "path": "/api/admin/stats/hot-products",
+      "name": "平台商品热销排行",
+      "calls": 3,
+      "successCalls": 3,
+      "statusesSeen": [
+        200
+      ],
+      "codesSeen": [
+        200
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#395",
+        "http:#593"
+      ]
+    }
+  ],
+  "unmappedCalls": [
+    {
+      "apiId": "UNMAPPED",
+      "method": "POST",
+      "path": "/api/admin/orders/2/accept",
+      "routePath": null,
+      "status": 404,
+      "ref": "http:#588"
+    }
+  ]
+}

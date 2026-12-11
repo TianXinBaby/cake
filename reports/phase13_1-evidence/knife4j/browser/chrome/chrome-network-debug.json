@@ -1,0 +1,1311 @@
+{
+  "browser": "chrome",
+  "note": "页面 UI 调试请求的 CDP Network 记录（响应正文以长度/哈希/脱敏片段记录，Authorization/JWT 不落盘）",
+  "sessions": [
+    {
+      "apiId": "API-01",
+      "request": {
+        "requestId": "11896.68",
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/auth/login",
+        "pathname": "/api/auth/login",
+        "documentURL": "http://127.0.0.1:8080/doc.html",
+        "initiatorType": "script",
+        "hasAuthorizationHeader": false,
+        "postDataLength": 63,
+        "postDataSha256": "1ed2787157dd361eb213f72853a6bfff7530c25a0f4a2b3348c30243468a7c60",
+        "fromPage": true,
+        "status": 200,
+        "mimeType": "application/json"
+      },
+      "dom": {
+        "statusText": "显示说明响应码:200耗时:66ms大小:450 B",
+        "statusCode": 200,
+        "responseTextLength": 1092,
+        "responseTextSnippet": "{\n  \"code\": 200,\n  \"msg\": \"success\",\n  \"data\": {\n    \"token\": \"***REDACTED***\",\n    \"tokenType\": \"Bearer\",\n    \"expiresAt\": \"2026-12-12T00:45:50.000+08:00\",\n    \"user\": {\n      \"id\": \"2\",\n      \"username\": \"138****0000\",\n      \"nickname\": \"平台管理员\",\n      \"phone\": \"138****0000\",\n      \"role\": \"ADMIN\",\n      \"status\": 1,\n      \"createTime\": \"2026-12-11T22:15:56.506+08:00\"\n    }\n  }\n}\n{\n  \"code\": 200,\n  \"msg\": \"success\",\n  \"data\": {\n    \"token\": \"***REDACTED***\",\n    \"tokenType\": \"Bearer\",\n    \"expiresAt\": \"2026-12-12T00:45:50.000+08:00\",\n    \"user\": {\n      \"id\": \"2\",\n      \"username\": \"138****0000\",\n      \"nickname\": \"平台管理员\",\n      \"phone\": \"138****0000\",\n      \"role\": \"ADMIN\",\n      \"status\": 1,\n      \"createTime\": \"2026-12-11T22:15:56.506+08:00\"\n    }\n  }\n}",
+        "urlValue": "/api/auth/login",
+        "tables": []
+      },
+      "cdp": {
+        "status": 200,
+        "mimeType": "application/json",
+        "responseBodyLength": 450,
+        "responseBodySha256": "076b9d20f05486fcfb0cb151e0b2d810f078c42228f510075d31034906b32398",
+        "businessCode": 200
+      },
+      "redactedResponse": "{\"code\":200,\"msg\":\"success\",\"data\":{\"token\":\"***REDACTED***\",\"tokenType\":\"Bearer\",\"expiresAt\":\"2026-12-12T00:45:50.000+08:00\",\"user\":{\"id\":\"2\",\"username\":\"138****0000\",\"nickname\":\"平台管理员\",\"phone\":\"138****0000\",\"role\":\"ADMIN\",\"status\":1,\"createTime\":\"2026-12-11T22:15:56.506+08:00\"}}}",
+      "screenshot": "browser/chrome/05-api-01-login-response-200.png",
+      "label": "页面 UI 在线执行登录接口",
+      "expectStatus": 200,
+      "expectBusinessCode": 200
+    },
+    {
+      "apiId": "API-42",
+      "request": {
+        "requestId": "11896.73",
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/admin/orders",
+        "pathname": "/api/admin/orders",
+        "documentURL": "http://127.0.0.1:8080/doc.html",
+        "initiatorType": "script",
+        "hasAuthorizationHeader": true,
+        "postDataLength": 0,
+        "postDataSha256": null,
+        "fromPage": true,
+        "status": 200,
+        "mimeType": "application/json"
+      },
+      "dom": {
+        "statusText": "显示说明响应码:200耗时:19ms大小:79 B",
+        "statusCode": 200,
+        "responseTextLength": 239,
+        "responseTextSnippet": "{\n  \"code\": 200,\n  \"msg\": \"success\",\n  \"data\": {\n    \"records\": [],\n    \"total\": 0,\n    \"page\": 1,\n    \"size\": 10\n  }\n}\n{\n  \"code\": 200,\n  \"msg\": \"success\",\n  \"data\": {\n    \"records\": [],\n    \"total\": 0,\n    \"page\": 1,\n    \"size\": 10\n  }\n}",
+        "urlValue": "/api/admin/orders",
+        "tables": [
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "Authorization",
+                  "placeholder": "请求头名称"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "Bearer eyJ***REDACTED***",
+                  "placeholder": "请求头内容"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "page",
+                  "placeholder": "页码：正整数，默认 1"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "1",
+                  "placeholder": "页码：正整数，默认 1"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "size",
+                  "placeholder": "每页条数：1-100 的整数，默认 10"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "10",
+                  "placeholder": "每页条数：1-100 的整数，默认 10"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "orderNo",
+                  "placeholder": "订单号：最长 32 个字符，可省略"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "a1b2c3",
+                  "placeholder": "订单号：最长 32 个字符，可省略"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "status",
+                  "placeholder": "订单状态：0 待付款、7 待接单、1 待制作、5 制作中、2 配送中、6 待自提、3 已完成、4 已取消,可用值:0,1,2,3,4,5,6,7"
+                }
+              ]
+            },
+            {
+              "text": "3",
+              "inputs": []
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "orderType",
+                  "placeholder": "履约方式：1 配送，2 自提,可用值:1,2"
+                }
+              ]
+            },
+            {
+              "text": "1",
+              "inputs": []
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "startTime",
+                  "placeholder": "开始时间：带时区的 ISO 8601，须与 endTime 成对提供"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "2026-12-01T00:00:00+08:00",
+                  "placeholder": "开始时间：带时区的 ISO 8601，须与 endTime 成对提供"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "endTime",
+                  "placeholder": "结束时间：带时区的 ISO 8601，须晚于 startTime 且跨度不超过 366 天"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "2026-12-31T23:59:59+08:00",
+                  "placeholder": "结束时间：带时区的 ISO 8601，须晚于 startTime 且跨度不超过 366 天"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "merchantId",
+                  "placeholder": "商家 ID：十进制字符串，可省略"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "1",
+                  "placeholder": "商家 ID：十进制字符串，可省略"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "userId",
+                  "placeholder": "顾客用户 ID：十进制字符串，可省略"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "1",
+                  "placeholder": "顾客用户 ID：十进制字符串，可省略"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ]
+        ]
+      },
+      "cdp": {
+        "status": 200,
+        "mimeType": "application/json",
+        "responseBodyLength": 79,
+        "responseBodySha256": "a89d76965a338ce7670f4c2c4c2bea30b6b6ae2c84eb2c4ca55bfacafbdf2b4c",
+        "businessCode": 200
+      },
+      "redactedResponse": "{\"code\":200,\"msg\":\"success\",\"data\":{\"records\":[],\"total\":0,\"page\":1,\"size\":10}}",
+      "screenshot": "browser/chrome/07-admin-admin-orders-200.png",
+      "label": "ADMIN 页面调试 GET /api/admin/orders",
+      "expectStatus": 200,
+      "expectBusinessCode": 200,
+      "debugHeaderTable": {
+        "rows": 10,
+        "hasBearer": false
+      },
+      "authHeaderPresent": true
+    },
+    {
+      "apiId": "API-12",
+      "request": {
+        "requestId": "11896.78",
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/users/me",
+        "pathname": "/api/users/me",
+        "documentURL": "http://127.0.0.1:8080/doc.html",
+        "initiatorType": "script",
+        "hasAuthorizationHeader": false,
+        "postDataLength": 0,
+        "postDataSha256": null,
+        "fromPage": true,
+        "status": 401,
+        "mimeType": "application/json"
+      },
+      "dom": {
+        "statusText": "显示说明响应码:401耗时:17ms大小:68 B",
+        "statusCode": 401,
+        "responseTextLength": 119,
+        "responseTextSnippet": "{\n  \"code\": 40102,\n  \"msg\": \"登录已失效，请重新登录\",\n  \"data\": null\n}\n{\n  \"code\": 40102,\n  \"msg\": \"登录已失效，请重新登录\",\n  \"data\": null\n}",
+        "urlValue": "/api/users/me",
+        "tables": []
+      },
+      "cdp": {
+        "status": 401,
+        "mimeType": "application/json",
+        "responseBodyLength": 68,
+        "responseBodySha256": "1d992e69023e90e7488a6bfb25f2d74b754cd3eeeab4d97614b7cb6fbc1f5467",
+        "businessCode": 40102
+      },
+      "redactedResponse": "{\"code\":40102,\"msg\":\"登录已失效，请重新登录\",\"data\":null}",
+      "screenshot": "browser/chrome/08-anon-users-me-401.png",
+      "label": "匿名页面调试 GET /api/users/me",
+      "expectStatus": 401,
+      "expectBusinessCode": 40102,
+      "debugHeaderTable": {
+        "rows": 0,
+        "hasBearer": false
+      },
+      "authHeaderPresent": false
+    },
+    {
+      "apiId": "API-07",
+      "request": {
+        "requestId": "11896.83",
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/merchant/orders",
+        "pathname": "/api/merchant/orders",
+        "documentURL": "http://127.0.0.1:8080/doc.html",
+        "initiatorType": "script",
+        "hasAuthorizationHeader": true,
+        "postDataLength": 0,
+        "postDataSha256": null,
+        "fromPage": true,
+        "status": 200,
+        "mimeType": "application/json"
+      },
+      "dom": {
+        "statusText": "显示说明响应码:200耗时:22ms大小:79 B",
+        "statusCode": 200,
+        "responseTextLength": 239,
+        "responseTextSnippet": "{\n  \"code\": 200,\n  \"msg\": \"success\",\n  \"data\": {\n    \"records\": [],\n    \"total\": 0,\n    \"page\": 1,\n    \"size\": 10\n  }\n}\n{\n  \"code\": 200,\n  \"msg\": \"success\",\n  \"data\": {\n    \"records\": [],\n    \"total\": 0,\n    \"page\": 1,\n    \"size\": 10\n  }\n}",
+        "urlValue": "/api/merchant/orders",
+        "tables": [
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "Authorization",
+                  "placeholder": "请求头名称"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "Bearer eyJ***REDACTED***",
+                  "placeholder": "请求头内容"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "page",
+                  "placeholder": "页码：正整数，默认 1"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "1",
+                  "placeholder": "页码：正整数，默认 1"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "size",
+                  "placeholder": "每页条数：1-100 的整数，默认 10"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "10",
+                  "placeholder": "每页条数：1-100 的整数，默认 10"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "orderNo",
+                  "placeholder": "订单号：最长 32 个字符，可省略"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "a1b2c3",
+                  "placeholder": "订单号：最长 32 个字符，可省略"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "status",
+                  "placeholder": "订单状态：0 待付款、7 待接单、1 待制作、5 制作中、2 配送中、6 待自提、3 已完成、4 已取消,可用值:0,1,2,3,4,5,6,7"
+                }
+              ]
+            },
+            {
+              "text": "7",
+              "inputs": []
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "orderType",
+                  "placeholder": "履约方式：1 配送，2 自提,可用值:1,2"
+                }
+              ]
+            },
+            {
+              "text": "1",
+              "inputs": []
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "startTime",
+                  "placeholder": "开始时间：带时区的 ISO 8601，须与 endTime 成对提供"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "2026-12-01T00:00:00+08:00",
+                  "placeholder": "开始时间：带时区的 ISO 8601，须与 endTime 成对提供"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "endTime",
+                  "placeholder": "结束时间：带时区的 ISO 8601，须晚于 startTime 且跨度不超过 366 天"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "2026-12-31T23:59:59+08:00",
+                  "placeholder": "结束时间：带时区的 ISO 8601，须晚于 startTime 且跨度不超过 366 天"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "userId",
+                  "placeholder": "顾客用户 ID：十进制字符串，可省略"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "1",
+                  "placeholder": "顾客用户 ID：十进制字符串，可省略"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ]
+        ]
+      },
+      "cdp": {
+        "status": 200,
+        "mimeType": "application/json",
+        "responseBodyLength": 79,
+        "responseBodySha256": "a89d76965a338ce7670f4c2c4c2bea30b6b6ae2c84eb2c4ca55bfacafbdf2b4c",
+        "businessCode": 200
+      },
+      "redactedResponse": "{\"code\":200,\"msg\":\"success\",\"data\":{\"records\":[],\"total\":0,\"page\":1,\"size\":10}}",
+      "screenshot": "browser/chrome/09-merchant-merchant-orders-200.png",
+      "label": "MERCHANT 页面调试 GET /api/merchant/orders",
+      "expectStatus": 200,
+      "expectBusinessCode": 200,
+      "debugHeaderTable": {
+        "rows": 9,
+        "hasBearer": false
+      },
+      "authHeaderPresent": true
+    },
+    {
+      "apiId": "API-23",
+      "request": {
+        "requestId": "11896.88",
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/orders",
+        "pathname": "/api/orders",
+        "documentURL": "http://127.0.0.1:8080/doc.html",
+        "initiatorType": "script",
+        "hasAuthorizationHeader": true,
+        "postDataLength": 0,
+        "postDataSha256": null,
+        "fromPage": true,
+        "status": 200,
+        "mimeType": "application/json"
+      },
+      "dom": {
+        "statusText": "显示说明响应码:200耗时:20ms大小:79 B",
+        "statusCode": 200,
+        "responseTextLength": 239,
+        "responseTextSnippet": "{\n  \"code\": 200,\n  \"msg\": \"success\",\n  \"data\": {\n    \"records\": [],\n    \"total\": 0,\n    \"page\": 1,\n    \"size\": 10\n  }\n}\n{\n  \"code\": 200,\n  \"msg\": \"success\",\n  \"data\": {\n    \"records\": [],\n    \"total\": 0,\n    \"page\": 1,\n    \"size\": 10\n  }\n}",
+        "urlValue": "/api/orders",
+        "tables": [
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "Authorization",
+                  "placeholder": "请求头名称"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "Bearer eyJ***REDACTED***",
+                  "placeholder": "请求头内容"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "page",
+                  "placeholder": "页码：正整数，默认 1"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "1",
+                  "placeholder": "页码：正整数，默认 1"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "size",
+                  "placeholder": "每页条数：1-100 的整数，默认 10"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "10",
+                  "placeholder": "每页条数：1-100 的整数，默认 10"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "orderNo",
+                  "placeholder": "订单号：最长 32 个字符，可省略"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "a1b2c3",
+                  "placeholder": "订单号：最长 32 个字符，可省略"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "status",
+                  "placeholder": "订单状态：0 待付款、7 待接单、1 待制作、5 制作中、2 配送中、6 待自提、3 已完成、4 已取消,可用值:0,1,2,3,4,5,6,7"
+                }
+              ]
+            },
+            {
+              "text": "0",
+              "inputs": []
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "orderType",
+                  "placeholder": "履约方式：1 配送，2 自提,可用值:1,2"
+                }
+              ]
+            },
+            {
+              "text": "1",
+              "inputs": []
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "startTime",
+                  "placeholder": "开始时间：带时区的 ISO 8601，须与 endTime 成对提供"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "2026-12-01T00:00:00+08:00",
+                  "placeholder": "开始时间：带时区的 ISO 8601，须与 endTime 成对提供"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "endTime",
+                  "placeholder": "结束时间：带时区的 ISO 8601，须晚于 startTime 且跨度不超过 366 天"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "2026-12-31T23:59:59+08:00",
+                  "placeholder": "结束时间：带时区的 ISO 8601，须晚于 startTime 且跨度不超过 366 天"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ]
+        ]
+      },
+      "cdp": {
+        "status": 200,
+        "mimeType": "application/json",
+        "responseBodyLength": 79,
+        "responseBodySha256": "a89d76965a338ce7670f4c2c4c2bea30b6b6ae2c84eb2c4ca55bfacafbdf2b4c",
+        "businessCode": 200
+      },
+      "redactedResponse": "{\"code\":200,\"msg\":\"success\",\"data\":{\"records\":[],\"total\":0,\"page\":1,\"size\":10}}",
+      "screenshot": "browser/chrome/10-customer-orders-200.png",
+      "label": "CUSTOMER 页面调试 GET /api/orders",
+      "expectStatus": 200,
+      "expectBusinessCode": 200,
+      "debugHeaderTable": {
+        "rows": 8,
+        "hasBearer": false
+      },
+      "authHeaderPresent": true
+    },
+    {
+      "apiId": "API-17",
+      "request": {
+        "requestId": "11896.93",
+        "method": "GET",
+        "url": "http://127.0.0.1:8080/api/merchant/products",
+        "pathname": "/api/merchant/products",
+        "documentURL": "http://127.0.0.1:8080/doc.html",
+        "initiatorType": "script",
+        "hasAuthorizationHeader": true,
+        "postDataLength": 0,
+        "postDataSha256": null,
+        "fromPage": true,
+        "status": 403,
+        "mimeType": "application/json"
+      },
+      "dom": {
+        "statusText": "显示说明响应码:403耗时:23ms大小:56 B",
+        "statusCode": 403,
+        "responseTextLength": 111,
+        "responseTextSnippet": "{\n  \"code\": 40302,\n  \"msg\": \"无权执行此操作\",\n  \"data\": null\n}\n{\n  \"code\": 40302,\n  \"msg\": \"无权执行此操作\",\n  \"data\": null\n}",
+        "urlValue": "/api/merchant/products",
+        "tables": [
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "Authorization",
+                  "placeholder": "请求头名称"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "Bearer eyJ***REDACTED***",
+                  "placeholder": "请求头内容"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "page",
+                  "placeholder": "页码：正整数，默认 1"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "1",
+                  "placeholder": "页码：正整数，默认 1"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "size",
+                  "placeholder": "每页条数：1-100 的整数，默认 10"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "10",
+                  "placeholder": "每页条数：1-100 的整数，默认 10"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "categoryId",
+                  "placeholder": "分类 ID：十进制字符串，可省略"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "1",
+                  "placeholder": "分类 ID：十进制字符串，可省略"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "keyword",
+                  "placeholder": "商品名称关键字：最长 60 个字符，可省略"
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "蛋糕",
+                  "placeholder": "商品名称关键字：最长 60 个字符，可省略"
+                }
+              ]
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ],
+          [
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "",
+                  "placeholder": ""
+                }
+              ]
+            },
+            {
+              "text": "",
+              "inputs": [
+                {
+                  "value": "status",
+                  "placeholder": "状态：0 下架，1 上架，可省略,可用值:0,1"
+                }
+              ]
+            },
+            {
+              "text": "1",
+              "inputs": []
+            },
+            {
+              "text": "删除",
+              "inputs": []
+            }
+          ]
+        ]
+      },
+      "cdp": {
+        "status": 403,
+        "mimeType": "application/json",
+        "responseBodyLength": 56,
+        "responseBodySha256": "53fbfc4704d750c941afea1d61ffb0bec169d640c8f449b526118d76347b654c",
+        "businessCode": 40302
+      },
+      "redactedResponse": "{\"code\":40302,\"msg\":\"无权执行此操作\",\"data\":null}",
+      "screenshot": "browser/chrome/11-customer-merchant-products-403.png",
+      "label": "CUSTOMER 页面调试 GET /api/merchant/products（越权）",
+      "expectStatus": 403,
+      "expectBusinessCode": 40302,
+      "debugHeaderTable": {
+        "rows": 6,
+        "hasBearer": false
+      },
+      "authHeaderPresent": true
+    }
+  ]
+}

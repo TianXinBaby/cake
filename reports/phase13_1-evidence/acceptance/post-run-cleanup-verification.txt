@@ -1,0 +1,74 @@
+# Phase 13.1 acceptance 正式执行 — 清理与六表核对记录
+
+- 记录人：acceptance-runner（task-3）
+- 运行标识：`P1320261211223946`
+- 正式执行：2026-12-11 22:39:46 ～ 22:42:04（Asia/Shanghai，脚本耗时 138,553ms）
+- 环境（执行前二次核对，Lead 确认最终 JAR 后）：
+  - 后端 PID `24668`，`java.exe -jar D:\study\cake\backend\target\cake-order-platform-0.0.1-SNAPSHOT.jar`
+  - 最终 JAR：41,085,067 字节，构建时间 2026-12-11 22:38:43，SHA-256 `99B0211C25AEA54929AF8F689E6A8AECE04BCED13F83FB4B780FC2E91CEA349A`
+  - 隔离库 `127.0.0.1:3319/cake_order_system_phase13_1_test`；Vite `127.0.0.1:5173`
+- 执行后核对：PID 仍为 `24668`、JAR SHA-256 未变（未发生重启/替换）；8080/5173/3319 均在监听；未连接 3306。
+
+## 1. 执行前六表行数（2026-12-11 22:39:39，正式执行前实查）
+
+| 表 | 行数 |
+| --- | --- |
+| sys_user | 2 |
+| cake_merchant | 1 |
+| cake_category | 4 |
+| cake_product | 8 |
+| cake_order | 0 |
+| cake_order_item | 0 |
+
+与脚本内置种子基线 `2/1/4/8/0/0` 完全一致（另见 `pre-run-baseline.txt`）。
+
+## 2. 脚本 CLEANUP 结果（cleanup-report.json，结束于 22:42:04）
+
+脚本按记录 ID 精确删除（严格 FK 倒序），全部删除完成且残留检查为 0：
+
+| 目标 | 尝试删除 | 残留 |
+| --- | --- | --- |
+| cake_order_item + cake_order | 48 笔订单（明细先删） | 0 / 0 |
+| cake_product | 33 | 0 |
+| cake_category | 6 | 0 |
+| cake_merchant | 3 | 0 |
+| sys_user | 12 | 0 |
+
+- 残留检查（脚本自算）：`{"ourUsers":0,"ourMerchants":0,"ourProducts":0,"ourOrders":0}`。
+- 本轮夹具账本（fixtures.json）：用户 12、商家 3、分类 6、商品 35、订单 41（cleanup 扫描到 48 笔归属本轮商家/用户的订单，包含 TC 中途创建但未计入 fx.orders 的订单）、requestId 75。
+- 脚本 `endCounts`（清理后）：`users=3, merchants=1, categories=4, products=8, orders=0, items=0`，`diff.users=+1`。
+- 该 `+1` **不是本轮脚本残留**：脚本同时刻只读登记显示功能库无 1393/1394/1395 段用户；复核发现为**并发任务的活动夹具**——`sys_user` 中 `13960009749 / CUSTOMER`（knife4j 任务脚本头声明使用 `1396000xxxx` 段真实注册 CUSTOMER 夹具），在脚本运行期间被创建；本脚本未删除他人数据。
+- 脚本末尾的 `cleanup-report.notes` 记录了一条“清理失败：Lead 探针用户不得被清理删除：期望 [5,13910000001]，实际 null”。经核对这是**脚本内历史 Lead 探针保护逻辑在本轮全新种子库上的误报**（详见 summary.md §7），不影响上述删除动作与残留为 0 的结论；脚本仍写出全部证据且进程退出码 0（退出码只取决于 TC FAIL 数）。
+
+## 3. 执行后六表快照（2026-12-11 22:43:15，并发任务仍在运行）
+
+| 表 | 行数 | 说明 |
+| --- | --- | --- |
+| sys_user | 3 | 种子 2 + 并发任务活动夹具 `13960009749/CUSTOMER`（id=20，create_time=22:42:56）；非本轮脚本残留 |
+| cake_merchant | 1 | 种子「奶油星球」，与基线一致 |
+| cake_category | 4 | 种子基线 |
+| cake_product | 8 | 种子基线（状态未被本轮修改） |
+| cake_order | 0 | 基线 |
+| cake_order_item | 0 | 基线 |
+
+补充实查：`sys_user` 中 id>2 仅 `20/13960009749/CUSTOMER`；id 3～19 无残留（本轮 12 个用户夹具已全部删除）；`SHOW TRIGGERS` 为空；临时校验库 `cake_order_system_phase13_verify%` 已不存在；订单/明细均为 0。
+
+## 4. 并发夹具由其所属任务清理后的终态复核（2026-12-11 22:47:37）
+
+再次实查功能库（未做任何人工修改，仅 SELECT）：
+
+| 表 | 行数 | 与种子基线 |
+| --- | --- | --- |
+| sys_user | **2** | 一致 |
+| cake_merchant | 1 | 一致 |
+| cake_category | 4 | 一致 |
+| cake_product | 8 | 一致 |
+| cake_order | 0 | 一致 |
+| cake_order_item | 0 | 一致 |
+
+`SELECT id,username,role,create_time FROM sys_user WHERE id>2` 返回空：并发任务（knife4j）的 `13960009749` 活动夹具已由其所属任务按自己的 ID 清理完毕，功能库六表恢复为 **2/1/4/8/0/0**，与本轮执行前种子基线完全一致。
+
+## 5. 结论
+
+- 本轮脚本夹具已全部按记录 ID 清理，残留为 0；未执行任何手工删数据操作，未触碰/未删除他人数据。
+- 并发任务活动夹具在运行期间造成过 `sys_user` 临时 +1（详见 §3），该夹具由其所属任务自行清理；22:47:37 终态复核功能库六表已恢复 **2/1/4/8/0/0**，与执行前基线一致。

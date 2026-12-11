@@ -1,0 +1,218 @@
+{
+  "batch": "P13B1",
+  "generatedAt": "2026-12-11T14:40:09.309Z",
+  "generatedAtShanghai": "2026-12-11 22:40:09.309",
+  "targetDatabase": "cake_order_system_phase13_1_perf",
+  "mysqlEndpoint": "127.0.0.1:3319",
+  "generator": "scripts/generate-perf-data.mjs",
+  "design": {
+    "orders": 10000,
+    "orderBatchSize": 500,
+    "dateRangeShanghai": {
+      "firstCreateDay": "2025-12-15",
+      "lastCreateDay": "2026-12-10",
+      "maxCompleteTime": "2026-12-10 23:59:59.999",
+      "spanDays": 361
+    },
+    "statusPolicy": "i%20: 0..11→3完成; 12..13→0待付款; 14..15→4已取消; 16→7待接单; 17→5制作中; 18→1已接单; 19→i%40==19→2配送中(仅配送), 否则→6待自提(仅自提)",
+    "typePolicy": "i%3==0→2自提 否则→1配送；状态2/6按状态强制",
+    "customerPolicy": "i%10: 0..4→顾客1; 5..7→顾客2; 8..9→顾客3",
+    "merchantPolicy": "i%5: 0..2→商家A(6000); 3..4→商家B(4000)",
+    "itemsPolicy": "每单 1+(i%4) 条不同商品，数量 1..3，金额整数分精确计算",
+    "status0TimePolicy": "待付款订单创建时间取生成时刻前 30 秒~20 分钟，避免与 30 分钟支付截止口径冲突"
+  },
+  "idRanges": {
+    "sys_user": {
+      "start": "910000001",
+      "end": "910000006",
+      "count": 6
+    },
+    "cake_merchant": {
+      "start": "920000001",
+      "end": "920000002",
+      "count": 2
+    },
+    "cake_category": {
+      "start": "930000001",
+      "end": "930000008",
+      "count": 8
+    },
+    "cake_product": {
+      "start": "940000001",
+      "end": "940000032",
+      "count": 32
+    },
+    "cake_order": {
+      "start": "950000001",
+      "end": "950010000",
+      "count": 10000
+    },
+    "cake_order_item": {
+      "start": "960000001",
+      "end": "960025000",
+      "count": 25000
+    }
+  },
+  "accounts": {
+    "admin": {
+      "userId": "910000001",
+      "phone": "13950000001",
+      "role": "ADMIN",
+      "passwordHashPolicy": "任务提供的 ADMIN BCrypt 散列"
+    },
+    "merchantA": {
+      "userId": "910000002",
+      "phone": "13950000002",
+      "role": "MERCHANT",
+      "merchantId": "920000001"
+    },
+    "merchantB": {
+      "userId": "910000003",
+      "phone": "13950000003",
+      "role": "MERCHANT",
+      "merchantId": "920000002"
+    },
+    "customer1": {
+      "userId": "910000004",
+      "phone": "13950000004",
+      "role": "CUSTOMER"
+    },
+    "customer2": {
+      "userId": "910000005",
+      "phone": "13950000005",
+      "role": "CUSTOMER"
+    },
+    "customer3": {
+      "userId": "910000006",
+      "phone": "13950000006",
+      "role": "CUSTOMER"
+    }
+  },
+  "expectedTableCounts": {
+    "sys_user": 6,
+    "cake_merchant": 2,
+    "cake_category": 8,
+    "cake_product": 32,
+    "cake_order": 10000,
+    "cake_order_item": 25000
+  },
+  "expectedDistribution": {
+    "byStatus": {
+      "0": 1000,
+      "1": 500,
+      "2": 250,
+      "3": 6000,
+      "4": 1000,
+      "5": 500,
+      "6": 250,
+      "7": 500
+    },
+    "byOrderType": {
+      "1": 6585,
+      "2": 3415
+    },
+    "byMerchant": {
+      "a": 6000,
+      "b": 4000
+    },
+    "byCustomer": {
+      "customer1": 5000,
+      "customer2": 3000,
+      "customer3": 2000
+    }
+  },
+  "boundaryCompletionOrders": [
+    {
+      "orderId": "950000001",
+      "orderNo": "P13B1000000",
+      "merchantId": "920000001",
+      "createTime": "2025-12-31 22:00:00.000",
+      "completeTime": "2026-01-01 00:00:00.000",
+      "note": "日/月统计半开区间边界样本"
+    },
+    {
+      "orderId": "950000002",
+      "orderNo": "P13B1000001",
+      "merchantId": "920000001",
+      "createTime": "2025-12-31 22:00:00.001",
+      "completeTime": "2026-01-01 00:00:00.001",
+      "note": "日/月统计半开区间边界样本"
+    },
+    {
+      "orderId": "950000003",
+      "orderNo": "P13B1000002",
+      "merchantId": "920000001",
+      "createTime": "2026-01-31 21:59:59.999",
+      "completeTime": "2026-01-31 23:59:59.999",
+      "note": "日/月统计半开区间边界样本"
+    },
+    {
+      "orderId": "950000004",
+      "orderNo": "P13B1000003",
+      "merchantId": "920000002",
+      "createTime": "2026-01-31 22:00:00.000",
+      "completeTime": "2026-02-01 00:00:00.000",
+      "note": "日/月统计半开区间边界样本"
+    },
+    {
+      "orderId": "950000005",
+      "orderNo": "P13B1000004",
+      "merchantId": "920000002",
+      "createTime": "2026-11-30 22:00:00.000",
+      "completeTime": "2026-12-01 00:00:00.000",
+      "note": "日/月统计半开区间边界样本"
+    },
+    {
+      "orderId": "950000006",
+      "orderNo": "P13B1000005",
+      "merchantId": "920000001",
+      "createTime": "2026-10-31 22:00:00.000",
+      "completeTime": "2026-11-01 00:00:00.000",
+      "note": "日/月统计半开区间边界样本"
+    },
+    {
+      "orderId": "950000007",
+      "orderNo": "P13B1000006",
+      "merchantId": "920000001",
+      "createTime": "2026-11-30 21:59:59.999",
+      "completeTime": "2026-11-30 23:59:59.999",
+      "note": "日/月统计半开区间边界样本"
+    },
+    {
+      "orderId": "950000008",
+      "orderNo": "P13B1000007",
+      "merchantId": "920000001",
+      "createTime": "2026-12-10 21:59:59.999",
+      "completeTime": "2026-12-10 23:59:59.999",
+      "note": "日/月统计半开区间边界样本"
+    }
+  ],
+  "batchFiles": [
+    "data/orders/orders-000.sql",
+    "data/orders/orders-001.sql",
+    "data/orders/orders-002.sql",
+    "data/orders/orders-003.sql",
+    "data/orders/orders-004.sql",
+    "data/orders/orders-005.sql",
+    "data/orders/orders-006.sql",
+    "data/orders/orders-007.sql",
+    "data/orders/orders-008.sql",
+    "data/orders/orders-009.sql",
+    "data/orders/orders-010.sql",
+    "data/orders/orders-011.sql",
+    "data/orders/orders-012.sql",
+    "data/orders/orders-013.sql",
+    "data/orders/orders-014.sql",
+    "data/orders/orders-015.sql",
+    "data/orders/orders-016.sql",
+    "data/orders/orders-017.sql",
+    "data/orders/orders-018.sql",
+    "data/orders/orders-019.sql"
+  ],
+  "generatedFiles": [
+    "static-data.sql",
+    "orders/*.sql",
+    "order-ids.csv",
+    "item-ids.csv"
+  ]
+}

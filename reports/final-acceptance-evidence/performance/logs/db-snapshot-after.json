@@ -1,0 +1,28 @@
+{
+    "capturedAt":  "2026-12-11 20:47:24.989 +08:00",
+    "sixTableCounts":  [
+                           "sys_user=6 cake_merchant=2 cake_category=8 cake_product=32 cake_order=10000 cake_order_item=25000"
+                       ],
+    "byStatus":  [
+                     "0=1000",
+                     "1=500",
+                     "2=250",
+                     "3=6000",
+                     "4=1000",
+                     "5=500",
+                     "6=250",
+                     "7=500"
+                 ],
+    "amountSum":  [
+                      "3424723.50"
+                  ],
+    "itemSubtotalSum":  [
+                            "3424723.50"
+                        ],
+    "completedCount":  [
+                           "6000"
+                       ],
+    "pendingCount":  [
+                         "1000"
+                     ]
+}

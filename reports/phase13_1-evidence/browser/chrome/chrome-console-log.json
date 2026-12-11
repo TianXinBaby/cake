@@ -1,0 +1,215 @@
+{
+  "browser": "chrome",
+  "browserVersion": "Chrome/158.0.8127.108",
+  "apiMode": "REAL HTTP backend (Spring Boot :8080) + REAL isolated MySQL :3319; no mock adapter",
+  "generatedAt": "2026-12-11T14:50:43.661Z",
+  "note": "环境噪音（Vite HMR/DevTools/离线模拟产生的 net::ERR_*）单独归类为 environment-noise，不作为产品缺陷。",
+  "counts": {
+    "uncaughtExceptions": 0,
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "environmentNoise": 20
+  },
+  "entries": [
+    {
+      "page": "main",
+      "pageKey": null,
+      "size": null,
+      "phase": null,
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:48:19.310Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "error-state",
+      "size": "1366x768",
+      "phase": "state-evidence",
+      "kind": "log-network",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "at": "2026-12-11T14:48:34.036Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "merchant-detail",
+      "size": "1366x768",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:48:36.849Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "shop",
+      "size": "1366x768",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:48:38.306Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "shop",
+      "size": "1366x768",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:48:38.310Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "shop",
+      "size": "1366x768",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:48:38.311Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "product-detail",
+      "size": "1366x768",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:48:40.210Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "profile",
+      "size": "1366x768",
+      "phase": "customer",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:48:59.109Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "merchant-detail",
+      "size": "1920x1080",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:49:35.324Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "shop",
+      "size": "1920x1080",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:49:36.820Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "shop",
+      "size": "1920x1080",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:49:36.823Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "shop",
+      "size": "1920x1080",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:49:36.825Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "product-detail",
+      "size": "1920x1080",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:49:38.840Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "register",
+      "size": "1920x1080",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+      "at": "2026-12-11T14:49:41.190Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "merchant-detail",
+      "size": "390x844",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:50:12.089Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "shop",
+      "size": "390x844",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:50:13.534Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "shop",
+      "size": "390x844",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:50:13.538Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "shop",
+      "size": "390x844",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:50:13.540Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "product-detail",
+      "size": "390x844",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "at": "2026-12-11T14:50:15.459Z",
+      "category": "environment-noise"
+    },
+    {
+      "page": "main",
+      "pageKey": "register",
+      "size": "390x844",
+      "phase": "anonymous",
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)",
+      "at": "2026-12-11T14:50:17.582Z",
+      "category": "environment-noise"
+    }
+  ]
+}

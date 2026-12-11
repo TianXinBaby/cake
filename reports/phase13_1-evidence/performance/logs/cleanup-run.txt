@@ -1,0 +1,11 @@
+﻿== six-table counts before cleanup ==
+sys_user=6 cake_merchant=2 cake_category=8 cake_product=32 cake_order=10000 cake_order_item=25000
+deleted rows: 25000  <- DELETE FROM cake_order_item WHERE order_id BETWEEN 950000001 AND 950010000
+deleted rows: 10000  <- DELETE FROM cake_order WHERE id BETWEEN 950000001 AND 950010000 AND order_no LIKE 'P13B1%'
+deleted rows: 32  <- DELETE FROM cake_product WHERE id BETWEEN 940000001 AND 940000032 AND name LIKE 'P13B1-%'
+deleted rows: 8  <- DELETE FROM cake_category WHERE id BETWEEN 930000001 AND 930000008 AND name LIKE 'P13B1-%'
+deleted rows: 2  <- DELETE FROM cake_merchant WHERE id BETWEEN 920000001 AND 920000002 AND name LIKE 'P13B1-%'
+deleted rows: 6  <- DELETE FROM sys_user WHERE id BETWEEN 910000001 AND 910000006 AND phone LIKE '1395000%'
+== six-table counts after cleanup ==
+sys_user=0 cake_merchant=0 cake_category=0 cake_product=0 cake_order=0 cake_order_item=0
+cleanup=OK all six tables are 0

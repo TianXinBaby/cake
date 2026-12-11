@@ -1,0 +1,423 @@
+{
+  "runTag": "KJ20261211144537",
+  "browsers": [
+    {
+      "browser": "chrome",
+      "attempts": [
+        {
+          "step": "auth-mechanism",
+          "status": "PASS",
+          "detail": "鉴权配置方案=global-param（securitySchemes 无法让 Knife4j Authorize 生成标准 Authorization 请求头（例如 http/bearer 方案名非 Authorization），改用 Knife4j「全局参数设置」注入 header: Authorization）",
+          "at": "2026-12-11T14:45:38.353Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-01 /api/auth/login 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:45:47.757Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-01 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:45:49.220Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-01 已点击页面「发送」按钮；点击后网络=[\"POST /api/auth/login status=200 failed=false\",\"GET http://127.0.0.1:8080/ad6aea86-ee9f-4bbd-8dfa-36f1415e8882 status=null failed=false\"]",
+          "at": "2026-12-11T14:45:50.673Z"
+        },
+        {
+          "step": "openUtilityPage",
+          "status": "PASS",
+          "detail": "Knife4j Authorize 页面 已打开（path=/Authorize/default）",
+          "at": "2026-12-11T14:45:52.378Z"
+        },
+        {
+          "step": "authorize-probe",
+          "status": "INFO",
+          "detail": "Authorize 页面 securityScheme 配置行=[{\"cells\":[\"bearerAuth\",\"bearerAuth\",\"header\",\"\"],\"hasValue\":false}]；Knife4j 对 http/bearer 方案会以方案名作为请求头名，故改用「全局参数设置」注入标准 Authorization 头",
+          "at": "2026-12-11T14:45:52.417Z"
+        },
+        {
+          "step": "openUtilityPage",
+          "status": "PASS",
+          "detail": "Knife4j 全局参数设置页面 已打开（path=/documentManager/GlobalParameters$default）",
+          "at": "2026-12-11T14:45:53.999Z"
+        },
+        {
+          "step": "globalParam",
+          "status": "PASS",
+          "detail": "全局参数设置已配置 header: Authorization（值以 Bearer 开头，长度=179），已保存=true",
+          "at": "2026-12-11T14:45:56.323Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-42 /api/admin/orders 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:45:58.127Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-42 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:45:59.497Z"
+        },
+        {
+          "step": "API-42-debug-headers",
+          "status": "INFO",
+          "detail": "调试面板请求头表格行数=10，含 Bearer 行=false（最终以 CDP 真实请求头为准）",
+          "at": "2026-12-11T14:46:00.833Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-42 已点击页面「发送」按钮；点击后网络=[\"GET /api/admin/orders status=200 failed=false\",\"GET http://127.0.0.1:8080/ac504cf8-2c39-49e2-8994-ca471a8daa8f status=null failed=false\"]",
+          "at": "2026-12-11T14:46:01.522Z"
+        },
+        {
+          "step": "openUtilityPage",
+          "status": "PASS",
+          "detail": "Knife4j 全局参数设置页面 已打开（path=/documentManager/GlobalParameters$default）",
+          "at": "2026-12-11T14:46:03.733Z"
+        },
+        {
+          "step": "clearAuth",
+          "status": "PASS",
+          "detail": "全局参数 Authorization 行已删除=true，当前已清空=true",
+          "at": "2026-12-11T14:46:04.481Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-12 /api/users/me 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:46:06.217Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-12 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:46:07.586Z"
+        },
+        {
+          "step": "API-12-debug-headers",
+          "status": "INFO",
+          "detail": "调试面板请求头表格行数=0，含 Bearer 行=false（最终以 CDP 真实请求头为准）",
+          "at": "2026-12-11T14:46:08.906Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-12 已点击页面「发送」按钮；点击后网络=[\"GET /api/users/me status=401 failed=false\",\"GET http://127.0.0.1:8080/337b890a-a67f-49b9-bbdc-a26d0f8aef43 status=null failed=false\"]",
+          "at": "2026-12-11T14:46:09.576Z"
+        },
+        {
+          "step": "openUtilityPage",
+          "status": "PASS",
+          "detail": "Knife4j 全局参数设置页面 已打开（path=/documentManager/GlobalParameters$default）",
+          "at": "2026-12-11T14:46:11.778Z"
+        },
+        {
+          "step": "globalParam",
+          "status": "PASS",
+          "detail": "全局参数设置已配置 header: Authorization（值以 Bearer 开头，长度=183），已保存=true",
+          "at": "2026-12-11T14:46:14.037Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-07 /api/merchant/orders 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:46:15.806Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-07 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:46:17.173Z"
+        },
+        {
+          "step": "API-07-debug-headers",
+          "status": "INFO",
+          "detail": "调试面板请求头表格行数=9，含 Bearer 行=false（最终以 CDP 真实请求头为准）",
+          "at": "2026-12-11T14:46:18.480Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-07 已点击页面「发送」按钮；点击后网络=[\"GET /api/merchant/orders status=200 failed=false\",\"GET http://127.0.0.1:8080/412eb4d6-18b9-49f8-9e08-c5074e6dc59b status=null failed=false\"]",
+          "at": "2026-12-11T14:46:19.146Z"
+        },
+        {
+          "step": "openUtilityPage",
+          "status": "PASS",
+          "detail": "Knife4j 全局参数设置页面 已打开（path=/documentManager/GlobalParameters$default）",
+          "at": "2026-12-11T14:46:21.355Z"
+        },
+        {
+          "step": "globalParam",
+          "status": "PASS",
+          "detail": "全局参数设置已配置 header: Authorization（值以 Bearer 开头，长度=184），已保存=true",
+          "at": "2026-12-11T14:46:22.322Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-23 /api/orders 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:46:24.063Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-23 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:46:25.435Z"
+        },
+        {
+          "step": "API-23-debug-headers",
+          "status": "INFO",
+          "detail": "调试面板请求头表格行数=8，含 Bearer 行=false（最终以 CDP 真实请求头为准）",
+          "at": "2026-12-11T14:46:26.754Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-23 已点击页面「发送」按钮；点击后网络=[\"GET /api/orders status=200 failed=false\",\"GET http://127.0.0.1:8080/c4eb704c-4141-4e74-ac35-1430ba84978f status=null failed=false\"]",
+          "at": "2026-12-11T14:46:27.425Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-17 /api/merchant/products 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:46:29.789Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-17 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:46:31.168Z"
+        },
+        {
+          "step": "API-17-debug-headers",
+          "status": "INFO",
+          "detail": "调试面板请求头表格行数=6，含 Bearer 行=false（最终以 CDP 真实请求头为准）",
+          "at": "2026-12-11T14:46:32.491Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-17 已点击页面「发送」按钮；点击后网络=[\"GET /api/merchant/products status=403 failed=false\",\"GET http://127.0.0.1:8080/5c988359-8e26-46ca-af73-e18ecdebd6ff status=null failed=false\"]",
+          "at": "2026-12-11T14:46:33.159Z"
+        }
+      ]
+    },
+    {
+      "browser": "edge",
+      "attempts": [
+        {
+          "step": "auth-mechanism",
+          "status": "PASS",
+          "detail": "鉴权配置方案=global-param（securitySchemes 无法让 Knife4j Authorize 生成标准 Authorization 请求头（例如 http/bearer 方案名非 Authorization），改用 Knife4j「全局参数设置」注入 header: Authorization）",
+          "at": "2026-12-11T14:46:34.325Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-01 /api/auth/login 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:46:43.583Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-01 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:46:45.042Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-01 已点击页面「发送」按钮；点击后网络=[\"POST /api/auth/login status=200 failed=false\",\"GET http://127.0.0.1:8080/82e6ea2a-bb16-4c73-9176-7bc88e0e61ab status=null failed=false\"]",
+          "at": "2026-12-11T14:46:46.508Z"
+        },
+        {
+          "step": "openUtilityPage",
+          "status": "PASS",
+          "detail": "Knife4j Authorize 页面 已打开（path=/Authorize/default）",
+          "at": "2026-12-11T14:46:48.191Z"
+        },
+        {
+          "step": "authorize-probe",
+          "status": "INFO",
+          "detail": "Authorize 页面 securityScheme 配置行=[{\"cells\":[\"bearerAuth\",\"bearerAuth\",\"header\",\"\"],\"hasValue\":false}]；Knife4j 对 http/bearer 方案会以方案名作为请求头名，故改用「全局参数设置」注入标准 Authorization 头",
+          "at": "2026-12-11T14:46:48.235Z"
+        },
+        {
+          "step": "openUtilityPage",
+          "status": "PASS",
+          "detail": "Knife4j 全局参数设置页面 已打开（path=/documentManager/GlobalParameters$default）",
+          "at": "2026-12-11T14:46:49.857Z"
+        },
+        {
+          "step": "globalParam",
+          "status": "PASS",
+          "detail": "全局参数设置已配置 header: Authorization（值以 Bearer 开头，长度=179），已保存=true",
+          "at": "2026-12-11T14:46:52.148Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-42 /api/admin/orders 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:46:53.953Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-42 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:46:55.335Z"
+        },
+        {
+          "step": "API-42-debug-headers",
+          "status": "INFO",
+          "detail": "调试面板请求头表格行数=10，含 Bearer 行=false（最终以 CDP 真实请求头为准）",
+          "at": "2026-12-11T14:46:56.673Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-42 已点击页面「发送」按钮；点击后网络=[\"GET /api/admin/orders status=200 failed=false\",\"GET http://127.0.0.1:8080/7230a53f-8e2f-4c99-98e6-4b0b5cde30a2 status=null failed=false\"]",
+          "at": "2026-12-11T14:46:57.341Z"
+        },
+        {
+          "step": "openUtilityPage",
+          "status": "PASS",
+          "detail": "Knife4j 全局参数设置页面 已打开（path=/documentManager/GlobalParameters$default）",
+          "at": "2026-12-11T14:46:59.558Z"
+        },
+        {
+          "step": "clearAuth",
+          "status": "PASS",
+          "detail": "全局参数 Authorization 行已删除=true，当前已清空=true",
+          "at": "2026-12-11T14:47:00.309Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-12 /api/users/me 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:47:02.048Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-12 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:47:03.434Z"
+        },
+        {
+          "step": "API-12-debug-headers",
+          "status": "INFO",
+          "detail": "调试面板请求头表格行数=0，含 Bearer 行=false（最终以 CDP 真实请求头为准）",
+          "at": "2026-12-11T14:47:04.753Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-12 已点击页面「发送」按钮；点击后网络=[\"GET /api/users/me status=401 failed=false\",\"GET http://127.0.0.1:8080/0a85d650-4254-4a49-a134-2d2587858780 status=null failed=false\"]",
+          "at": "2026-12-11T14:47:05.423Z"
+        },
+        {
+          "step": "openUtilityPage",
+          "status": "PASS",
+          "detail": "Knife4j 全局参数设置页面 已打开（path=/documentManager/GlobalParameters$default）",
+          "at": "2026-12-11T14:47:07.606Z"
+        },
+        {
+          "step": "globalParam",
+          "status": "PASS",
+          "detail": "全局参数设置已配置 header: Authorization（值以 Bearer 开头，长度=183），已保存=true",
+          "at": "2026-12-11T14:47:09.982Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-07 /api/merchant/orders 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:47:11.761Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-07 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:47:13.150Z"
+        },
+        {
+          "step": "API-07-debug-headers",
+          "status": "INFO",
+          "detail": "调试面板请求头表格行数=9，含 Bearer 行=false（最终以 CDP 真实请求头为准）",
+          "at": "2026-12-11T14:47:14.473Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-07 已点击页面「发送」按钮；点击后网络=[\"GET /api/merchant/orders status=200 failed=false\",\"GET http://127.0.0.1:8080/ccafd94c-973f-47da-9700-c59ae9d2774c status=null failed=false\"]",
+          "at": "2026-12-11T14:47:15.144Z"
+        },
+        {
+          "step": "openUtilityPage",
+          "status": "PASS",
+          "detail": "Knife4j 全局参数设置页面 已打开（path=/documentManager/GlobalParameters$default）",
+          "at": "2026-12-11T14:47:17.365Z"
+        },
+        {
+          "step": "globalParam",
+          "status": "PASS",
+          "detail": "全局参数设置已配置 header: Authorization（值以 Bearer 开头，长度=184），已保存=true",
+          "at": "2026-12-11T14:47:18.347Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-23 /api/orders 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:47:20.098Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-23 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:47:21.475Z"
+        },
+        {
+          "step": "API-23-debug-headers",
+          "status": "INFO",
+          "detail": "调试面板请求头表格行数=8，含 Bearer 行=false（最终以 CDP 真实请求头为准）",
+          "at": "2026-12-11T14:47:22.783Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-23 已点击页面「发送」按钮；点击后网络=[\"GET /api/orders status=200 failed=false\",\"GET http://127.0.0.1:8080/08621d4e-3ad3-4456-820b-2495d4c8043c status=null failed=false\"]",
+          "at": "2026-12-11T14:47:23.451Z"
+        },
+        {
+          "step": "openApiViaMenu",
+          "status": "PASS",
+          "detail": "API-17 /api/merchant/products 已通过菜单点击打开并激活",
+          "at": "2026-12-11T14:47:25.804Z"
+        },
+        {
+          "step": "openDebugTab",
+          "status": "PASS",
+          "detail": "API-17 调试 Tab 已点击展开（仅操作当前激活面板）",
+          "at": "2026-12-11T14:47:27.188Z"
+        },
+        {
+          "step": "API-17-debug-headers",
+          "status": "INFO",
+          "detail": "调试面板请求头表格行数=6，含 Bearer 行=false（最终以 CDP 真实请求头为准）",
+          "at": "2026-12-11T14:47:28.514Z"
+        },
+        {
+          "step": "clickSend",
+          "status": "PASS",
+          "detail": "API-17 已点击页面「发送」按钮；点击后网络=[\"GET /api/merchant/products status=403 failed=false\",\"GET http://127.0.0.1:8080/512be156-5abe-422d-b629-53fbb33781de status=null failed=false\"]",
+          "at": "2026-12-11T14:47:29.181Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3920 @@
+{
+  "runTag": "P1320261211210106",
+  "baseUrl": "http://127.0.0.1:8080",
+  "viteUrl": "http://127.0.0.1:5173",
+  "database": "127.0.0.1:3319/cake_order_system_phase13_test",
+  "startedAt": "2026-12-11T13:01:06.968Z",
+  "finishedAt": "2026-12-11T13:02:41.796Z",
+  "counts": {
+    "PASS": 43,
+    "FAIL": 0,
+    "BLOCKED": 3
+  },
+  "stepCounts": {
+    "PASS": 125,
+    "FAIL": 0,
+    "SKIPPED": 0,
+    "BLOCKED": 3
+  },
+  "tcs": [
+    {
+      "id": "TC-01",
+      "title": "顾客注册与注册契约",
+      "requirement": [
+        "USER-01"
+      ],
+      "apis": [
+        "API-10"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:09.462Z",
+      "finishedAt": "2026-12-11T13:01:09.738Z",
+      "durationMs": 276,
+      "steps": [
+        {
+          "name": "使用新手机号正常注册（CUSTOMER、密码散列、不返回密码）",
+          "expected": "HTTP 201；role=CUSTOMER、status=1；DB password 为 BCrypt 且非明文；同号再注册 40901",
+          "actual": "userId=183 role=CUSTOMER；BCrypt 前缀 $2a$10$；同号重复注册 40901 且仍 1 行",
+          "status": "PASS",
+          "evidence": [
+            "http:#83",
+            "http:#84",
+            "sql:#8",
+            "sql:#9"
+          ],
+          "durationMs": 184
+        },
+        {
+          "name": "注册账号可正常登录且不自动登录",
+          "expected": "注册后可用新密码登录；登录返回 token",
+          "actual": "未携带 token 返回 40102；登录成功并签发 token",
+          "status": "PASS",
+          "evidence": [
+            "http:#85",
+            "http:#86"
+          ],
+          "durationMs": 92
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-02",
+      "title": "公开注册提权拒绝",
+      "requirement": [
+        "USER-01"
+      ],
+      "apis": [
+        "API-10"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:09.739Z",
+      "finishedAt": "2026-12-11T13:01:09.950Z",
+      "durationMs": 211,
+      "steps": [
+        {
+          "name": "公开注册携带 role/merchantId/status 提权字段",
+          "expected": "全部 40302，且不新增管理员/商家/越权用户",
+          "actual": "5 组提权字段请求均 40302；未新增用户/管理员/商家（ADMIN 1→1，商家 4→4）",
+          "status": "PASS",
+          "evidence": [
+            "http:#87",
+            "http:#88",
+            "http:#89",
+            "http:#90",
+            "http:#91",
+            "sql:#10",
+            "sql:#11",
+            "sql:#12",
+            "sql:#13",
+            "sql:#14"
+          ],
+          "durationMs": 211
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-03",
+      "title": "登录失败锁定与期满重试",
+      "requirement": [
+        "USER-02"
+      ],
+      "apis": [
+        "API-01"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:09.950Z",
+      "finishedAt": "2026-12-11T13:01:10.491Z",
+      "durationMs": 541,
+      "steps": [
+        {
+          "name": "错误密码连续失败 5 次触发临时锁定",
+          "expected": "第 1～4 次 40101；第 5 次 42301 且返回 lockedUntil、DB 失败计数 5、锁定约 10 分钟",
+          "actual": "前 4 次 40101；第 5 次 42301 lockedUntil=2026-12-11T21:11:10.275+08:00；DB fail_count=5，剩余 10.0 分钟",
+          "status": "PASS",
+          "evidence": [
+            "http:#92",
+            "http:#93",
+            "http:#94",
+            "http:#95",
+            "http:#96",
+            "http:#97",
+            "sql:#15"
+          ],
+          "durationMs": 413
+        },
+        {
+          "name": "锁定期内正确密码仍被拒绝",
+          "expected": "42301，不签发令牌",
+          "actual": "锁定期内正确密码返回 42301 且无 token",
+          "status": "PASS",
+          "evidence": [
+            "http:#98"
+          ],
+          "durationMs": 6
+        },
+        {
+          "name": "锁定期满后可重试并成功登录、失败计数清零",
+          "expected": "SQL 将 locked_until 置为过去（等价期满）→ 正确密码 200；DB fail_count=0、locked_until=NULL",
+          "actual": "期满正确登录 200；DB fail_count=0、locked_until=NULL（SQL 时间边界操作已记录）",
+          "status": "PASS",
+          "evidence": [
+            "http:#99",
+            "sql:#16",
+            "sql:#17"
+          ],
+          "durationMs": 122
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-04",
+      "title": "禁用账号与 JWT 失效/篡改",
+      "requirement": [
+        "USER-02"
+      ],
+      "apis": [
+        "API-01",
+        "API-12"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:10.491Z",
+      "finishedAt": "2026-12-11T13:01:10.767Z",
+      "durationMs": 276,
+      "steps": [
+        {
+          "name": "禁用账号登录与已有 JWT 均被拒绝",
+          "expected": "登录 40301；已有 JWT 40301；DB status=0",
+          "actual": "禁用后已有 JWT→40301；登录→40301；token_version 0→1",
+          "status": "PASS",
+          "evidence": [
+            "http:#100",
+            "http:#101",
+            "http:#102",
+            "sql:#18",
+            "sql:#19"
+          ],
+          "durationMs": 96
+        },
+        {
+          "name": "重新启用后旧 JWT 失效、需重新登录",
+          "expected": "旧 JWT 40102；重新登录 200；令牌版本递增生效",
+          "actual": "启用后旧 JWT→40102；重新登录 200",
+          "status": "PASS",
+          "evidence": [
+            "http:#103",
+            "http:#104",
+            "http:#105"
+          ],
+          "durationMs": 80
+        },
+        {
+          "name": "篡改、过期声明、缺失/畸形 JWT 统一 40102 且保护请求不执行",
+          "expected": "篡改 role/exp 的 JWT、畸形 token、匿名访问均 40102；管理员接口不被执行",
+          "actual": "篡改 role/过期声明/畸形/匿名共 4 类请求均 40102，未执行保护操作",
+          "status": "PASS",
+          "evidence": [
+            "http:#106",
+            "http:#107",
+            "http:#108",
+            "http:#109",
+            "sql:#20"
+          ],
+          "durationMs": 100
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-05",
+      "title": "退出登录使全部旧令牌失效",
+      "requirement": [
+        "USER-02"
+      ],
+      "apis": [
+        "API-11",
+        "API-12"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:10.767Z",
+      "finishedAt": "2026-12-11T13:01:12.177Z",
+      "durationMs": 1410,
+      "steps": [
+        {
+          "name": "同账号两次登录后退出一次，两个旧 JWT 均失效",
+          "expected": "logout 200；两个旧 JWT 均为 40102；DB token_version 递增",
+          "actual": "logout 200；token1/token2 均 40102；token_version 0→1",
+          "status": "PASS",
+          "evidence": [
+            "http:#110",
+            "http:#111",
+            "http:#112",
+            "http:#113",
+            "http:#114",
+            "http:#115",
+            "http:#116",
+            "http:#117",
+            "sql:#21",
+            "sql:#22"
+          ],
+          "durationMs": 1410
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-06",
+      "title": "本人资料与密码修改",
+      "requirement": [
+        "USER-03",
+        "USER-04"
+      ],
+      "apis": [
+        "API-12",
+        "API-13",
+        "API-14"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:12.177Z",
+      "finishedAt": "2026-12-11T13:01:12.755Z",
+      "durationMs": 578,
+      "steps": [
+        {
+          "name": "读取本人资料并只修改昵称",
+          "expected": "GET 200 返回本人 username/phone 只读；PATCH 昵称 200 且 DB 更新",
+          "actual": "昵称修改为 验收顾客六-改名0106 并写入 DB；username/phone/role 只读",
+          "status": "PASS",
+          "evidence": [
+            "http:#118",
+            "http:#119",
+            "sql:#23"
+          ],
+          "durationMs": 59
+        },
+        {
+          "name": "修改角色/手机号等敏感字段被拒绝",
+          "expected": "40302 且不写数据",
+          "actual": "夹带 role/phone 的 PATCH 均 40302，DB 未变化",
+          "status": "PASS",
+          "evidence": [
+            "http:#120",
+            "http:#121",
+            "sql:#24",
+            "sql:#25"
+          ],
+          "durationMs": 74
+        },
+        {
+          "name": "昵称必填/长度校验",
+          "expected": "缺失或超长昵称 40001 并返回 fieldErrors.nickname",
+          "actual": "缺失/31 字符昵称均 40001 + fieldErrors.nickname",
+          "status": "PASS",
+          "evidence": [
+            "http:#122",
+            "http:#123"
+          ],
+          "durationMs": 20
+        },
+        {
+          "name": "修改密码：错误原密码、与原密码相同、正确修改",
+          "expected": "错误原密码 40101；新旧相同 40001；正确修改 200 且旧 JWT 失效",
+          "actual": "错误原密码 40101；新旧相同 40001；正确改密 200；旧 JWT 40102、旧密码 40101、新密码登录 200",
+          "status": "PASS",
+          "evidence": [
+            "http:#124",
+            "http:#125",
+            "http:#126",
+            "http:#127",
+            "http:#128",
+            "http:#129"
+          ],
+          "durationMs": 425
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-07",
+      "title": "公开浏览商品、分类、商家",
+      "requirement": [
+        "PROD-01",
+        "MERCH-02"
+      ],
+      "apis": [
+        "API-02",
+        "API-15",
+        "API-16",
+        "API-33",
+        "API-34"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:12.755Z",
+      "finishedAt": "2026-12-11T13:01:12.883Z",
+      "durationMs": 128,
+      "steps": [
+        {
+          "name": "公开商家列表/详情与种子店铺只读浏览",
+          "expected": "API-33/34 200；仅返回启用店铺；种子店铺可只读浏览",
+          "actual": "公开商家 4 家，含 A；A 名称/电话/地址正确；种子商家只读 可用",
+          "status": "PASS",
+          "evidence": [
+            "http:#130",
+            "http:#131",
+            "http:#132"
+          ],
+          "durationMs": 8
+        },
+        {
+          "name": "公开分类与商品列表只显示所选启用店铺的上架商品/启用分类",
+          "expected": "API-16 仅 A 启用分类；API-02 仅 A 上架商品；售罄商品仍可见；下架/他店不可见",
+          "actual": "分类 3 个均为 A 启用；公开商品 25 个；售罄可见、下架不可见；关键字筛选可用",
+          "status": "PASS",
+          "evidence": [
+            "http:#133",
+            "http:#134",
+            "http:#135"
+          ],
+          "durationMs": 10
+        },
+        {
+          "name": "商品详情：在售/售罄可查，下架返回 40401，店铺不可用 40404",
+          "expected": "API-15 在售 200 字段完整、售罄 200 stock=0；下架 40401；不存在/不可用 40401/40404",
+          "actual": "在售 200（price=128.00/spec=6寸）、售罄 200（stock=0）、下架 40401、不存在商品 40401、不存在商家 40404",
+          "status": "PASS",
+          "evidence": [
+            "http:#136",
+            "http:#137",
+            "http:#138",
+            "http:#139",
+            "http:#140"
+          ],
+          "durationMs": 16
+        },
+        {
+          "name": "售罄商品禁止下单（40903，不扣库、不生成订单）",
+          "expected": "API-06 返回 40903 且指出商品；订单/库存不变",
+          "actual": "售罄下单 40903（productId=412，stock=0），订单数与库存不变",
+          "status": "PASS",
+          "evidence": [
+            "http:#141",
+            "sql:#26",
+            "sql:#27",
+            "sql:#28"
+          ],
+          "durationMs": 93
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-08",
+      "title": "商品创建/编辑与同店规格",
+      "requirement": [
+        "PROD-02"
+      ],
+      "apis": [
+        "API-03",
+        "API-04"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:12.883Z",
+      "finishedAt": "2026-12-11T13:01:13.078Z",
+      "durationMs": 195,
+      "steps": [
+        {
+          "name": "商家新建同店同名不同规格商品",
+          "expected": "API-03 201；独立 ID/价格/库存；默认下架 status=0；merchantId 取登录身份",
+          "actual": "新建 id=436（6寸/44.00/stock=12）与 id=437（8寸/88.00/stock=20），均 status=0",
+          "status": "PASS",
+          "evidence": [
+            "http:#142",
+            "http:#143",
+            "sql:#29",
+            "sql:#30"
+          ],
+          "durationMs": 70
+        },
+        {
+          "name": "编辑商品只改基本信息、不覆盖库存与状态",
+          "expected": "API-04 200；价格更新、库存与下架状态保持",
+          "actual": "price 44.00→45.50，stock 保持 12，status 保持 0；API-18 后台详情回显一致",
+          "status": "PASS",
+          "evidence": [
+            "http:#144",
+            "http:#145",
+            "sql:#31"
+          ],
+          "durationMs": 52
+        },
+        {
+          "name": "编辑时携带受保护字段/他店分类/他店商品被拒绝且不保存",
+          "expected": "stock/status 字段 40302；他店分类 40403；他店商品 40401；DB 不变",
+          "actual": "stock/status 40302；他店分类 40403；他店商品 40401；失败后 DB 名称/价格/库存未变",
+          "status": "PASS",
+          "evidence": [
+            "http:#146",
+            "http:#147",
+            "http:#148",
+            "http:#149",
+            "http:#150",
+            "http:#151",
+            "sql:#32",
+            "sql:#33"
+          ],
+          "durationMs": 72
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-09",
+      "title": "分类与商品删除保护",
+      "requirement": [
+        "PROD-02",
+        "PROD-04"
+      ],
+      "apis": [
+        "API-05",
+        "API-22"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:13.078Z",
+      "finishedAt": "2026-12-11T13:01:13.331Z",
+      "durationMs": 253,
+      "steps": [
+        {
+          "name": "删除空分类成功，重复删除 40403",
+          "expected": "API-22 200 {id,deleted:true}；DB 无记录；再删 40403",
+          "actual": "分类 77 删除成功且 DB 不存在；重复删除 40403",
+          "status": "PASS",
+          "evidence": [
+            "http:#152",
+            "http:#153",
+            "http:#154",
+            "sql:#34"
+          ],
+          "durationMs": 46
+        },
+        {
+          "name": "删除有商品分类返回 40909，分类保留",
+          "expected": "API-22 40909 且分类仍存在",
+          "actual": "有商品分类删除 40909，DB 分类保留",
+          "status": "PASS",
+          "evidence": [
+            "http:#155",
+            "sql:#35"
+          ],
+          "durationMs": 32
+        },
+        {
+          "name": "删除无历史引用商品成功，重复删除 40401",
+          "expected": "API-05 200；DB 无记录；再删 40401",
+          "actual": "商品 413 删除成功；重复删除 40401",
+          "status": "PASS",
+          "evidence": [
+            "http:#156",
+            "http:#157",
+            "sql:#36",
+            "sql:#37"
+          ],
+          "durationMs": 73
+        },
+        {
+          "name": "删除被订单明细引用商品返回 40910，历史明细保留",
+          "expected": "API-05 40910；订单明细仍存在；商品仅可下架",
+          "actual": "订单 258 引用商品后删除→40910，明细 1 条保留",
+          "status": "PASS",
+          "evidence": [
+            "http:#158",
+            "http:#159",
+            "sql:#38",
+            "sql:#39",
+            "sql:#40"
+          ],
+          "durationMs": 101
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-10",
+      "title": "分类维护、唯一性与启停约束",
+      "requirement": [
+        "PROD-04"
+      ],
+      "apis": [
+        "API-19",
+        "API-20",
+        "API-21",
+        "API-30",
+        "API-31"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:13.331Z",
+      "finishedAt": "2026-12-11T13:01:13.471Z",
+      "durationMs": 140,
+      "steps": [
+        {
+          "name": "同店分类重名 40901，不同店同名允许",
+          "expected": "A 重复建同名 40901；B 建同名分类 201",
+          "actual": "A 重复 40901（msg=分类名称已存在）；B 同名 201（id=78）",
+          "status": "PASS",
+          "evidence": [
+            "http:#160",
+            "http:#161"
+          ],
+          "durationMs": 15
+        },
+        {
+          "name": "编辑分类：重名 40901；正常改名与排序 200",
+          "expected": "API-21 40901 / 200；DB 更新",
+          "actual": "重名 40901；正常改名+排序 200 且 DB 更新",
+          "status": "PASS",
+          "evidence": [
+            "http:#162",
+            "http:#163",
+            "sql:#41"
+          ],
+          "durationMs": 39
+        },
+        {
+          "name": "有上架商品分类不能停用（40909）",
+          "expected": "API-31 status=0 返回 40909，分类仍启用",
+          "actual": "有上架商品分类停用 40909，DB 仍启用",
+          "status": "PASS",
+          "evidence": [
+            "http:#164",
+            "sql:#42"
+          ],
+          "durationMs": 33
+        },
+        {
+          "name": "分类停用后商品不可上架，启用后可上架",
+          "expected": "禁用分类中新建下架商品成功；上架 40913；启用分类后上架 200",
+          "actual": "空分类停用 200；禁用分类中新建下架商品 201；上架 40913；启用分类后上架 200",
+          "status": "PASS",
+          "evidence": [
+            "http:#165",
+            "http:#166",
+            "http:#167",
+            "http:#168",
+            "http:#169",
+            "http:#170"
+          ],
+          "durationMs": 42
+        },
+        {
+          "name": "分类状态过滤与列表归属",
+          "expected": "API-19 仅返回本店分类；status 过滤生效",
+          "actual": "本店分类 4 个；status=0 返回 0 个、status=1 返回 4 个",
+          "status": "PASS",
+          "evidence": [
+            "http:#171",
+            "http:#172",
+            "http:#173"
+          ],
+          "durationMs": 10
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-11",
+      "title": "库存增减与 expectedStock 并发",
+      "requirement": [
+        "PROD-03"
+      ],
+      "apis": [
+        "API-29"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:13.471Z",
+      "finishedAt": "2026-12-11T13:01:13.752Z",
+      "durationMs": 281,
+      "steps": [
+        {
+          "name": "按增减量调整库存成功",
+          "expected": "API-29 delta=+5 expectedStock=10 → 200 stock=15",
+          "actual": "stock 10→15（updateTime=2026-12-11T21:01:13.509+08:00）",
+          "status": "PASS",
+          "evidence": [
+            "http:#174",
+            "sql:#43",
+            "sql:#44"
+          ],
+          "durationMs": 68
+        },
+        {
+          "name": "使用旧 expectedStock 调整返回 40911 且不覆盖",
+          "expected": "API-29 40911；DB 库存保持最新值",
+          "actual": "expectedStock=10（旧值）→40911；DB 库存保持 15",
+          "status": "PASS",
+          "evidence": [
+            "http:#175",
+            "sql:#45",
+            "sql:#46"
+          ],
+          "durationMs": 66
+        },
+        {
+          "name": "非法调整：0 增减量、负数/越界结果返回 40001",
+          "expected": "delta=0、expectedStock 负数、结果为负、超上限均 40001 且库存不变",
+          "actual": "4 组非法调整均 40001 + fieldErrors；DB 库存保持 15",
+          "status": "PASS",
+          "evidence": [
+            "http:#176",
+            "http:#177",
+            "http:#178",
+            "http:#179",
+            "sql:#47",
+            "sql:#48"
+          ],
+          "durationMs": 70
+        },
+        {
+          "name": "并发同旧 expectedStock 调整仅一次成功",
+          "expected": "两个并发请求：一个 200，另一个 40911；最终库存 +1",
+          "actual": "并发结果 200/409(40911)；库存 15→16",
+          "status": "PASS",
+          "evidence": [
+            "http:#180",
+            "http:#181",
+            "sql:#49",
+            "sql:#50"
+          ],
+          "durationMs": 66
+        },
+        {
+          "name": "他店/不存在商品库存调整返回 40401",
+          "expected": "API-29 40302(伪造归属参数)? 不存在 40401",
+          "actual": "他店商品 40401；不存在商品 40401",
+          "status": "PASS",
+          "evidence": [
+            "http:#182",
+            "http:#183"
+          ],
+          "durationMs": 10
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-12",
+      "title": "下单计价与客户端篡改拒绝",
+      "requirement": [
+        "ORDER-01"
+      ],
+      "apis": [
+        "API-06"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:13.752Z",
+      "finishedAt": "2026-12-11T13:01:14.062Z",
+      "durationMs": 310,
+      "steps": [
+        {
+          "name": "提交同店两商品配送订单，后端按数据库价格计价并同事务扣库",
+          "expected": "HTTP 201；totalAmount=324.50；明细价格取 DB；库存同事务扣减；replayed=false",
+          "actual": "orderId=259 totalAmount=324.50；两商品库存 100→98、100→99；expire=create+30min",
+          "status": "PASS",
+          "evidence": [
+            "http:#184",
+            "sql:#51",
+            "sql:#52",
+            "sql:#53",
+            "sql:#54",
+            "sql:#55",
+            "sql:#56"
+          ],
+          "durationMs": 184
+        },
+        {
+          "name": "客户端篡改金额/价格/状态字段被拒绝（40302），订单与库存不变",
+          "expected": "携带 totalAmount/price/status/amount 的请求 40302，无新订单/扣库",
+          "actual": "4 类客户端金额/状态控制字段均 40302，订单数与库存不变",
+          "status": "PASS",
+          "evidence": [
+            "http:#185",
+            "http:#186",
+            "http:#187",
+            "http:#188",
+            "sql:#57",
+            "sql:#58",
+            "sql:#59",
+            "sql:#60"
+          ],
+          "durationMs": 121
+        },
+        {
+          "name": "订单查询返回服务器计算的 allowedActions 与截止时间",
+          "expected": "API-24 200；status=0 且未超时 allowedActions=[pay,cancel]；expireTime 来自服务器",
+          "actual": "allowedActions=[\"pay\",\"cancel\"]，expireTime=2026-12-11T21:31:13.815+08:00",
+          "status": "PASS",
+          "evidence": [
+            "http:#189"
+          ],
+          "durationMs": 4
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-13",
+      "title": "下单校验、合并与非法手机号口径",
+      "requirement": [
+        "ORDER-01"
+      ],
+      "apis": [
+        "API-06"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:14.062Z",
+      "finishedAt": "2026-12-11T13:01:14.532Z",
+      "durationMs": 470,
+      "steps": [
+        {
+          "name": "同商品重复行合并为一行且数量合并",
+          "expected": "API-06 201；items 仅 1 行、quantity=3、total=205.50",
+          "actual": "明细合并为 1 行 quantity=3，totalAmount=205.50，库存 -3",
+          "status": "PASS",
+          "evidence": [
+            "http:#190",
+            "sql:#61",
+            "sql:#62"
+          ],
+          "durationMs": 66
+        },
+        {
+          "name": "非法下单参数返回 40001 且不写订单/不扣库",
+          "expected": "数量 0/100、缺联系人、配送无地址、自提带地址、items 空/超 20、非 UUID 请求号、非法 orderType、未知字段均 40001",
+          "actual": "11 类非法下单均 40001+fieldErrors；订单/明细/库存不变",
+          "status": "PASS",
+          "evidence": [
+            "http:#191",
+            "http:#192",
+            "http:#193",
+            "http:#194",
+            "http:#195",
+            "http:#196",
+            "http:#197",
+            "http:#198",
+            "http:#199",
+            "http:#200",
+            "http:#201",
+            "sql:#63",
+            "sql:#64",
+            "sql:#65",
+            "sql:#66",
+            "sql:#67",
+            "sql:#68"
+          ],
+          "durationMs": 216
+        },
+        {
+          "name": "非法手机号下单：负责人决定不做手机号校验（ACCEPTED-POLICY，2026-12-11）",
+          "expected": "期待口径：后端不校验大陆手机号，非法手机号由 DB ck_order_phone CHECK 拒绝并返回 HTTP 500/50001；失败请求不得写订单/明细/扣库",
+          "actual": "HTTP 500/50001（负责人决定不做手机号校验，DB CHECK 拒绝并整单回滚）；订单/明细/库存不变",
+          "status": "PASS",
+          "evidence": [
+            "http:#202",
+            "sql:#69",
+            "sql:#70",
+            "sql:#71",
+            "sql:#72",
+            "sql:#73",
+            "sql:#74"
+          ],
+          "durationMs": 178
+        },
+        {
+          "name": "自提订单合法创建（address 为空）",
+          "expected": "API-06 201；orderType=2、address=null",
+          "actual": "自提订单 261 创建成功，address=null",
+          "status": "PASS",
+          "evidence": [
+            "http:#203"
+          ],
+          "durationMs": 10
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-14",
+      "title": "整单回滚与商品不可用",
+      "requirement": [
+        "ORDER-01"
+      ],
+      "apis": [
+        "API-06"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:14.532Z",
+      "finishedAt": "2026-12-11T13:01:14.848Z",
+      "durationMs": 316,
+      "steps": [
+        {
+          "name": "多商品最后一个库存不足整单回滚",
+          "expected": "API-06 40903；先前商品扣减全部回滚；无订单/明细",
+          "actual": "库存不足 40903（productId=419, stock=2）；pMain1 保持 98，无部分订单",
+          "status": "PASS",
+          "evidence": [
+            "http:#204",
+            "sql:#75",
+            "sql:#76",
+            "sql:#77",
+            "sql:#78",
+            "sql:#79",
+            "sql:#80"
+          ],
+          "durationMs": 187
+        },
+        {
+          "name": "商品已删除/已下架分别返回 40401/40902",
+          "expected": "已删除 40401；已下架 40902；订单与库存不变",
+          "actual": "已删除商品 40401；已下架商品 40902",
+          "status": "PASS",
+          "evidence": [
+            "http:#205",
+            "http:#206",
+            "http:#207",
+            "http:#208"
+          ],
+          "durationMs": 22
+        },
+        {
+          "name": "同一 requestId 在整单回滚后可重新尝试",
+          "expected": "失败后同请求号不残留订单；调整数量后同请求号重试可成功创建（无半笔订单）",
+          "actual": "首次 40903 后无残留；同请求号改数量重试 201，订单 262 唯一且明细完整",
+          "status": "PASS",
+          "evidence": [
+            "http:#209",
+            "http:#210",
+            "sql:#81",
+            "sql:#82",
+            "sql:#83"
+          ],
+          "durationMs": 107
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-15",
+      "title": "并发抢最后一件库存",
+      "requirement": [
+        "ORDER-01"
+      ],
+      "apis": [
+        "API-06"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:14.848Z",
+      "finishedAt": "2026-12-11T13:01:14.972Z",
+      "durationMs": 124,
+      "steps": [
+        {
+          "name": "库存 1 时两顾客并发各买 1，仅一单成功、最终库存 0",
+          "expected": "并发 Promise.all：恰好一个 201、一个 40903；DB stock=0；仅 1 单 1 明细",
+          "actual": "并发结果 201/200 vs 409/40903；最终库存 0，无超卖，成功单 263",
+          "status": "PASS",
+          "evidence": [
+            "http:#212",
+            "http:#211",
+            "sql:#84",
+            "sql:#85",
+            "sql:#86",
+            "sql:#87"
+          ],
+          "durationMs": 124
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-16",
+      "title": "重复请求幂等与内容冲突",
+      "requirement": [
+        "ORDER-01"
+      ],
+      "apis": [
+        "API-06"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:14.972Z",
+      "finishedAt": "2026-12-11T13:01:15.251Z",
+      "durationMs": 279,
+      "steps": [
+        {
+          "name": "同用户同 requestId 同内容并发提交至多一单一扣，重复返回原单",
+          "expected": "并发两请求：至多一个 201；另一 200(replayed) 或 40912；订单唯一、库存只扣 1",
+          "actual": "并发结果 201/200 vs 200/200；订单唯一 264，库存只扣 1",
+          "status": "PASS",
+          "evidence": [
+            "http:#213",
+            "http:#214",
+            "sql:#88",
+            "sql:#89",
+            "sql:#90"
+          ],
+          "durationMs": 96
+        },
+        {
+          "name": "网络超时后同请求号重试返回原单（replayed=true，HTTP 200）",
+          "expected": "重放 200 replayed=true，同 orderId，不再扣库",
+          "actual": "重放 HTTP 200 replayed=true，orderId=264，库存不再变化",
+          "status": "PASS",
+          "evidence": [
+            "http:#215",
+            "sql:#91",
+            "sql:#92"
+          ],
+          "durationMs": 68
+        },
+        {
+          "name": "同 requestId 换内容返回 40907，原单不被覆盖",
+          "expected": "改数量/地址 40907；原订单金额与明细不变",
+          "actual": "同请求号改数量/地址均 40907；原订单金额与明细保持",
+          "status": "PASS",
+          "evidence": [
+            "http:#216",
+            "http:#217",
+            "sql:#93",
+            "sql:#94",
+            "sql:#95"
+          ],
+          "durationMs": 115
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-17",
+      "title": "下单事务故障注入回滚与重试",
+      "requirement": [
+        "ORDER-01"
+      ],
+      "apis": [
+        "API-06"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:15.251Z",
+      "finishedAt": "2026-12-11T13:01:15.600Z",
+      "durationMs": 349,
+      "steps": [
+        {
+          "name": "保存第二条明细前注入数据库失败：主表/明细/库存整单回滚",
+          "expected": "HTTP 500/50001（非 2xx）；无订单/明细；两商品库存不变",
+          "actual": "注入 item 插入失败→HTTP 500/50001；请求号无订单；库存 10/10 均回滚",
+          "status": "PASS",
+          "evidence": [
+            "http:#218",
+            "sql:#96",
+            "sql:#97",
+            "sql:#98",
+            "sql:#99",
+            "sql:#100",
+            "sql:#101",
+            "sql:#102"
+          ],
+          "durationMs": 219
+        },
+        {
+          "name": "故障恢复后复用原 requestId 可重新创建",
+          "expected": "移除故障后同请求号 201，库存正确扣减",
+          "actual": "同请求号重试 201，orderId=267，两商品库存各扣 1",
+          "status": "PASS",
+          "evidence": [
+            "http:#219",
+            "sql:#103",
+            "sql:#104",
+            "sql:#105",
+            "sql:#106"
+          ],
+          "durationMs": 130
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-18",
+      "title": "三角色订单查询与归属隔离",
+      "requirement": [
+        "ORDER-02"
+      ],
+      "apis": [
+        "API-07",
+        "API-23",
+        "API-24",
+        "API-27",
+        "API-42",
+        "API-43"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:15.600Z",
+      "finishedAt": "2026-12-11T13:01:15.884Z",
+      "durationMs": 284,
+      "steps": [
+        {
+          "name": "准备订单：C1 待付款(A)、C2 已支付(A)、C1 已支付(B)",
+          "expected": "API-06/25 均成功，覆盖 A/B 商家与不同顾客",
+          "actual": "A/C1 待付款=268，A/C2 已支付=269，B/C1 已支付=270",
+          "status": "PASS",
+          "evidence": [
+            "http:#220",
+            "http:#221",
+            "http:#222",
+            "http:#223",
+            "http:#224"
+          ],
+          "durationMs": 72
+        },
+        {
+          "name": "顾客仅能查询本人订单，他人订单统一 40402",
+          "expected": "API-23 仅本人；API-24 本人 200、他人 40402",
+          "actual": "C1 本人列表 10 笔；C1 可查本人在 A/B 店订单；互查他人订单 40402",
+          "status": "PASS",
+          "evidence": [
+            "http:#225",
+            "http:#226",
+            "http:#227",
+            "http:#228",
+            "http:#229"
+          ],
+          "durationMs": 58
+        },
+        {
+          "name": "商家仅能查询本店订单，他店订单统一 40402",
+          "expected": "API-07 仅 A 店；API-27 本店 200、他店 40402",
+          "actual": "A 店订单 10 笔均本店；本店详情 200；他店 40402；userId 过滤生效",
+          "status": "PASS",
+          "evidence": [
+            "http:#230",
+            "http:#231",
+            "http:#232",
+            "http:#233"
+          ],
+          "durationMs": 62
+        },
+        {
+          "name": "平台只读查询全平台订单，allowedActions 为空且无写接口",
+          "expected": "API-42/43 200；按商家/用户筛选正确；明细 allowedActions=[]",
+          "actual": "全平台订单 20 笔；按商家/用户筛选正确；详情 allowedActions=[]；不存在订单 40402",
+          "status": "PASS",
+          "evidence": [
+            "http:#234",
+            "http:#235",
+            "http:#236",
+            "http:#237",
+            "http:#238",
+            "http:#239"
+          ],
+          "durationMs": 91
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-19",
+      "title": "模拟支付成功与重复支付",
+      "requirement": [
+        "ORDER-05"
+      ],
+      "apis": [
+        "API-25"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:15.884Z",
+      "finishedAt": "2026-12-11T13:01:16.108Z",
+      "durationMs": 224,
+      "steps": [
+        {
+          "name": "未超时待付款订单模拟支付成功（0→7，写 payTime）",
+          "expected": "API-25 200；status=7、payTime 非空、acceptTime 空；库存保持扣减；assignedActions 清空",
+          "actual": "订单 271 0→7；payTime=2026-12-11 21:01:15.915；acceptTime 空",
+          "status": "PASS",
+          "evidence": [
+            "http:#240",
+            "http:#241",
+            "sql:#107"
+          ],
+          "durationMs": 64
+        },
+        {
+          "name": "重复支付返回 40904 且 payTime 不被重写",
+          "expected": "第二次 40904；payTime/状态/库存不变",
+          "actual": "重复支付 40904；payTime 保持 2026-12-11 21:01:15.915；状态/库存不变",
+          "status": "PASS",
+          "evidence": [
+            "http:#242",
+            "sql:#108",
+            "sql:#109",
+            "sql:#110",
+            "sql:#111"
+          ],
+          "durationMs": 160
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-20",
+      "title": "模拟支付失败与越权支付",
+      "requirement": [
+        "ORDER-05"
+      ],
+      "apis": [
+        "API-25"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:16.108Z",
+      "finishedAt": "2026-12-11T13:01:16.300Z",
+      "durationMs": 192,
+      "steps": [
+        {
+          "name": "模拟支付失败 result=fail 保持待付款状态",
+          "expected": "API-25 40914；status=0、payTime 为空；库存继续占用",
+          "actual": "result=fail → 40914；状态 0、payTime=null，库存继续占用",
+          "status": "PASS",
+          "evidence": [
+            "http:#243",
+            "http:#244",
+            "sql:#112",
+            "sql:#113",
+            "sql:#114"
+          ],
+          "durationMs": 109
+        },
+        {
+          "name": "他人或匿名调用支付被拒绝",
+          "expected": "他人 40402；匿名 40102；订单状态不变",
+          "actual": "他人支付 40402；匿名支付 40102；订单保持待付款",
+          "status": "PASS",
+          "evidence": [
+            "http:#245",
+            "http:#246",
+            "sql:#115"
+          ],
+          "durationMs": 49
+        },
+        {
+          "name": "非法支付结果值 40001",
+          "expected": "API-25 result=ok 返回 40001 且 fieldErrors.result",
+          "actual": "result=ok → 40001 + fieldErrors.result，订单不变",
+          "status": "PASS",
+          "evidence": [
+            "http:#247",
+            "sql:#116"
+          ],
+          "durationMs": 33
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-21",
+      "title": "付款超时：手工与后台扫描",
+      "requirement": [
+        "ORDER-06"
+      ],
+      "apis": [
+        "API-25",
+        "API-24"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:16.300Z",
+      "finishedAt": "2026-12-11T13:01:31.482Z",
+      "durationMs": 15182,
+      "steps": [
+        {
+          "name": "数据库时间已到 expireTime 时支付：先取消回补再返回 40908",
+          "expected": "API-25 40908；订单 status=4、cancelReason=UNPAID_TIMEOUT、payTime 空、库存全量回补",
+          "actual": "订单 273：支付→40908；status=4、reason=UNPAID_TIMEOUT、payTime=null、库存回补到 75；再次支付 40906",
+          "status": "PASS",
+          "evidence": [
+            "http:#248",
+            "http:#249",
+            "http:#250",
+            "sql:#117",
+            "sql:#118",
+            "sql:#119",
+            "sql:#120",
+            "sql:#121"
+          ],
+          "durationMs": 189
+        },
+        {
+          "name": "后台超时扫描（≤65 秒）自动取消并回补，且重复扫描不重复回补",
+          "expected": "SQL 将 create/expire 调至 5 秒后到期 → 等待≤65s 订单 status=4；库存仅回补一次",
+          "actual": "订单 274 在 12828ms 内被扫描取消（status=4、reason=UNPAID_TIMEOUT）；库存回补一次且保持 75",
+          "status": "PASS",
+          "evidence": [
+            "http:#251",
+            "sql:#122",
+            "sql:#123",
+            "sql:#124",
+            "sql:#125",
+            "sql:#126",
+            "sql:#127",
+            "sql:#128",
+            "sql:#129",
+            "sql:#130",
+            "sql:#131",
+            "sql:#132",
+            "sql:#133",
+            "sql:#134",
+            "sql:#135",
+            "sql:#136",
+            "sql:#137",
+            "sql:#138",
+            "sql:#139",
+            "sql:#140",
+            "sql:#141",
+            "sql:#142",
+            "sql:#143",
+            "sql:#144",
+            "sql:#145",
+            "sql:#146",
+            "sql:#147",
+            "sql:#148",
+            "sql:#149",
+            "sql:#150",
+            "sql:#151"
+          ],
+          "durationMs": 14993
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-22",
+      "title": "截止点支付与超时取消并发",
+      "requirement": [
+        "ORDER-06"
+      ],
+      "apis": [
+        "API-25"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:01:31.482Z",
+      "finishedAt": "2026-12-11T13:02:29.298Z",
+      "durationMs": 57816,
+      "steps": [
+        {
+          "name": "截止点附近并发支付与超时扫描：仅一个分支生效、无“已支付又已回补”订单",
+          "expected": "构造 expire≈下一次扫描时刻的订单，在截止前 0.2s 发起支付并观察最终状态；status∈{4,7}，4 则 payTime 空且库存恰好回补一次、7 则 payTime 非空且未回补",
+          "actual": "预测扫描窗口发起支付 → 支付响应 409/40908，最终 status=4：超时取消分支（payTime 空、库存回补一次）；终态稳定",
+          "status": "PASS",
+          "evidence": [
+            "http:#252",
+            "http:#253",
+            "http:#254",
+            "sql:#152",
+            "sql:#153",
+            "sql:#154",
+            "sql:#155"
+          ],
+          "durationMs": 57816
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-23",
+      "title": "取消订单规则与回补",
+      "requirement": [
+        "ORDER-04"
+      ],
+      "apis": [
+        "API-26",
+        "API-28"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:29.298Z",
+      "finishedAt": "2026-12-11T13:02:29.763Z",
+      "durationMs": 465,
+      "steps": [
+        {
+          "name": "顾客取消本人待付款订单：状态 4、原因、全量回补；重复取消 40905",
+          "expected": "API-26 200；status=4、cancelTime/cancelReason 非空、库存回补；再次取消 40905",
+          "actual": "订单 277 取消成功 status=4、库存回补；重复取消 40905 且库存不再变化",
+          "status": "PASS",
+          "evidence": [
+            "http:#255",
+            "http:#256",
+            "http:#257",
+            "sql:#156",
+            "sql:#157",
+            "sql:#158"
+          ],
+          "durationMs": 135
+        },
+        {
+          "name": "顾客取消已支付订单返回 40906；取消他人订单 40402",
+          "expected": "已支付 40906；他人 40402；状态库存不变",
+          "actual": "已支付取消 40906；他人取消 40402；订单/库存不变",
+          "status": "PASS",
+          "evidence": [
+            "http:#258",
+            "http:#259",
+            "http:#260",
+            "http:#261",
+            "http:#262",
+            "sql:#159",
+            "sql:#160"
+          ],
+          "durationMs": 139
+        },
+        {
+          "name": "商家取消/拒单：限本店、原因必填、保留 payTime、全量回补",
+          "expected": "商家取消本店已支付/待付款 200；他店 40402；payTime 保留；库存回补",
+          "actual": "拒单 status=4、payTime 保留、两商品库存回补；他店/不存在订单 40402",
+          "status": "PASS",
+          "evidence": [
+            "http:#263",
+            "http:#264",
+            "http:#265",
+            "http:#266",
+            "http:#267",
+            "sql:#161",
+            "sql:#162",
+            "sql:#163",
+            "sql:#164"
+          ],
+          "durationMs": 190
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-24",
+      "title": "并发取消与回补故障回滚",
+      "requirement": [
+        "ORDER-04"
+      ],
+      "apis": [
+        "API-26",
+        "API-28"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:29.763Z",
+      "finishedAt": "2026-12-11T13:02:30.245Z",
+      "durationMs": 482,
+      "steps": [
+        {
+          "name": "并发重复取消仅一个生效、只回补一次",
+          "expected": "两个并发取消：一个 200、一个 40905；库存恰好恢复一次",
+          "actual": "并发取消结果 409/200（40905）；库存 94→95",
+          "status": "PASS",
+          "evidence": [
+            "http:#268",
+            "http:#270",
+            "http:#269",
+            "sql:#165",
+            "sql:#166",
+            "sql:#167"
+          ],
+          "durationMs": 113
+        },
+        {
+          "name": "回补第 2 个商品前注入故障：状态与全部库存一起回滚",
+          "expected": "API-28 500/50001；订单仍 status=7、payTime 不变、两商品库存均未回补；故障移除后重试成功",
+          "actual": "注入回补故障→500/50001 且订单/库存全部回滚；移除故障后重试取消 200 并完成回补",
+          "status": "PASS",
+          "evidence": [
+            "http:#271",
+            "http:#272",
+            "http:#273",
+            "http:#274",
+            "sql:#168",
+            "sql:#169",
+            "sql:#170",
+            "sql:#171",
+            "sql:#172",
+            "sql:#173",
+            "sql:#174",
+            "sql:#175",
+            "sql:#176",
+            "sql:#177"
+          ],
+          "durationMs": 369
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-25",
+      "title": "配送订单完整履约链",
+      "requirement": [
+        "ORDER-03"
+      ],
+      "apis": [
+        "API-25",
+        "API-41",
+        "API-08",
+        "API-09"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:30.245Z",
+      "finishedAt": "2026-12-11T13:02:30.478Z",
+      "durationMs": 233,
+      "steps": [
+        {
+          "name": "配送订单完整履约链 0→7→1→5→2→3，事件时间正确",
+          "expected": "每步 200；payTime≤acceptTime≤startTime≤deliveryTime≤completeTime；完成后 status=3",
+          "actual": "订单 283：7→1→5→2→3 各事件时间顺序正确；完成后库存保持扣减；完成后取消 40906",
+          "status": "PASS",
+          "evidence": [
+            "http:#275",
+            "http:#276",
+            "http:#277",
+            "http:#278",
+            "http:#279",
+            "http:#280",
+            "http:#281",
+            "sql:#178",
+            "sql:#179"
+          ],
+          "durationMs": 157
+        },
+        {
+          "name": "完成订单在销售统计中可见（complete_time 口径）",
+          "expected": "API-09 当日统计金额/订单量与 DB 聚合一致，包含该完成订单",
+          "actual": "当日销售额=128.00、订单量=1，与 DB 聚合一致（含订单 283）",
+          "status": "PASS",
+          "evidence": [
+            "http:#282",
+            "http:#283",
+            "sql:#180",
+            "sql:#181"
+          ],
+          "durationMs": 75
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-26",
+      "title": "自提订单完整履约链",
+      "requirement": [
+        "ORDER-03"
+      ],
+      "apis": [
+        "API-25",
+        "API-41",
+        "API-08"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:30.478Z",
+      "finishedAt": "2026-12-11T13:02:30.580Z",
+      "durationMs": 102,
+      "steps": [
+        {
+          "name": "自提订单完整履约链 0→7→1→5→6→3，错误配送分支 40906",
+          "expected": "5→6 成功、6→3 完成；5→2 与 6→2 均 40906；deliveryTime 为空、readyTime 非空",
+          "actual": "自提订单 284：5→6 成功、6→3 完成；5→2/6→2 均 40906；readyTime 非空、deliveryTime 空",
+          "status": "PASS",
+          "evidence": [
+            "http:#284",
+            "http:#285",
+            "http:#286",
+            "http:#287",
+            "http:#288",
+            "http:#289",
+            "http:#290",
+            "http:#291"
+          ],
+          "durationMs": 102
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-27",
+      "title": "非法状态推进与终态保护",
+      "requirement": [
+        "ORDER-03",
+        "ORDER-04"
+      ],
+      "apis": [
+        "API-08",
+        "API-28"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:30.580Z",
+      "finishedAt": "2026-12-11T13:02:31.021Z",
+      "durationMs": 440,
+      "steps": [
+        {
+          "name": "跳级、回退、错误分支与终态变更全部拒绝（40906）",
+          "expected": "7→1、1→3、5→3、2→6、3→5 等非法推进均 40906，事件时间与库存不被重写",
+          "actual": "7→1/1→3/5→3/5→1/2→6/2→1/3→5 全部 40906；终态时间与库存未被重写",
+          "status": "PASS",
+          "evidence": [
+            "http:#292",
+            "http:#293",
+            "http:#294",
+            "http:#295",
+            "http:#296",
+            "http:#297",
+            "http:#298",
+            "http:#299",
+            "http:#300",
+            "http:#301",
+            "http:#302",
+            "http:#303",
+            "http:#304",
+            "http:#305",
+            "sql:#182",
+            "sql:#183",
+            "sql:#184",
+            "sql:#185",
+            "sql:#186"
+          ],
+          "durationMs": 358
+        },
+        {
+          "name": "已取消订单不可再推进或支付",
+          "expected": "取消后 PATCH/支付均 40906 或 40904/40905，状态保持 4",
+          "actual": "已取消订单推进/支付均被拒绝，状态保持 4",
+          "status": "PASS",
+          "evidence": [
+            "http:#306",
+            "http:#307",
+            "http:#308",
+            "http:#309",
+            "sql:#187"
+          ],
+          "durationMs": 82
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-28",
+      "title": "接单与取消并发竞争",
+      "requirement": [
+        "ORDER-03",
+        "ORDER-04"
+      ],
+      "apis": [
+        "API-41",
+        "API-28"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:31.021Z",
+      "finishedAt": "2026-12-11T13:02:31.150Z",
+      "durationMs": 129,
+      "steps": [
+        {
+          "name": "本店待接单订单并发接单与商家取消：仅一方提交",
+          "expected": "并发 accept/cancel：一个 200、另一个 40906；若接单成功则库存保持扣减，若取消成功则全量回补",
+          "actual": "并发结果 accept=200/200 cancel=409/40906；最终 status=1，库存一致",
+          "status": "PASS",
+          "evidence": [
+            "http:#310",
+            "http:#311",
+            "http:#313",
+            "http:#312",
+            "sql:#188",
+            "sql:#189",
+            "sql:#190"
+          ],
+          "durationMs": 128
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-29",
+      "title": "历史订单快照不可变",
+      "requirement": [
+        "DATA-07"
+      ],
+      "apis": [
+        "API-04",
+        "API-24",
+        "API-37"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:31.150Z",
+      "finishedAt": "2026-12-11T13:02:31.352Z",
+      "durationMs": 202,
+      "steps": [
+        {
+          "name": "下单后修改店铺名/商品名/规格/价格/用户昵称，历史快照保持不变",
+          "expected": "订单 merchantName、明细 productName/productSpec/price、totalAmount 均保持下单时快照",
+          "actual": "订单 288：改店名/商品名/规格/价格/昵称后，merchantName、productName/spec/price、totalAmount 全部保持旧快照；已还原夹具名称",
+          "status": "PASS",
+          "evidence": [
+            "http:#314",
+            "http:#315",
+            "http:#316",
+            "http:#317",
+            "http:#318",
+            "http:#319",
+            "http:#320",
+            "http:#321",
+            "sql:#191",
+            "sql:#192",
+            "sql:#193"
+          ],
+          "durationMs": 202
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-30",
+      "title": "销售统计完成时间口径与边界",
+      "requirement": [
+        "STAT-01"
+      ],
+      "apis": [
+        "API-09",
+        "API-44"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:31.352Z",
+      "finishedAt": "2026-12-11T13:02:32.146Z",
+      "durationMs": 794,
+      "steps": [
+        {
+          "name": "构造跨日跨月完成订单与取消/未完成混杂数据（SQL 时间边界，已记录）",
+          "expected": "7 笔测试订单分别落在 11 月/12 月边界；取消与未完成订单不参与统计",
+          "actual": "7 笔订单：完成 289(29.00)/290(40.00)/291(5.00)/292(6.00)；取消 293；未付款 294；已支付未完成 295",
+          "status": "PASS",
+          "evidence": [
+            "http:#322",
+            "http:#323",
+            "http:#324",
+            "http:#325",
+            "http:#326",
+            "http:#327",
+            "http:#328",
+            "http:#329",
+            "http:#330",
+            "http:#331",
+            "http:#332",
+            "http:#333",
+            "http:#334",
+            "http:#335",
+            "http:#336",
+            "http:#337",
+            "http:#338",
+            "http:#339",
+            "http:#340",
+            "http:#341",
+            "http:#342",
+            "http:#343",
+            "http:#344",
+            "http:#345",
+            "http:#346",
+            "http:#347",
+            "http:#348",
+            "http:#349",
+            "http:#350",
+            "http:#351",
+            "sql:#194",
+            "sql:#195",
+            "sql:#196",
+            "sql:#197",
+            "sql:#198",
+            "sql:#199",
+            "sql:#200",
+            "sql:#201"
+          ],
+          "durationMs": 730
+        },
+        {
+          "name": "11/30 单日统计：仅 11/30 23:59:59 完成订单计入",
+          "expected": "API-09 day 2026-11-30..2026-12-01：totals 40.00/1，series 1 天",
+          "actual": "totals=40.00/1，series=[2026-11-30:40.00,1]",
+          "status": "PASS",
+          "evidence": [
+            "http:#352"
+          ],
+          "durationMs": 17
+        },
+        {
+          "name": "11 月月统计：终点不含 12/1 00:00，多明细订单不重复计数",
+          "expected": "API-09 month 2026-11-01..2026-12-01：totals 69.00/2；series 长度 1",
+          "actual": "11 月 totals=69.00/2（A 29.00 + B 40.00）；12/1 00:00 完成单不计入；取消/未完成不计入",
+          "status": "PASS",
+          "evidence": [
+            "http:#353"
+          ],
+          "durationMs": 15
+        },
+        {
+          "name": "12/1 单日统计：按完成时间计入 12 月（含 00:00 边界）",
+          "expected": "API-09 day 2026-12-01..2026-12-02：totals 11.00/2",
+          "actual": "12/1 totals=11.00/2（C 5.00 + D 6.00），验证按 complete_time 与半开区间",
+          "status": "PASS",
+          "evidence": [
+            "http:#354"
+          ],
+          "durationMs": 16
+        },
+        {
+          "name": "平台按商家统计与商家统计口径一致（API-44）",
+          "expected": "API-44 merchantId=A 月统计等于 API-09",
+          "actual": "API-44 merchantId=A：69.00/2，与商家统计一致",
+          "status": "PASS",
+          "evidence": [
+            "http:#355"
+          ],
+          "durationMs": 16
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-31",
+      "title": "统计无数据补零与缺失日期",
+      "requirement": [
+        "STAT-01",
+        "STAT-02"
+      ],
+      "apis": [
+        "API-09",
+        "API-32"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:32.146Z",
+      "finishedAt": "2026-12-11T13:02:32.457Z",
+      "durationMs": 311,
+      "steps": [
+        {
+          "name": "无数据范围：汇总 0.00/0、日序列补零、热销空数组",
+          "expected": "API-09 day 2020-01-01..2020-01-05：totals 0.00/0、series 4 天全零；API-32 items=[]",
+          "actual": "无数据：totals 0.00/0、series 4 个零桶、hot items=[]",
+          "status": "PASS",
+          "evidence": [
+            "http:#356",
+            "http:#357"
+          ],
+          "durationMs": 30
+        },
+        {
+          "name": "中间缺失日期补零（10/1 与 10/3 有数据，10/2、10/4 为 0）",
+          "expected": "API-09 day 2026-10-01..2026-10-05：series [7.00,0,8.00,0]、totals 15.00/2",
+          "actual": "10/1..10/4 series=7.00,0.00,8.00,0.00，totals=15.00/2",
+          "status": "PASS",
+          "evidence": [
+            "http:#358",
+            "http:#359",
+            "http:#360",
+            "http:#361",
+            "http:#362",
+            "http:#363",
+            "http:#364",
+            "http:#365",
+            "http:#366",
+            "http:#367",
+            "http:#368",
+            "http:#369",
+            "http:#370",
+            "sql:#202",
+            "sql:#203"
+          ],
+          "durationMs": 266
+        },
+        {
+          "name": "月序列补零与汇总一致",
+          "expected": "API-09 month 2026-10-01..2026-11-01：series 长度 1、2026-10=15.00/2",
+          "actual": "2026-10 月桶 15.00/2，与合计一致",
+          "status": "PASS",
+          "evidence": [
+            "http:#371"
+          ],
+          "durationMs": 15
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-32",
+      "title": "热销排行排序/快照/下架历史",
+      "requirement": [
+        "STAT-02"
+      ],
+      "apis": [
+        "API-32",
+        "API-45"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:32.457Z",
+      "finishedAt": "2026-12-11T13:02:32.892Z",
+      "durationMs": 435,
+      "steps": [
+        {
+          "name": "构造 >10 商品、并列销量、改名与下架的历史完成数据",
+          "expected": "3 笔完成订单（9/5、9/10、9/20）+ SP6 改名 + SP7 下架；完成时间 SQL 构造",
+          "actual": "HO1=298(SP6 旧名)、HO2=299(SP6 新名)、HO3=300(SP13/SP14)；SP7 已下架",
+          "status": "PASS",
+          "evidence": [
+            "http:#372",
+            "http:#373",
+            "http:#374",
+            "http:#375",
+            "http:#376",
+            "http:#377",
+            "http:#378",
+            "http:#379",
+            "http:#380",
+            "http:#381",
+            "http:#382",
+            "http:#383",
+            "http:#384",
+            "http:#385",
+            "http:#386",
+            "http:#387",
+            "http:#388",
+            "http:#389",
+            "http:#390",
+            "http:#391",
+            "sql:#204",
+            "sql:#205",
+            "sql:#206"
+          ],
+          "durationMs": 375
+        },
+        {
+          "name": "热销排行：销量/明细额/ID 稳定排序取前 10，读最新完成快照标签，下架不丢历史",
+          "expected": "API-32 9 月排行 10 项，rank 1..10，序列与金额符合预期，SP6 显示新名，SP7 仍在榜",
+          "actual": "rank1..10=423,424,426,425,433,422,427,428,432,434；SP6 名称=统计蛋糕6-新名；SP7（已下架）仍在榜第 8 名",
+          "status": "PASS",
+          "evidence": [
+            "http:#392"
+          ],
+          "durationMs": 13
+        },
+        {
+          "name": "同款不同规格独立排行（窄日期范围）",
+          "expected": "API-32 9/19..9/21：SP13(6寸)/SP14(8寸) 两行独立，同名不同规格",
+          "actual": "SP13(6寸)/SP14(8寸) 独立两行，同名 统计蛋糕-同款",
+          "status": "PASS",
+          "evidence": [
+            "http:#393"
+          ],
+          "durationMs": 15
+        },
+        {
+          "name": "平台热销按商家筛选与商家排行一致（API-45）",
+          "expected": "API-45 merchantId=A 9 月排行等于 API-32",
+          "actual": "API-45 merchantId=A 与 API-32 排行完全一致（10 项）",
+          "status": "PASS",
+          "evidence": [
+            "http:#394",
+            "http:#395"
+          ],
+          "durationMs": 31
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-33",
+      "title": "参数校验与统一异常契约",
+      "requirement": [
+        "参数",
+        "异常处理"
+      ],
+      "apis": [
+        "API-02",
+        "API-06",
+        "API-07",
+        "API-09",
+        "API-33"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:32.893Z",
+      "finishedAt": "2026-12-11T13:02:33.544Z",
+      "durationMs": 651,
+      "steps": [
+        {
+          "name": "下单参数校验：非法手机号口径（负责人决定不做手机号校验，ACCEPTED-POLICY）",
+          "expected": "期待口径：不做大陆手机号校验；非法手机号由 DB CHECK 拒绝返回 HTTP 500/50001，且不写订单/扣库",
+          "actual": "HTTP 500/50001（负责人决定不做手机号校验，DB CHECK 拒绝并整单回滚）；业务数据已回滚",
+          "status": "PASS",
+          "evidence": [
+            "http:#396",
+            "sql:#207",
+            "sql:#208",
+            "sql:#209",
+            "sql:#210",
+            "sql:#211",
+            "sql:#212"
+          ],
+          "durationMs": 183
+        },
+        {
+          "name": "分页/枚举/时间参数校验（40001 + fieldErrors）",
+          "expected": "page/size/status/时间成对与跨度/keyword 长度/统计日期/月份月初等非法输入均 40001 且带字段定位",
+          "actual": "19 组非法查询参数均 40001+fieldErrors（覆盖 8 个接口）",
+          "status": "PASS",
+          "evidence": [
+            "http:#397",
+            "http:#398",
+            "http:#399",
+            "http:#400",
+            "http:#401",
+            "http:#402",
+            "http:#403",
+            "http:#404",
+            "http:#405",
+            "http:#406",
+            "http:#407",
+            "http:#408",
+            "http:#409",
+            "http:#410",
+            "http:#411",
+            "http:#412",
+            "http:#413",
+            "http:#414",
+            "http:#415"
+          ],
+          "durationMs": 71
+        },
+        {
+          "name": "写接口参数校验与受保护字段（40001/40302）",
+          "expected": "缺必填/超长/非法枚举 40001；受保护字段 40302；错误响应不泄露 SQL/堆栈",
+          "actual": "8 组写接口非法输入按预期返回 40001/40302，响应无 SQL/堆栈泄露",
+          "status": "PASS",
+          "evidence": [
+            "http:#416",
+            "http:#417",
+            "http:#418",
+            "http:#419",
+            "http:#420",
+            "http:#421",
+            "http:#422",
+            "http:#423"
+          ],
+          "durationMs": 41
+        },
+        {
+          "name": "非法请求不写脏数据（订单/用户/商品行数快照）",
+          "expected": "校验失败后订单、明细、用户、商品行数与执行前一致",
+          "actual": "非法请求后六表行数不变：{\"users\":21,\"merchants\":4,\"categories\":11,\"products\":39,\"orders\":50,\"items\":67}",
+          "status": "PASS",
+          "evidence": [
+            "http:#424",
+            "http:#425",
+            "sql:#213",
+            "sql:#214",
+            "sql:#215",
+            "sql:#216",
+            "sql:#217",
+            "sql:#218",
+            "sql:#219",
+            "sql:#220",
+            "sql:#221",
+            "sql:#222",
+            "sql:#223",
+            "sql:#224"
+          ],
+          "durationMs": 356
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-34",
+      "title": "订单量/分页/隔离与响应计时",
+      "requirement": [
+        "NFR-01"
+      ],
+      "apis": [
+        "API-07",
+        "API-23",
+        "API-42"
+      ],
+      "status": "BLOCKED",
+      "startedAt": "2026-12-11T13:02:33.544Z",
+      "finishedAt": "2026-12-11T13:02:33.746Z",
+      "durationMs": 202,
+      "steps": [
+        {
+          "name": "商家/用户/平台订单分页与筛选正确、无越权数据、响应≤2 秒",
+          "expected": "API-07/23/42 分页元数据正确、页大小生效、超末页 records=[]、筛选生效；三轮计时均≤2000ms",
+          "actual": "分页/超末页/订单号/状态/类型/时间筛选正确；API-07 计时 5/3/16ms、API-23 3/12/17ms、API-42 5/15/16ms，均≤2000ms",
+          "status": "PASS",
+          "evidence": [
+            "http:#426",
+            "http:#427",
+            "http:#428",
+            "http:#429",
+            "http:#430",
+            "http:#431",
+            "http:#432",
+            "http:#433",
+            "http:#434",
+            "http:#435",
+            "http:#436",
+            "http:#437",
+            "http:#438",
+            "http:#439",
+            "sql:#225"
+          ],
+          "durationMs": 202
+        },
+        {
+          "name": "1 万订单规模下平台/商家/用户分页性能（TC-34 性能部分）",
+          "expected": "本脚本可执行的 API 侧证据",
+          "actual": "本脚本在功能验收库只验证分页/筛选/隔离正确性并记录小数据量计时；1 万订单与逐项性能计时由 task-5 在独立 perf 库执行并已完成汇报（130/130 轮 ≤2000ms、最大 147.5ms，随后清理）。本脚本未复跑该规模，不把 task-5 结论写成本脚本 PASS，由负责人合并性能证据后判定。",
+          "status": "BLOCKED",
+          "evidence": []
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-35",
+      "title": "权限矩阵与搜索注入安全",
+      "requirement": [
+        "NFR-02",
+        "权限"
+      ],
+      "apis": [
+        "API-07",
+        "API-17",
+        "API-23",
+        "API-39"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:33.746Z",
+      "finishedAt": "2026-12-11T13:02:34.089Z",
+      "durationMs": 343,
+      "steps": [
+        {
+          "name": "三角色权限矩阵：角色不足 40302，未认证 40102",
+          "expected": "用户直调商家/平台接口、商家直调平台接口、跨角色读取均 40302；匿名保护接口 40102",
+          "actual": "14 组越权/匿名请求全部返回 40302/40102",
+          "status": "PASS",
+          "evidence": [
+            "http:#440",
+            "http:#441",
+            "http:#442",
+            "http:#443",
+            "http:#444",
+            "http:#445",
+            "http:#446",
+            "http:#447",
+            "http:#448",
+            "http:#449",
+            "http:#450",
+            "http:#451",
+            "http:#452",
+            "http:#453"
+          ],
+          "durationMs": 171
+        },
+        {
+          "name": "关键字按字面匹配（SQL/HTML/通配符注入无效）",
+          "expected": "keyword 含 SQL/HTML/%/_ 时按字面包含匹配，不扩大结果；正常关键字可匹配",
+          "actual": "SQL/HTML/%/_ 均按字面匹配（0 结果）；正常关键字匹配成功；参数绑定未发生注入",
+          "status": "PASS",
+          "evidence": [
+            "http:#454",
+            "http:#455",
+            "http:#456",
+            "http:#457",
+            "http:#458",
+            "http:#459",
+            "http:#460"
+          ],
+          "durationMs": 98
+        },
+        {
+          "name": "客户端伪造 merchantId/userId 归属参数被拒绝",
+          "expected": "商家接口携带 merchantId/userId 过滤参数返回 40302；顾客订单携带 userId 返回 40302",
+          "actual": "5 组伪造归属参数均 40302，服务器只采信认证上下文",
+          "status": "PASS",
+          "evidence": [
+            "http:#461",
+            "http:#462",
+            "http:#463",
+            "http:#464",
+            "http:#465"
+          ],
+          "durationMs": 74
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-36",
+      "title": "两浏览器两分辨率页面完整性（转浏览器任务）",
+      "requirement": [
+        "NFR-04",
+        "NFR-05",
+        "界面"
+      ],
+      "apis": [],
+      "status": "BLOCKED",
+      "startedAt": "2026-12-11T13:02:34.089Z",
+      "finishedAt": "2026-12-11T13:02:34.134Z",
+      "durationMs": 45,
+      "steps": [
+        {
+          "name": "TC-36 两浏览器×两分辨率页面完整性/交互反馈",
+          "expected": "本脚本可执行的 API 侧证据",
+          "actual": "由 task-4（final-browser-acceptance.mjs）用真实 Chrome/Edge 执行；本脚本只提供 API 侧 401/403/404/500 响应与错误码证据（已由 TC-33/TC-35 覆盖），不把未执行的页面测试写 PASS。",
+          "status": "BLOCKED",
+          "evidence": []
+        },
+        {
+          "name": "API 侧错误态契约证据（供浏览器验收引用）",
+          "expected": "401/403/404/409/400 响应均为 {code,msg,data}，前端可据 code 恢复",
+          "actual": "401/403/404 响应结构符合前端错误处理契约（页面级反馈由 task-4 验收）",
+          "status": "PASS",
+          "evidence": [
+            "http:#466",
+            "http:#467",
+            "http:#468"
+          ],
+          "durationMs": 45
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-37",
+      "title": "数据库初始化与 45 接口一致性",
+      "requirement": [
+        "NFR-06",
+        "NFR-07",
+        "DATA-01"
+      ],
+      "apis": [],
+      "status": "BLOCKED",
+      "startedAt": "2026-12-11T13:02:34.134Z",
+      "finishedAt": "2026-12-11T13:02:35.881Z",
+      "durationMs": 1747,
+      "steps": [
+        {
+          "name": "按仓库 DDL 在隔离 schema 重建六表并核对结构",
+          "expected": "新 schema 6 表/74 列/8 外键/29 CHECK/14 普通索引 + 9 唯一键 + 6 主键；重建后删除临时 schema",
+          "actual": "临时 schema 重建成功：6 表/74 列/8 外键/29 CHECK/9 唯一/6 主键/14 需求索引齐全；随后删除临时 schema",
+          "status": "PASS",
+          "evidence": [
+            "sql:#226",
+            "sql:#227",
+            "sql:#228",
+            "sql:#229",
+            "sql:#230",
+            "sql:#231",
+            "sql:#232"
+          ],
+          "durationMs": 1740
+        },
+        {
+          "name": "45 项接口与后端控制器路由一致（静态 + 运行时调用双证据）",
+          "expected": "controller 路由注解总数=45；api-coverage 覆盖 45 个 API；前后端分别启动可访问",
+          "actual": "controller 路由注解 45 个；API 路由表 45 个；后端 8080 与 Vite 5173 分别可访问（真实 JAR + dev server）",
+          "status": "PASS",
+          "evidence": [
+            "http:#469"
+          ],
+          "durationMs": 7
+        },
+        {
+          "name": "Knife4j/OpenAPI 在线调试 45 项接口",
+          "expected": "本脚本可执行的 API 侧证据",
+          "actual": "后端 pom.xml 未包含 springdoc/knife4j 依赖，/doc.html、/v3/api-docs 不可用（HTTP 401/不可用），无法完成“Knife4j 在线调试授权接口”验收；历史报告已记录 Knife4j 手工验收未执行。需负责人决策是否补装，本脚本不修改产品依赖。",
+          "status": "BLOCKED",
+          "evidence": []
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-38",
+      "title": "金额精度与 DECIMAL 上限",
+      "requirement": [
+        "金额",
+        "DATA-02"
+      ],
+      "apis": [
+        "API-03",
+        "API-04",
+        "API-06"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:35.881Z",
+      "finishedAt": "2026-12-11T13:02:36.288Z",
+      "durationMs": 407,
+      "steps": [
+        {
+          "name": "商品单价精度与上限校验（40001，不静默舍入）",
+          "expected": "price=10.123/0/100000000 均 40001+fieldErrors.price；price=99999999.99 允许创建",
+          "actual": "4 组非法单价 40001+fieldErrors.price；99999999.99 允许创建",
+          "status": "PASS",
+          "evidence": [
+            "http:#470",
+            "http:#471",
+            "http:#472",
+            "http:#473",
+            "http:#474",
+            "http:#475"
+          ],
+          "durationMs": 44
+        },
+        {
+          "name": "订单金额超 DECIMAL(10,2) 上限整单拒绝且不扣库",
+          "expected": "单价 99999999.99 × 数量 2 = 199999999.98 超过上限 → 40001，无订单/明细/扣库",
+          "actual": "单价×2=199999999.98 超上限 → 40001（fieldErrors={\"items\":[\"订单金额超出上限\"]}），库存/订单不变",
+          "status": "PASS",
+          "evidence": [
+            "http:#476",
+            "sql:#233",
+            "sql:#234",
+            "sql:#235",
+            "sql:#236",
+            "sql:#237",
+            "sql:#238"
+          ],
+          "durationMs": 186
+        },
+        {
+          "name": "金额精确计算：小数乘法与求和无浮点误差（fixed 2 位字符串）",
+          "expected": "10.10×9+12.34×3=127.92；明细小计与总额均为精确两位小数字符串",
+          "actual": "totalAmount=127.92，明细 90.90/37.02，DB 小计分和 12792（分），无浮点误差",
+          "status": "PASS",
+          "evidence": [
+            "http:#477",
+            "http:#478",
+            "http:#479",
+            "http:#480",
+            "http:#481",
+            "http:#482",
+            "sql:#239",
+            "sql:#240"
+          ],
+          "durationMs": 144
+        },
+        {
+          "name": "最高单价单件订单允许（等于上限，不溢出）",
+          "expected": "单价 99999999.99 × 数量 1 = 99999999.99 允许创建",
+          "actual": "单件 99999999.99 订单允许创建（HTTP 201），随后取消回补",
+          "status": "PASS",
+          "evidence": [
+            "http:#483",
+            "http:#484"
+          ],
+          "durationMs": 33
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-39",
+      "title": "平台商家管理与回滚",
+      "requirement": [
+        "MERCH-01",
+        "DATA-08"
+      ],
+      "apis": [
+        "API-35",
+        "API-36",
+        "API-37",
+        "API-38"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:36.288Z",
+      "finishedAt": "2026-12-11T13:02:37.295Z",
+      "durationMs": 1007,
+      "steps": [
+        {
+          "name": "平台商家查询/创建/编辑/启停（含唯一性、回滚、快照）",
+          "expected": "API-35/36/37/38 正常路径 200/201；重复账号 40901；创建故障整单回滚；停用不删数据",
+          "actual": "平台列表/创建/编辑/启停正常；重复账号 40901；创建故障回滚（账号/店铺均无残留）后重试 201；改名快照保持；停用不删数据且账号仍可登录",
+          "status": "PASS",
+          "evidence": [
+            "http:#485",
+            "http:#486",
+            "http:#487",
+            "http:#488",
+            "http:#489",
+            "http:#490",
+            "http:#491",
+            "http:#492",
+            "http:#493",
+            "http:#494",
+            "http:#495",
+            "http:#496",
+            "http:#497",
+            "http:#498",
+            "http:#499",
+            "sql:#241",
+            "sql:#242",
+            "sql:#243",
+            "sql:#244",
+            "sql:#245",
+            "sql:#246",
+            "sql:#247",
+            "sql:#248",
+            "sql:#249",
+            "sql:#250",
+            "sql:#251",
+            "sql:#252",
+            "sql:#253",
+            "sql:#254",
+            "sql:#255",
+            "sql:#256",
+            "sql:#257",
+            "sql:#258"
+          ],
+          "durationMs": 950
+        },
+        {
+          "name": "非 ADMIN 调用平台商家管理接口 40302",
+          "expected": "MERCHANT/CUSTOMER 调用 API-35/36/37/38 均 40302",
+          "actual": "4 组非 ADMIN 平台商家请求均 40302",
+          "status": "PASS",
+          "evidence": [
+            "http:#500",
+            "http:#501",
+            "http:#502",
+            "http:#503"
+          ],
+          "durationMs": 57
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-40",
+      "title": "平台用户管理与令牌失效",
+      "requirement": [
+        "USER-05"
+      ],
+      "apis": [
+        "API-39",
+        "API-40"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:37.295Z",
+      "finishedAt": "2026-12-11T13:02:37.748Z",
+      "durationMs": 453,
+      "steps": [
+        {
+          "name": "平台用户分页查询：仅 CUSTOMER、支持关键字/状态筛选、不返回密码",
+          "expected": "API-39 200；records 全部 role=CUSTOMER 且无 password/tokenVersion；关键字可定位",
+          "actual": "平台用户 16 个均为 CUSTOMER 且无敏感字段；关键字/状态筛选生效",
+          "status": "PASS",
+          "evidence": [
+            "http:#504",
+            "http:#505",
+            "http:#506"
+          ],
+          "durationMs": 47
+        },
+        {
+          "name": "停用用户：旧 JWT 立即失效，登录 40301；启用后旧 JWT 40102、需重新登录",
+          "expected": "停用→旧 JWT 40301、登录 40301；启用→旧 JWT 40102；重新登录 200；历史数据保留",
+          "actual": "停用→旧 JWT 40301、登录 40301；启用→旧 JWT 40102；重新登录 200；token_version 0→1",
+          "status": "PASS",
+          "evidence": [
+            "http:#507",
+            "http:#508",
+            "http:#509",
+            "http:#510",
+            "http:#511",
+            "http:#512",
+            "sql:#259",
+            "sql:#260",
+            "sql:#261"
+          ],
+          "durationMs": 238
+        },
+        {
+          "name": "禁止管理 ADMIN/MERCHANT 或修改角色",
+          "expected": "停用 ADMIN/MERCHANT 40405；body 带 role 40302；用户角色保持",
+          "actual": "停用 ADMIN/MERCHANT 均 40405；带 role 字段 40302；三方角色状态保持",
+          "status": "PASS",
+          "evidence": [
+            "http:#513",
+            "http:#514",
+            "http:#515",
+            "sql:#262",
+            "sql:#263",
+            "sql:#264"
+          ],
+          "durationMs": 130
+        },
+        {
+          "name": "非 ADMIN 调用平台用户接口 40302",
+          "expected": "MERCHANT/CUSTOMER 调用 API-39/40 均 40302",
+          "actual": "3 组非 ADMIN 平台用户请求均 40302",
+          "status": "PASS",
+          "evidence": [
+            "http:#516",
+            "http:#517",
+            "http:#518"
+          ],
+          "durationMs": 37
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-41",
+      "title": "商家浏览隔离与店铺停用",
+      "requirement": [
+        "MERCH-02",
+        "PROD-01"
+      ],
+      "apis": [
+        "API-33",
+        "API-34",
+        "API-02",
+        "API-16",
+        "API-38"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:37.748Z",
+      "finishedAt": "2026-12-11T13:02:38.061Z",
+      "durationMs": 313,
+      "steps": [
+        {
+          "name": "A/B 两家商家公开浏览隔离：A 页面仅显示 A 商品，B 独立可浏览",
+          "expected": "API-33 列表含 A/B；API-16/02 分别只返回对应店铺；API-34 返回清晰店名/电话/地址",
+          "actual": "公开列表含 A/B；B 店名/电话/地址正确；A/B 分类商品互不混店",
+          "status": "PASS",
+          "evidence": [
+            "http:#519",
+            "http:#520",
+            "http:#521",
+            "http:#522",
+            "http:#523"
+          ],
+          "durationMs": 78
+        },
+        {
+          "name": "停用 B 后：公开入口隐藏、直接详情 40404、A 不受影响",
+          "expected": "API-38 停用 B；API-33 不含 B、API-34/02/16 对 B 均 40404；A 仍可浏览",
+          "actual": "停用 B：公开列表隐藏、详情/商品/分类/商品直达均 40404；A 仍可浏览；停用前 B 未付款订单 303 已创建",
+          "status": "PASS",
+          "evidence": [
+            "http:#524",
+            "http:#525",
+            "http:#526",
+            "http:#527",
+            "http:#528",
+            "http:#529",
+            "http:#530",
+            "http:#531",
+            "http:#532",
+            "sql:#265",
+            "sql:#266"
+          ],
+          "durationMs": 203
+        },
+        {
+          "name": "A 店铺详情包含清晰店名/地址/电话，B 停用有明确提示",
+          "expected": "API-34 A 返回 name/phone/address；B 40404 提示商家不存在或不可用",
+          "actual": "A：验收店铺A-P1320261211210106/18810000001/验收地址A1号；B 提示“商家不存在或不可用”",
+          "status": "PASS",
+          "evidence": [
+            "http:#533",
+            "http:#534"
+          ],
+          "durationMs": 31
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-42",
+      "title": "商家资源隔离与归属防护",
+      "requirement": [
+        "商家隔离",
+        "BR-12"
+      ],
+      "apis": [
+        "API-07",
+        "API-09",
+        "API-18",
+        "API-27"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:38.061Z",
+      "finishedAt": "2026-12-11T13:02:38.543Z",
+      "durationMs": 482,
+      "steps": [
+        {
+          "name": "A 商家使用 B 的商家/分类/商品/订单 ID 查询或写入均被拒绝",
+          "expected": "商品类 40401、分类类 40403、订单/接单/取消 40402、用他店分类建商品 40403；B 数据不变",
+          "actual": "13 组跨店访问全部 404（商品 40401/分类 40403/订单 40402）；B 数据保持不变",
+          "status": "PASS",
+          "evidence": [
+            "http:#535",
+            "http:#536",
+            "http:#537",
+            "http:#538",
+            "http:#539",
+            "http:#540",
+            "http:#541",
+            "http:#542",
+            "http:#543",
+            "http:#544",
+            "http:#545",
+            "http:#546",
+            "http:#547",
+            "sql:#267",
+            "sql:#268",
+            "sql:#269",
+            "sql:#270",
+            "sql:#271",
+            "sql:#272",
+            "sql:#273",
+            "sql:#274"
+          ],
+          "durationMs": 400
+        },
+        {
+          "name": "A 商家列表/统计只含本店数据（强制 merchant_id 取认证上下文）",
+          "expected": "API-07/09 结果仅 A；同参数下与 DB A 聚合一致；伪造 merchantId 参数 40302",
+          "actual": "A 订单列表均本店；A 10 月统计=15.00/2 与 DB 聚合一致；伪造 merchantId 40302",
+          "status": "PASS",
+          "evidence": [
+            "http:#548",
+            "http:#549",
+            "http:#550",
+            "sql:#275"
+          ],
+          "durationMs": 82
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-43",
+      "title": "跨店混单与同请求号换店",
+      "requirement": [
+        "ORDER-01"
+      ],
+      "apis": [
+        "API-06"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:38.543Z",
+      "finishedAt": "2026-12-11T13:02:39.158Z",
+      "durationMs": 615,
+      "steps": [
+        {
+          "name": "同单混入 A/B 商品或 merchantId=A 全为 B 商品：40001 且无订单无扣库",
+          "expected": "API-06 40001（fieldErrors.items），订单/明细/库存不变",
+          "actual": "混店/全他店商品均 40001+fieldErrors.items；订单/明细/库存不变",
+          "status": "PASS",
+          "evidence": [
+            "http:#551",
+            "http:#552",
+            "sql:#276",
+            "sql:#277",
+            "sql:#278",
+            "sql:#279",
+            "sql:#280",
+            "sql:#281",
+            "sql:#282",
+            "sql:#283",
+            "sql:#284",
+            "sql:#285",
+            "sql:#286",
+            "sql:#287",
+            "sql:#288",
+            "sql:#289",
+            "sql:#290",
+            "sql:#291"
+          ],
+          "durationMs": 513
+        },
+        {
+          "name": "同 requestId 换店重试：40907，不复用原单为新店下单",
+          "expected": "首次 A 店下单 201；同请求号改 B 店 40907；不产生 B 店新订单",
+          "actual": "A 店请求号 6532d1d1… 已用；换 B 店重试 40907，B 店订单数不变",
+          "status": "PASS",
+          "evidence": [
+            "http:#553",
+            "http:#554",
+            "sql:#292",
+            "sql:#293",
+            "sql:#294"
+          ],
+          "durationMs": 101
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-44",
+      "title": "接单/拒单幂等与制作取消竞争",
+      "requirement": [
+        "ORDER-07"
+      ],
+      "apis": [
+        "API-41",
+        "API-28",
+        "API-08"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:39.158Z",
+      "finishedAt": "2026-12-11T13:02:39.715Z",
+      "durationMs": 557,
+      "steps": [
+        {
+          "name": "接单幂等：重复接单 40906，acceptTime 只写一次、不二次扣库",
+          "expected": "第一次 200→status=1/acceptTime；重复 40906；acceptTime 与库存不变",
+          "actual": "接单 acceptTime=2026-12-11T21:02:39.188+08:00；重复接单 40906 且时间/库存不变；未支付接单 40906",
+          "status": "PASS",
+          "evidence": [
+            "http:#555",
+            "http:#556",
+            "http:#557",
+            "http:#558",
+            "http:#559",
+            "http:#560",
+            "sql:#295",
+            "sql:#296",
+            "sql:#297"
+          ],
+          "durationMs": 200
+        },
+        {
+          "name": "拒单：保留 payTime、全量回补、限本店；重复取消 40905",
+          "expected": "status7→4；payTime 保留；库存回补；重复 40905；他店 40402",
+          "actual": "拒单 status=4、payTime=2026-12-11 21:02:39.389 保留、全量回补；重复 40905；他店 40402",
+          "status": "PASS",
+          "evidence": [
+            "http:#561",
+            "http:#562",
+            "http:#563",
+            "http:#564",
+            "http:#565",
+            "sql:#298",
+            "sql:#299",
+            "sql:#300",
+            "sql:#301",
+            "sql:#302"
+          ],
+          "durationMs": 215
+        },
+        {
+          "name": "已接单待制作订单并发“开始制作”与“商家取消”：仅一方提交",
+          "expected": "并发 PATCH 1→5 与 API-28：一个 200、另一个 40906；事件时间/库存符合获胜分支",
+          "actual": "并发结果 start=200/200 cancel=409/40906；最终 status=5，事件时间/库存一致",
+          "status": "PASS",
+          "evidence": [
+            "http:#566",
+            "http:#567",
+            "http:#568",
+            "http:#570",
+            "http:#569",
+            "sql:#303",
+            "sql:#304",
+            "sql:#305"
+          ],
+          "durationMs": 141
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-45",
+      "title": "停用店铺下单/支付/历史履约",
+      "requirement": [
+        "BR-12",
+        "PAY-01"
+      ],
+      "apis": [
+        "API-38",
+        "API-06",
+        "API-25",
+        "API-41",
+        "API-08"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:39.715Z",
+      "finishedAt": "2026-12-11T13:02:40.418Z",
+      "durationMs": 703,
+      "steps": [
+        {
+          "name": "停用 B 后新下单 40915 且不扣库、不写订单",
+          "expected": "API-06 40915；无订单/明细；B 商品库存不变",
+          "actual": "停用 B 新下单 40915；无订单、库存保持 20",
+          "status": "PASS",
+          "evidence": [
+            "http:#571",
+            "http:#572",
+            "sql:#306",
+            "sql:#307",
+            "sql:#308",
+            "sql:#309",
+            "sql:#310",
+            "sql:#311",
+            "sql:#312",
+            "sql:#313",
+            "sql:#314",
+            "sql:#315",
+            "sql:#316"
+          ],
+          "durationMs": 348
+        },
+        {
+          "name": "停用前未付款订单在停用后支付：先取消回补再返回 40915",
+          "expected": "API-25 40915；订单 status=4、cancelReason=MERCHANT_UNAVAILABLE、库存恢复、payTime 空",
+          "actual": "B 未付款订单支付→40915；status=4、reason=MERCHANT_UNAVAILABLE、库存回补至=28",
+          "status": "PASS",
+          "evidence": [
+            "http:#573",
+            "sql:#317",
+            "sql:#318",
+            "sql:#319",
+            "sql:#320",
+            "sql:#321",
+            "sql:#322"
+          ],
+          "durationMs": 186
+        },
+        {
+          "name": "停用店铺已支付订单仍由本店商家接单并完成履约",
+          "expected": "B 商家接单/制作/配送/完成均 200；事件时间完整；停用不影响历史履约",
+          "actual": "B 已支付订单在店铺停用状态下完成履约：status=3，accept/start/delivery/complete 时间齐全，库存保持 28",
+          "status": "PASS",
+          "evidence": [
+            "http:#574",
+            "http:#575",
+            "http:#576",
+            "http:#577",
+            "sql:#323",
+            "sql:#324",
+            "sql:#325"
+          ],
+          "durationMs": 168
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "TC-46",
+      "title": "平台只读订单与统计（含停用店）",
+      "requirement": [
+        "平台权限",
+        "STAT-R07"
+      ],
+      "apis": [
+        "API-42",
+        "API-43",
+        "API-44",
+        "API-45"
+      ],
+      "status": "PASS",
+      "startedAt": "2026-12-11T13:02:40.418Z",
+      "finishedAt": "2026-12-11T13:02:40.741Z",
+      "durationMs": 323,
+      "steps": [
+        {
+          "name": "平台订单按商家 A/B 筛选与详情只读，allowedActions 为空",
+          "expected": "API-42/43：按商家筛选正确；B 停用后历史订单仍可查；详情/列表 actions 均为空",
+          "actual": "平台按 A/B 筛选正确（A 46、B 2），停用店历史订单可查，actions 均为空",
+          "status": "PASS",
+          "evidence": [
+            "http:#578",
+            "http:#579",
+            "http:#580"
+          ],
+          "durationMs": 41
+        },
+        {
+          "name": "平台调用商家经营写接口一律 40302，平台订单路由无写操作",
+          "expected": "ADMIN 调接单/取消/推进/商品/分类写接口均 40302；POST /api/admin/orders/{id}/accept 无路由（404/405）",
+          "actual": "7 组平台经营写请求均 40302；/api/admin/orders/{id}/accept 无路由（HTTP 404）",
+          "status": "PASS",
+          "evidence": [
+            "http:#581",
+            "http:#582",
+            "http:#583",
+            "http:#584",
+            "http:#585",
+            "http:#586",
+            "http:#587",
+            "http:#588"
+          ],
+          "durationMs": 124
+        },
+        {
+          "name": "平台按店统计含停用店历史（API-44/45）",
+          "expected": "SQL 将 B 已完成订单完成时间构造到 11 月；API-44 merchantId=B 11 月=176.00/1；API-44 A=69.00/2；API-45 B 含商品快照",
+          "actual": "平台按店统计：停用店 B 11 月=176.00/1，A=69.00/2；B 热销 1 项（pB1×2=176.00），停用不丢历史",
+          "status": "PASS",
+          "evidence": [
+            "http:#589",
+            "http:#590",
+            "http:#591",
+            "sql:#326",
+            "sql:#327"
+          ],
+          "durationMs": 92
+        },
+        {
+          "name": "平台全平台统计口径正确（含停用店历史、序列与汇总一致）",
+          "expected": "API-44/45 无 merchantId：series 求和=汇总；含 A+B 贡献；热销排序/rank 连续",
+          "actual": "全平台 11 月：totals=245.00/3，series 与汇总一致且≥245.00；热销 4 项排序正确，含 A 贡献（SP3）与 B 贡献",
+          "status": "PASS",
+          "evidence": [
+            "http:#592",
+            "http:#593",
+            "sql:#328",
+            "sql:#329"
+          ],
+          "durationMs": 65
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "apiCoverage": [
+    {
+      "apiId": "API-01",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "name": "用户登录",
+      "calls": 30,
+      "successCalls": 20,
+      "statusesSeen": [
+        200,
+        401,
+        403,
+        423
+      ],
+      "codesSeen": [
+        200,
+        40101,
+        40301,
+        42301
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#2",
+        "http:#512"
+      ]
+    },
+    {
+      "apiId": "API-02",
+      "method": "GET",
+      "path": "/api/products",
+      "name": "公开商品分页查询",
+      "calls": 9,
+      "successCalls": 5,
+      "statusesSeen": [
+        200,
+        400,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40404
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#134",
+        "http:#529"
+      ]
+    },
+    {
+      "apiId": "API-03",
+      "method": "POST",
+      "path": "/api/merchant/products",
+      "name": "新增商品",
+      "calls": 44,
+      "successCalls": 35,
+      "statusesSeen": [
+        201,
+        400,
+        403,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40403
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#27",
+        "http:#584"
+      ]
+    },
+    {
+      "apiId": "API-04",
+      "method": "PUT",
+      "path": "/api/merchant/products/{id}",
+      "name": "编辑商品",
+      "calls": 10,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40401,
+        40403
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#144",
+        "http:#585"
+      ]
+    },
+    {
+      "apiId": "API-05",
+      "method": "DELETE",
+      "path": "/api/merchant/products/{id}",
+      "name": "删除无引用商品",
+      "calls": 5,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40401,
+        40910
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#156",
+        "http:#537"
+      ]
+    },
+    {
+      "apiId": "API-06",
+      "method": "POST",
+      "path": "/api/orders",
+      "name": "创建订单",
+      "calls": 82,
+      "successCalls": 50,
+      "statusesSeen": [
+        200,
+        201,
+        400,
+        403,
+        404,
+        409,
+        500
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40401,
+        40902,
+        40903,
+        40907,
+        40915,
+        50001
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#141",
+        "http:#572"
+      ]
+    },
+    {
+      "apiId": "API-07",
+      "method": "GET",
+      "path": "/api/merchant/orders",
+      "name": "商家订单分页查询",
+      "calls": 20,
+      "successCalls": 11,
+      "statusesSeen": [
+        200,
+        400,
+        401,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40102,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#230",
+        "http:#550"
+      ]
+    },
+    {
+      "apiId": "API-08",
+      "method": "PATCH",
+      "path": "/api/merchant/orders/{id}/status",
+      "name": "商家推进订单状态",
+      "calls": 54,
+      "successCalls": 40,
+      "statusesSeen": [
+        200,
+        400,
+        403,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40402,
+        40906
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#278",
+        "http:#583"
+      ]
+    },
+    {
+      "apiId": "API-09",
+      "method": "GET",
+      "path": "/api/merchant/stats/sales",
+      "name": "商家销售额与订单量统计",
+      "calls": 15,
+      "successCalls": 8,
+      "statusesSeen": [
+        200,
+        400,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#282",
+        "http:#549"
+      ]
+    },
+    {
+      "apiId": "API-10",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "name": "顾客注册",
+      "calls": 17,
+      "successCalls": 9,
+      "statusesSeen": [
+        201,
+        400,
+        403,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40901
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#7",
+        "http:#424"
+      ]
+    },
+    {
+      "apiId": "API-11",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "name": "退出登录",
+      "calls": 1,
+      "successCalls": 1,
+      "statusesSeen": [
+        200
+      ],
+      "codesSeen": [
+        200
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#114",
+        "http:#114"
+      ]
+    },
+    {
+      "apiId": "API-12",
+      "method": "GET",
+      "path": "/api/users/me",
+      "name": "读取本人资料",
+      "calls": 15,
+      "successCalls": 3,
+      "statusesSeen": [
+        200,
+        401,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40102,
+        40301
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#85",
+        "http:#511"
+      ]
+    },
+    {
+      "apiId": "API-13",
+      "method": "PATCH",
+      "path": "/api/users/me",
+      "name": "修改本人昵称",
+      "calls": 6,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        400,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#119",
+        "http:#317"
+      ]
+    },
+    {
+      "apiId": "API-14",
+      "method": "PATCH",
+      "path": "/api/users/me/password",
+      "name": "修改本人密码",
+      "calls": 3,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        400,
+        401
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40101
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#124",
+        "http:#126"
+      ]
+    },
+    {
+      "apiId": "API-15",
+      "method": "GET",
+      "path": "/api/products/{id}",
+      "name": "公开商品详情",
+      "calls": 7,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        400,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40401,
+        40404
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#136",
+        "http:#531"
+      ]
+    },
+    {
+      "apiId": "API-16",
+      "method": "GET",
+      "path": "/api/categories",
+      "name": "公开分类查询",
+      "calls": 4,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        400,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40404
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#133",
+        "http:#530"
+      ]
+    },
+    {
+      "apiId": "API-17",
+      "method": "GET",
+      "path": "/api/merchant/products",
+      "name": "后台商品分页查询",
+      "calls": 4,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#440",
+        "http:#461"
+      ]
+    },
+    {
+      "apiId": "API-18",
+      "method": "GET",
+      "path": "/api/merchant/products/{id}",
+      "name": "后台商品详情",
+      "calls": 2,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40401
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#145",
+        "http:#535"
+      ]
+    },
+    {
+      "apiId": "API-19",
+      "method": "GET",
+      "path": "/api/merchant/categories",
+      "name": "后台分类查询",
+      "calls": 5,
+      "successCalls": 3,
+      "statusesSeen": [
+        200,
+        400,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#171",
+        "http:#463"
+      ]
+    },
+    {
+      "apiId": "API-20",
+      "method": "POST",
+      "path": "/api/merchant/categories",
+      "name": "新增分类",
+      "calls": 8,
+      "successCalls": 7,
+      "statusesSeen": [
+        201,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40901
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#23",
+        "http:#165"
+      ]
+    },
+    {
+      "apiId": "API-21",
+      "method": "PUT",
+      "path": "/api/merchant/categories/{id}",
+      "name": "编辑分类",
+      "calls": 3,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40403,
+        40901
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#162",
+        "http:#540"
+      ]
+    },
+    {
+      "apiId": "API-22",
+      "method": "DELETE",
+      "path": "/api/merchant/categories/{id}",
+      "name": "删除空分类",
+      "calls": 4,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40403,
+        40909
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#153",
+        "http:#541"
+      ]
+    },
+    {
+      "apiId": "API-23",
+      "method": "GET",
+      "path": "/api/orders",
+      "name": "本人订单分页查询",
+      "calls": 6,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#225",
+        "http:#465"
+      ]
+    },
+    {
+      "apiId": "API-24",
+      "method": "GET",
+      "path": "/api/orders/{id}",
+      "name": "本人订单详情",
+      "calls": 9,
+      "successCalls": 7,
+      "statusesSeen": [
+        200,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40402
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#189",
+        "http:#492"
+      ]
+    },
+    {
+      "apiId": "API-25",
+      "method": "POST",
+      "path": "/api/orders/{id}/payment",
+      "name": "本人订单模拟支付",
+      "calls": 36,
+      "successCalls": 24,
+      "statusesSeen": [
+        200,
+        400,
+        401,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40102,
+        40402,
+        40904,
+        40906,
+        40908,
+        40914,
+        40915
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#222",
+        "http:#573"
+      ]
+    },
+    {
+      "apiId": "API-26",
+      "method": "POST",
+      "path": "/api/orders/{id}/cancel",
+      "name": "顾客取消本人待付款订单",
+      "calls": 11,
+      "successCalls": 5,
+      "statusesSeen": [
+        200,
+        400,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40402,
+        40905,
+        40906
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#256",
+        "http:#484"
+      ]
+    },
+    {
+      "apiId": "API-27",
+      "method": "GET",
+      "path": "/api/merchant/orders/{id}",
+      "name": "后台订单详情",
+      "calls": 4,
+      "successCalls": 1,
+      "statusesSeen": [
+        200,
+        400,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40402
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#231",
+        "http:#544"
+      ]
+    },
+    {
+      "apiId": "API-28",
+      "method": "POST",
+      "path": "/api/merchant/orders/{id}/cancel",
+      "name": "商家取消/拒单",
+      "calls": 14,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403,
+        404,
+        409,
+        500
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40402,
+        40905,
+        40906,
+        50001
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#265",
+        "http:#582"
+      ]
+    },
+    {
+      "apiId": "API-29",
+      "method": "PATCH",
+      "path": "/api/merchant/products/{id}/stock",
+      "name": "商家调整库存",
+      "calls": 12,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        400,
+        403,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40401,
+        40911
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#174",
+        "http:#586"
+      ]
+    },
+    {
+      "apiId": "API-30",
+      "method": "PATCH",
+      "path": "/api/merchant/products/{id}/status",
+      "name": "商家商品上下架",
+      "calls": 34,
+      "successCalls": 32,
+      "statusesSeen": [
+        200,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40401,
+        40913
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#28",
+        "http:#539"
+      ]
+    },
+    {
+      "apiId": "API-31",
+      "method": "PATCH",
+      "path": "/api/merchant/categories/{id}/status",
+      "name": "商家启停分类",
+      "calls": 5,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        403,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40403,
+        40909
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#164",
+        "http:#587"
+      ]
+    },
+    {
+      "apiId": "API-32",
+      "method": "GET",
+      "path": "/api/merchant/stats/hot-products",
+      "name": "商家热销排行",
+      "calls": 4,
+      "successCalls": 4,
+      "statusesSeen": [
+        200
+      ],
+      "codesSeen": [
+        200
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#357",
+        "http:#394"
+      ]
+    },
+    {
+      "apiId": "API-33",
+      "method": "GET",
+      "path": "/api/merchants",
+      "name": "公开商家分页查询",
+      "calls": 11,
+      "successCalls": 10,
+      "statusesSeen": [
+        200,
+        400
+      ],
+      "codesSeen": [
+        200,
+        40001
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#1",
+        "http:#527"
+      ]
+    },
+    {
+      "apiId": "API-34",
+      "method": "GET",
+      "path": "/api/merchants/{id}",
+      "name": "公开商家详情",
+      "calls": 10,
+      "successCalls": 6,
+      "statusesSeen": [
+        200,
+        400,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40404
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#82",
+        "http:#534"
+      ]
+    },
+    {
+      "apiId": "API-35",
+      "method": "GET",
+      "path": "/api/admin/merchants",
+      "name": "平台商家分页查询",
+      "calls": 6,
+      "successCalls": 2,
+      "statusesSeen": [
+        200,
+        400,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#414",
+        "http:#502"
+      ]
+    },
+    {
+      "apiId": "API-36",
+      "method": "POST",
+      "path": "/api/admin/merchants",
+      "name": "平台创建商家账号与店铺",
+      "calls": 9,
+      "successCalls": 3,
+      "statusesSeen": [
+        201,
+        400,
+        403,
+        409,
+        500
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40302,
+        40901,
+        50001
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#3",
+        "http:#501"
+      ]
+    },
+    {
+      "apiId": "API-37",
+      "method": "PUT",
+      "path": "/api/admin/merchants/{id}",
+      "name": "平台编辑店铺信息",
+      "calls": 6,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40404
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#316",
+        "http:#495"
+      ]
+    },
+    {
+      "apiId": "API-38",
+      "method": "PATCH",
+      "path": "/api/admin/merchants/{id}/status",
+      "name": "平台启停店铺",
+      "calls": 6,
+      "successCalls": 5,
+      "statusesSeen": [
+        200,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#496",
+        "http:#571"
+      ]
+    },
+    {
+      "apiId": "API-39",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "name": "平台用户分页查询",
+      "calls": 11,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        400,
+        401,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40001,
+        40102,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#106",
+        "http:#518"
+      ]
+    },
+    {
+      "apiId": "API-40",
+      "method": "PATCH",
+      "path": "/api/admin/users/{id}/status",
+      "name": "平台启停用户账号",
+      "calls": 8,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40405
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#100",
+        "http:#517"
+      ]
+    },
+    {
+      "apiId": "API-41",
+      "method": "POST",
+      "path": "/api/merchant/orders/{id}/accept",
+      "name": "商家接单",
+      "calls": 21,
+      "successCalls": 16,
+      "statusesSeen": [
+        200,
+        403,
+        404,
+        409
+      ],
+      "codesSeen": [
+        200,
+        40302,
+        40402,
+        40906
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#277",
+        "http:#581"
+      ]
+    },
+    {
+      "apiId": "API-42",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "name": "平台订单分页只读查询",
+      "calls": 9,
+      "successCalls": 8,
+      "statusesSeen": [
+        200,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#234",
+        "http:#579"
+      ]
+    },
+    {
+      "apiId": "API-43",
+      "method": "GET",
+      "path": "/api/admin/orders/{id}",
+      "name": "平台订单详情只读查询",
+      "calls": 4,
+      "successCalls": 3,
+      "statusesSeen": [
+        200,
+        404
+      ],
+      "codesSeen": [
+        200,
+        40402
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#237",
+        "http:#580"
+      ]
+    },
+    {
+      "apiId": "API-44",
+      "method": "GET",
+      "path": "/api/admin/stats/sales",
+      "name": "平台销售额与订单量统计",
+      "calls": 5,
+      "successCalls": 4,
+      "statusesSeen": [
+        200,
+        403
+      ],
+      "codesSeen": [
+        200,
+        40302
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#355",
+        "http:#592"
+      ]
+    },
+    {
+      "apiId": "API-45",
+      "method": "GET",
+      "path": "/api/admin/stats/hot-products",
+      "name": "平台商品热销排行",
+      "calls": 3,
+      "successCalls": 3,
+      "statusesSeen": [
+        200
+      ],
+      "codesSeen": [
+        200
+      ],
+      "pass": true,
+      "evidence": [
+        "http:#395",
+        "http:#593"
+      ]
+    }
+  ]
+}

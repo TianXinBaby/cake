@@ -1,0 +1,1378 @@
+{
+  "runTag": "P1320261211210106",
+  "note": "requestId 必须符合后端 UUID 强校验，故以时间戳十六进制首段生成；label 记录 phase13-<runTag>-<name> 映射。",
+  "users": [
+    {
+      "id": "173",
+      "username": "13920000001",
+      "role": "MERCHANT",
+      "purpose": "setup 创建商家 A（API-36）",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "174",
+      "username": "13920000002",
+      "role": "MERCHANT",
+      "purpose": "setup 创建商家 B（API-36）",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "175",
+      "username": "13910000001",
+      "role": "CUSTOMER",
+      "purpose": "setup 主顾客（下单/并发/统计数据）",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "176",
+      "username": "13910000002",
+      "role": "CUSTOMER",
+      "purpose": "setup 第二顾客（并发抢库存/归属隔离）",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "177",
+      "username": "13910000003",
+      "role": "CUSTOMER",
+      "purpose": "setup TC-40 平台启停用户",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "178",
+      "username": "13910000004",
+      "role": "CUSTOMER",
+      "purpose": "setup TC-03 登录锁定",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "179",
+      "username": "13910000005",
+      "role": "CUSTOMER",
+      "purpose": "setup TC-05 退出登录",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "180",
+      "username": "13910000006",
+      "role": "CUSTOMER",
+      "purpose": "setup TC-06 资料与密码",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "181",
+      "username": "13910000007",
+      "role": "CUSTOMER",
+      "purpose": "setup 越权订单访问",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "182",
+      "username": "13910000008",
+      "role": "CUSTOMER",
+      "purpose": "setup TC-04 禁用账号与旧 JWT",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "183",
+      "username": "13910000009",
+      "role": "CUSTOMER",
+      "purpose": "TC-01 注册契约",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "189",
+      "username": "13920000007",
+      "role": "MERCHANT",
+      "purpose": "TC-39 故障恢复后重新创建商家",
+      "password": "<redacted-ephemeral-test-secret>"
+    }
+  ],
+  "merchants": [
+    {
+      "id": "34",
+      "userId": "173",
+      "username": "13920000001",
+      "name": "验收店铺A-P1320261211210106",
+      "purpose": "setup 创建商家 A（API-36）",
+      "accountPhone": "13920000001",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "35",
+      "userId": "174",
+      "username": "13920000002",
+      "name": "验收店铺B-P1320261211210106",
+      "purpose": "setup 创建商家 B（API-36）",
+      "accountPhone": "13920000002",
+      "password": "<redacted-ephemeral-test-secret>"
+    },
+    {
+      "id": "36",
+      "userId": "189",
+      "username": "13920000007",
+      "name": "验收店铺C-P1320261211210106",
+      "purpose": "TC-39 故障恢复后重新创建商家",
+      "accountPhone": "13920000007",
+      "password": "<redacted-ephemeral-test-secret>"
+    }
+  ],
+  "categories": [
+    {
+      "id": "73",
+      "name": "验收蛋糕A",
+      "merchantId": "34",
+      "purpose": "setup 商家 A 分类1"
+    },
+    {
+      "id": "74",
+      "name": "验收饮品A",
+      "merchantId": "34",
+      "purpose": "setup 商家 A 分类2"
+    },
+    {
+      "id": "75",
+      "name": "统计分类A",
+      "merchantId": "34",
+      "purpose": "setup 商家 A 统计分类"
+    },
+    {
+      "id": "76",
+      "name": "B招牌分类",
+      "merchantId": "35",
+      "purpose": "setup 商家 B 分类1"
+    },
+    {
+      "id": "77",
+      "name": "验收空分类0106",
+      "merchantId": "34",
+      "purpose": "TC-09 创建空分类"
+    },
+    {
+      "id": "79",
+      "name": "验收可停用分类0106",
+      "merchantId": "34",
+      "purpose": "TC-10 创建可停用分类"
+    }
+  ],
+  "products": [
+    {
+      "id": "408",
+      "merchantId": "34",
+      "categoryId": "73",
+      "name": "验收经典奶油蛋糕",
+      "spec": "6寸",
+      "price": "128.00",
+      "initialStock": 100,
+      "purpose": "setup 创建商品 pMain1"
+    },
+    {
+      "id": "409",
+      "merchantId": "34",
+      "categoryId": "73",
+      "name": "验收巧克力蛋糕",
+      "spec": "4寸",
+      "price": "68.50",
+      "initialStock": 100,
+      "purpose": "setup 创建商品 pMain2"
+    },
+    {
+      "id": "410",
+      "merchantId": "34",
+      "categoryId": "74",
+      "name": "验收自提慕斯",
+      "spec": "标准份",
+      "price": "38.00",
+      "initialStock": 80,
+      "purpose": "setup 创建商品 pPickup"
+    },
+    {
+      "id": "411",
+      "merchantId": "34",
+      "categoryId": "73",
+      "name": "验收限量蛋糕",
+      "spec": "6寸",
+      "price": "99.00",
+      "initialStock": 1,
+      "purpose": "setup 创建商品 pLimited"
+    },
+    {
+      "id": "412",
+      "merchantId": "34",
+      "categoryId": "73",
+      "name": "验收售罄蛋糕",
+      "spec": "6寸",
+      "price": "58.00",
+      "initialStock": 0,
+      "purpose": "setup 创建商品 pSoldOut"
+    },
+    {
+      "id": "413",
+      "merchantId": "34",
+      "categoryId": "74",
+      "name": "验收待删商品",
+      "spec": "标准份",
+      "price": "10.00",
+      "initialStock": 5,
+      "purpose": "setup 创建商品 pDelete"
+    },
+    {
+      "id": "414",
+      "merchantId": "34",
+      "categoryId": "74",
+      "name": "验收被引用商品",
+      "spec": "标准份",
+      "price": "20.00",
+      "initialStock": 10,
+      "purpose": "setup 创建商品 pRef"
+    },
+    {
+      "id": "415",
+      "merchantId": "34",
+      "categoryId": "74",
+      "name": "验收库存商品",
+      "spec": "标准份",
+      "price": "30.00",
+      "initialStock": 10,
+      "purpose": "setup 创建商品 pStock"
+    },
+    {
+      "id": "416",
+      "merchantId": "34",
+      "categoryId": "73",
+      "name": "验收快照蛋糕",
+      "spec": "6寸",
+      "price": "55.00",
+      "initialStock": 20,
+      "purpose": "setup 创建商品 pSnap"
+    },
+    {
+      "id": "417",
+      "merchantId": "34",
+      "categoryId": "73",
+      "name": "验收故障商品一",
+      "spec": "标准份",
+      "price": "10.00",
+      "initialStock": 10,
+      "purpose": "setup 创建商品 pFault1"
+    },
+    {
+      "id": "418",
+      "merchantId": "34",
+      "categoryId": "73",
+      "name": "验收故障商品二",
+      "spec": "标准份",
+      "price": "20.00",
+      "initialStock": 10,
+      "purpose": "setup 创建商品 pFault2"
+    },
+    {
+      "id": "419",
+      "merchantId": "34",
+      "categoryId": "73",
+      "name": "验收低库存商品",
+      "spec": "标准份",
+      "price": "66.00",
+      "initialStock": 2,
+      "purpose": "setup 创建商品 pLow"
+    },
+    {
+      "id": "420",
+      "merchantId": "35",
+      "categoryId": "76",
+      "name": "B招牌蛋糕",
+      "spec": "6寸",
+      "price": "88.00",
+      "initialStock": 30,
+      "purpose": "setup 创建商品 pB1"
+    },
+    {
+      "id": "421",
+      "merchantId": "35",
+      "categoryId": "76",
+      "name": "B小蛋糕",
+      "spec": "4寸",
+      "price": "22.00",
+      "initialStock": 20,
+      "purpose": "setup 创建商品 pB2"
+    },
+    {
+      "id": "422",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕1",
+      "spec": "统计份",
+      "price": "10.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP1"
+    },
+    {
+      "id": "423",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕2",
+      "spec": "统计份",
+      "price": "9.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP2"
+    },
+    {
+      "id": "424",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕3",
+      "spec": "统计份",
+      "price": "8.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP3"
+    },
+    {
+      "id": "425",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕4",
+      "spec": "统计份",
+      "price": "5.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP4"
+    },
+    {
+      "id": "426",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕5",
+      "spec": "统计份",
+      "price": "6.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP5"
+    },
+    {
+      "id": "427",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕6-旧名",
+      "spec": "统计份",
+      "price": "7.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP6"
+    },
+    {
+      "id": "428",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕7",
+      "spec": "统计份",
+      "price": "4.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP7"
+    },
+    {
+      "id": "429",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕8",
+      "spec": "6寸",
+      "price": "3.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP8"
+    },
+    {
+      "id": "430",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕8",
+      "spec": "8寸",
+      "price": "3.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP9"
+    },
+    {
+      "id": "431",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕10",
+      "spec": "统计份",
+      "price": "2.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP10"
+    },
+    {
+      "id": "432",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕11",
+      "spec": "统计份",
+      "price": "1.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP11"
+    },
+    {
+      "id": "433",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕12",
+      "spec": "统计份",
+      "price": "1.50",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP12"
+    },
+    {
+      "id": "434",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕-同款",
+      "spec": "6寸",
+      "price": "1.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP13"
+    },
+    {
+      "id": "435",
+      "merchantId": "34",
+      "categoryId": "75",
+      "name": "统计蛋糕-同款",
+      "spec": "8寸",
+      "price": "1.00",
+      "initialStock": 200,
+      "purpose": "setup 创建统计商品 SP14"
+    },
+    {
+      "id": "436",
+      "merchantId": "34",
+      "categoryId": "73",
+      "name": "验收同名蛋糕",
+      "spec": "6寸",
+      "price": "44.00",
+      "initialStock": 12,
+      "purpose": "TC-08 新建同名 6 寸"
+    },
+    {
+      "id": "437",
+      "merchantId": "34",
+      "categoryId": "73",
+      "name": "验收同名蛋糕",
+      "spec": "8寸",
+      "price": "88.00",
+      "initialStock": 20,
+      "purpose": "TC-08 新建同名 8 寸"
+    },
+    {
+      "id": "438",
+      "merchantId": "34",
+      "categoryId": "79",
+      "name": "禁用分类商品",
+      "spec": "标准份",
+      "price": "12.00",
+      "initialStock": 3,
+      "purpose": "TC-10 禁用分类中新建成下架商品"
+    },
+    {
+      "id": "439",
+      "merchantId": "34",
+      "categoryId": "74",
+      "name": "验收待删临时商品",
+      "spec": "标准份",
+      "price": "11.00",
+      "initialStock": 5,
+      "purpose": "TC-14 创建待删商品"
+    },
+    {
+      "id": "440",
+      "merchantId": "34",
+      "categoryId": "73",
+      "name": "验收最高单价蛋糕",
+      "spec": "6寸",
+      "price": "99999999.99",
+      "initialStock": 5,
+      "purpose": "TC-38 最高单价商品"
+    },
+    {
+      "id": "441",
+      "merchantId": "34",
+      "categoryId": "74",
+      "name": "验收精度蛋糕A",
+      "spec": "标准份",
+      "price": "10.10",
+      "initialStock": 50,
+      "purpose": "TC-38 精度商品A"
+    },
+    {
+      "id": "442",
+      "merchantId": "34",
+      "categoryId": "74",
+      "name": "验收精度蛋糕B",
+      "spec": "标准份",
+      "price": "12.34",
+      "initialStock": 50,
+      "purpose": "TC-38 精度商品B"
+    }
+  ],
+  "orders": [
+    {
+      "id": "258",
+      "requestId": "6531828e-0002-4e7c-8798-e708034bce35",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-09 让商品产生订单明细引用",
+      "tc": "TC-09"
+    },
+    {
+      "id": "260",
+      "purpose": "TC-13 合并订单",
+      "tc": "TC-13"
+    },
+    {
+      "id": "261",
+      "purpose": "TC-13 自提订单",
+      "tc": "TC-13"
+    },
+    {
+      "id": "267",
+      "purpose": "TC-17 故障恢复订单",
+      "tc": "TC-17"
+    },
+    {
+      "id": "268",
+      "requestId": "65318bd0-001e-4578-8414-1f90b3ea56ff",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-18 C1 待付款 A 单",
+      "tc": "TC-18"
+    },
+    {
+      "id": "269",
+      "requestId": "65318bdb-001f-4110-856f-23ea83abb8ef",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-18 C2 A 订单",
+      "tc": "TC-18"
+    },
+    {
+      "id": "270",
+      "requestId": "65318bf9-0020-46bb-8a91-00cd0185c136",
+      "merchantId": "35",
+      "userId": null,
+      "purpose": "TC-18 C1 B 店铺订单（支付，供 TC-45/46 复用）",
+      "tc": "TC-18"
+    },
+    {
+      "id": "271",
+      "requestId": "65318cec-0021-4e71-88a0-046181e7d87d",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-19 支付订单",
+      "tc": "TC-19"
+    },
+    {
+      "id": "272",
+      "requestId": "65318dcd-0022-4ef4-840e-e30cea3c020a",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-20 支付失败订单",
+      "tc": "TC-20"
+    },
+    {
+      "id": "273",
+      "requestId": "65318eb2-0023-4d19-8f1f-3b7d8f113b25",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-21 手工构造超时订单",
+      "tc": "TC-21"
+    },
+    {
+      "id": "274",
+      "requestId": "65318f65-0024-48c1-8c45-90e90836d43f",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-21 自动超时扫描订单",
+      "tc": "TC-21"
+    },
+    {
+      "id": "275",
+      "requestId": "6531c9f6-0025-4a25-8723-830014c03142",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-22 支付与超时扫描并发窗口订单",
+      "tc": "TC-22"
+    },
+    {
+      "id": "277",
+      "requestId": "6532abd1-0026-4240-8d52-9b4fcb6e4d3c",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-23 顾客取消订单",
+      "tc": "TC-23"
+    },
+    {
+      "id": "278",
+      "requestId": "6532ac3b-0027-48f8-8327-aaae66101276",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-23 已支付订单",
+      "tc": "TC-23"
+    },
+    {
+      "id": "279",
+      "requestId": "6532ac6d-0028-4360-8b5a-b6d9bad2ff21",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-23 他人取消目标订单",
+      "tc": "TC-23"
+    },
+    {
+      "id": "280",
+      "requestId": "6532acc6-0029-41cb-8168-2166e53dc1d6",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-23 商家拒单订单",
+      "tc": "TC-23"
+    },
+    {
+      "id": "281",
+      "requestId": "6532ada7-002a-4579-8698-bec51f8fa0f8",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-24 并发取消订单",
+      "tc": "TC-24"
+    },
+    {
+      "id": "282",
+      "requestId": "6532adf4-002b-4a7b-8a99-4f907385c507",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-24 回补故障订单",
+      "tc": "TC-24"
+    },
+    {
+      "id": "283",
+      "requestId": "6532af66-002c-47ba-848e-d08d0dbc3a29",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-25 配送全链路订单",
+      "tc": "TC-25"
+    },
+    {
+      "id": "284",
+      "requestId": "6532b04e-002d-41de-8b5e-a9e56e5a1f09",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-26 自提全链路订单",
+      "tc": "TC-26"
+    },
+    {
+      "id": "285",
+      "requestId": "6532b0b5-002e-4927-898e-f7e8f47f45e6",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-27 非法状态推进订单",
+      "tc": "TC-27"
+    },
+    {
+      "id": "286",
+      "requestId": "6532b21b-002f-41d9-8042-16c9a9cf8711",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-27 已取消订单",
+      "tc": "TC-27"
+    },
+    {
+      "id": "287",
+      "requestId": "6532b26d-0030-4ec8-8e98-72a3932d3ab7",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-28 接单与取消竞争订单",
+      "tc": "TC-28"
+    },
+    {
+      "id": "288",
+      "requestId": "6532b2ee-0031-4c89-8d63-0658e5961d10",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-29 快照订单",
+      "tc": "TC-29"
+    },
+    {
+      "id": "289",
+      "requestId": "6532b3b8-0032-4d6c-87ad-6a890f700a3a",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-30 统计订单 A（11/15 完成）",
+      "tc": "TC-30"
+    },
+    {
+      "id": "290",
+      "requestId": "6532b445-0033-49a3-87ae-6208787f165b",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-30 统计订单 B（11/30 23:59:59 完成）",
+      "tc": "TC-30"
+    },
+    {
+      "id": "291",
+      "requestId": "6532b4c1-0034-4e07-8749-0de835e78f44",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-30 统计订单 C（12/1 00:00:00 完成）",
+      "tc": "TC-30"
+    },
+    {
+      "id": "292",
+      "requestId": "6532b53d-0035-43b9-82c5-aade43ec2013",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-30 统计订单 D（11 月创建、12/1 完成）",
+      "tc": "TC-30"
+    },
+    {
+      "id": "293",
+      "requestId": "6532b5bc-0036-4864-8391-914c6d5fedaa",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-30 统计订单 E（取消）",
+      "tc": "TC-30"
+    },
+    {
+      "id": "294",
+      "requestId": "6532b60b-0037-4219-8517-a88be1e2b6bc",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-30 统计订单 F（未付款）",
+      "tc": "TC-30"
+    },
+    {
+      "id": "295",
+      "requestId": "6532b63f-0038-4fa3-8b27-0c753b29fc89",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-30 统计订单 G（已支付未完成）",
+      "tc": "TC-30"
+    },
+    {
+      "id": "296",
+      "requestId": "6532b6f0-0039-403f-834a-772ca0cb9aad",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-31 10/1 完成订单",
+      "tc": "TC-31"
+    },
+    {
+      "id": "297",
+      "requestId": "6532b76f-003a-4ec8-812c-16eb289c6ed0",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-31 10/3 完成订单",
+      "tc": "TC-31"
+    },
+    {
+      "id": "298",
+      "requestId": "6532b80a-003b-449d-802d-fba684afcc1e",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-32 热销订单1（SP6 旧名快照）",
+      "tc": "TC-32"
+    },
+    {
+      "id": "299",
+      "requestId": "6532b880-003c-404d-8e07-dab95d1184fc",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-32 热销订单2（SP6 新名快照）",
+      "tc": "TC-32"
+    },
+    {
+      "id": "300",
+      "requestId": "6532b8cc-003d-4086-8807-d36f5b66a912",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-32 同名不同规格订单",
+      "tc": "TC-32"
+    },
+    {
+      "id": "303",
+      "requestId": "6532cd32-0043-437b-8784-fe758344741f",
+      "merchantId": "35",
+      "userId": null,
+      "purpose": "TC-41 停用前创建 B 未付款订单（TC-45 复用）",
+      "tc": "TC-41"
+    },
+    {
+      "id": "305",
+      "requestId": "6532d237-0047-4585-8e9f-b6f306f5893c",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-44 接单幂等订单",
+      "tc": "TC-44"
+    },
+    {
+      "id": "306",
+      "requestId": "6532d2e2-0048-4dc3-8919-c03cfdbd491e",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-44 未支付订单接单尝试",
+      "tc": "TC-44"
+    },
+    {
+      "id": "307",
+      "requestId": "6532d2ff-0049-4592-884e-3d2158b13de3",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-44 拒单订单",
+      "tc": "TC-44"
+    },
+    {
+      "id": "308",
+      "requestId": "6532d3d7-004a-4df1-8b97-4e9153dac23c",
+      "merchantId": "34",
+      "userId": null,
+      "purpose": "TC-44 开始制作与取消竞争订单",
+      "tc": "TC-44"
+    }
+  ],
+  "requestIds": [
+    {
+      "label": "phase13-P1320261211210106-TC07-soldout",
+      "requestId": "653180f3-0001-47b3-8714-d270d082dc01",
+      "tc": "TC-07",
+      "createdAt": "2026-12-11T13:01:12.819Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC09-ref-order",
+      "requestId": "6531828e-0002-4e7c-8798-e708034bce35",
+      "tc": "TC-09",
+      "createdAt": "2026-12-11T13:01:13.230Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC12-pricing",
+      "requestId": "653184d0-0003-40d2-8f7d-b76856321351",
+      "tc": "TC-12",
+      "createdAt": "2026-12-11T13:01:13.808Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC12-tamper-totalAmount",
+      "requestId": "65318587-0004-47c6-839d-6e8eee34d19a",
+      "tc": "TC-12",
+      "createdAt": "2026-12-11T13:01:13.991Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC12-tamper-amount",
+      "requestId": "6531858b-0005-4f2d-869f-196f7544cea8",
+      "tc": "TC-12",
+      "createdAt": "2026-12-11T13:01:13.995Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC12-tamper-status",
+      "requestId": "6531858d-0006-42b7-84df-0e349468795c",
+      "tc": "TC-12",
+      "createdAt": "2026-12-11T13:01:13.997Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC12-tamper-items.price",
+      "requestId": "6531858f-0007-4145-8afa-9682e326f02b",
+      "tc": "TC-12",
+      "createdAt": "2026-12-11T13:01:13.999Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-merge",
+      "requestId": "653185e9-0008-44e9-8c66-7bce335ad1e7",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.089Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-invalid",
+      "requestId": "65318666-0009-4914-830e-72221c8f4cbf",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.214Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-invalid",
+      "requestId": "65318666-000a-4880-8ad8-5761fb1076c6",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.214Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-invalid",
+      "requestId": "65318666-000b-4fc0-8f24-1bc249f2da40",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.214Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-invalid",
+      "requestId": "65318666-000c-4488-8606-1a39864f5b3a",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.214Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-pickup-addr",
+      "requestId": "65318666-000d-4b43-8e4e-507a753fddb5",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.214Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-invalid",
+      "requestId": "65318666-000e-4c10-899f-536da15f99e7",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.214Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-invalid",
+      "requestId": "65318666-000f-4055-897c-e5c10cc595ef",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.214Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-invalid",
+      "requestId": "65318666-0010-44d5-8867-4b8841a2b43c",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.214Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-invalid",
+      "requestId": "65318666-0011-472b-8602-1f87cfe8fca2",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.214Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-invalid",
+      "requestId": "65318666-0012-42bc-83dc-25b1ab36587c",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.214Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-invalid",
+      "requestId": "65318666-0013-4644-88f2-47ca87a5a1eb",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.214Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-bad-phone",
+      "requestId": "6531873c-0014-49d4-81a0-0e9bd6906e28",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.428Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC13-pickup-ok",
+      "requestId": "6531879a-0015-4c33-8a65-5c00515f142a",
+      "tc": "TC-13",
+      "createdAt": "2026-12-11T13:01:14.522Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC14-rollback",
+      "requestId": "653187fa-0016-44a3-8a11-ae74c1b67df2",
+      "tc": "TC-14",
+      "createdAt": "2026-12-11T13:01:14.618Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC14-deleted",
+      "requestId": "6531886c-0017-4aac-85f1-e30f25c33ccd",
+      "tc": "TC-14",
+      "createdAt": "2026-12-11T13:01:14.732Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC14-offshelf",
+      "requestId": "65318871-0018-4d20-8594-5f30e4713c36",
+      "tc": "TC-14",
+      "createdAt": "2026-12-11T13:01:14.737Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC14-retry",
+      "requestId": "65318875-0019-4b4e-8850-697f4fa8efe4",
+      "tc": "TC-14",
+      "createdAt": "2026-12-11T13:01:14.741Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC15-c1",
+      "requestId": "653188f8-001a-4689-8654-82d2fa046db5",
+      "tc": "TC-15",
+      "createdAt": "2026-12-11T13:01:14.872Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC15-c2",
+      "requestId": "653188f8-001b-495b-8597-5a2d3494ffc4",
+      "tc": "TC-15",
+      "createdAt": "2026-12-11T13:01:14.872Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC16-idem",
+      "requestId": "6531895c-001c-4322-8480-f25289a821c7",
+      "tc": "TC-16",
+      "createdAt": "2026-12-11T13:01:14.972Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC17-fault",
+      "requestId": "65318aab-001d-42f2-8ce7-301fb099abc3",
+      "tc": "TC-17",
+      "createdAt": "2026-12-11T13:01:15.307Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC18-c1-a",
+      "requestId": "65318bd0-001e-4578-8414-1f90b3ea56ff",
+      "tc": "TC-18",
+      "createdAt": "2026-12-11T13:01:15.600Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC18-c2-a",
+      "requestId": "65318bdb-001f-4110-856f-23ea83abb8ef",
+      "tc": "TC-18",
+      "createdAt": "2026-12-11T13:01:15.611Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC18-c1-b",
+      "requestId": "65318bf9-0020-46bb-8a91-00cd0185c136",
+      "tc": "TC-18",
+      "createdAt": "2026-12-11T13:01:15.641Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC19-pay",
+      "requestId": "65318cec-0021-4e71-88a0-046181e7d87d",
+      "tc": "TC-19",
+      "createdAt": "2026-12-11T13:01:15.884Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC20-fail",
+      "requestId": "65318dcd-0022-4ef4-840e-e30cea3c020a",
+      "tc": "TC-20",
+      "createdAt": "2026-12-11T13:01:16.109Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC21-manual-timeout",
+      "requestId": "65318eb2-0023-4d19-8f1f-3b7d8f113b25",
+      "tc": "TC-21",
+      "createdAt": "2026-12-11T13:01:16.338Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC21-auto-timeout",
+      "requestId": "65318f65-0024-48c1-8c45-90e90836d43f",
+      "tc": "TC-21",
+      "createdAt": "2026-12-11T13:01:16.517Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC22-race",
+      "requestId": "6531c9f6-0025-4a25-8723-830014c03142",
+      "tc": "TC-22",
+      "createdAt": "2026-12-11T13:01:31.510Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC23-cust-cancel",
+      "requestId": "6532abd1-0026-4240-8d52-9b4fcb6e4d3c",
+      "tc": "TC-23",
+      "createdAt": "2026-12-11T13:02:29.329Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC23-paid-cancel",
+      "requestId": "6532ac3b-0027-48f8-8327-aaae66101276",
+      "tc": "TC-23",
+      "createdAt": "2026-12-11T13:02:29.435Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC23-other-cancel",
+      "requestId": "6532ac6d-0028-4360-8b5a-b6d9bad2ff21",
+      "tc": "TC-23",
+      "createdAt": "2026-12-11T13:02:29.485Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC23-merchant-reject",
+      "requestId": "6532acc6-0029-41cb-8168-2166e53dc1d6",
+      "tc": "TC-23",
+      "createdAt": "2026-12-11T13:02:29.574Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC24-dup-cancel",
+      "requestId": "6532ada7-002a-4579-8698-bec51f8fa0f8",
+      "tc": "TC-24",
+      "createdAt": "2026-12-11T13:02:29.799Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC24-restock-fault",
+      "requestId": "6532adf4-002b-4a7b-8a99-4f907385c507",
+      "tc": "TC-24",
+      "createdAt": "2026-12-11T13:02:29.876Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC25-delivery",
+      "requestId": "6532af66-002c-47ba-848e-d08d0dbc3a29",
+      "tc": "TC-25",
+      "createdAt": "2026-12-11T13:02:30.246Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC26-pickup",
+      "requestId": "6532b04e-002d-41de-8b5e-a9e56e5a1f09",
+      "tc": "TC-26",
+      "createdAt": "2026-12-11T13:02:30.478Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC27-invalid",
+      "requestId": "6532b0b5-002e-4927-898e-f7e8f47f45e6",
+      "tc": "TC-27",
+      "createdAt": "2026-12-11T13:02:30.581Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC27-cancelled",
+      "requestId": "6532b21b-002f-41d9-8042-16c9a9cf8711",
+      "tc": "TC-27",
+      "createdAt": "2026-12-11T13:02:30.939Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC28-accept-cancel",
+      "requestId": "6532b26d-0030-4ec8-8e98-72a3932d3ab7",
+      "tc": "TC-28",
+      "createdAt": "2026-12-11T13:02:31.021Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC29-snapshot",
+      "requestId": "6532b2ee-0031-4c89-8d63-0658e5961d10",
+      "tc": "TC-29",
+      "createdAt": "2026-12-11T13:02:31.150Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC30-A",
+      "requestId": "6532b3b8-0032-4d6c-87ad-6a890f700a3a",
+      "tc": "TC-30",
+      "createdAt": "2026-12-11T13:02:31.352Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC30-B",
+      "requestId": "6532b445-0033-49a3-87ae-6208787f165b",
+      "tc": "TC-30",
+      "createdAt": "2026-12-11T13:02:31.493Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC30-C",
+      "requestId": "6532b4c1-0034-4e07-8749-0de835e78f44",
+      "tc": "TC-30",
+      "createdAt": "2026-12-11T13:02:31.617Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC30-D",
+      "requestId": "6532b53d-0035-43b9-82c5-aade43ec2013",
+      "tc": "TC-30",
+      "createdAt": "2026-12-11T13:02:31.741Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC30-E",
+      "requestId": "6532b5bc-0036-4864-8391-914c6d5fedaa",
+      "tc": "TC-30",
+      "createdAt": "2026-12-11T13:02:31.868Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC30-F",
+      "requestId": "6532b60b-0037-4219-8517-a88be1e2b6bc",
+      "tc": "TC-30",
+      "createdAt": "2026-12-11T13:02:31.947Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC30-G",
+      "requestId": "6532b63f-0038-4fa3-8b27-0c753b29fc89",
+      "tc": "TC-30",
+      "createdAt": "2026-12-11T13:02:31.999Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC31-H",
+      "requestId": "6532b6f0-0039-403f-834a-772ca0cb9aad",
+      "tc": "TC-31",
+      "createdAt": "2026-12-11T13:02:32.176Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC31-I",
+      "requestId": "6532b76f-003a-4ec8-812c-16eb289c6ed0",
+      "tc": "TC-31",
+      "createdAt": "2026-12-11T13:02:32.303Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC32-HO1",
+      "requestId": "6532b80a-003b-449d-802d-fba684afcc1e",
+      "tc": "TC-32",
+      "createdAt": "2026-12-11T13:02:32.458Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC32-HO2",
+      "requestId": "6532b880-003c-404d-8e07-dab95d1184fc",
+      "tc": "TC-32",
+      "createdAt": "2026-12-11T13:02:32.576Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC32-HO3",
+      "requestId": "6532b8cc-003d-4086-8807-d36f5b66a912",
+      "tc": "TC-32",
+      "createdAt": "2026-12-11T13:02:32.652Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC33-bad-phone",
+      "requestId": "6532ba10-003e-4936-8daa-f859bf13fb53",
+      "tc": "TC-33",
+      "createdAt": "2026-12-11T13:02:32.976Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC33-dirty",
+      "requestId": "6532bb96-003f-44bd-8c14-b475b1e046ad",
+      "tc": "TC-33",
+      "createdAt": "2026-12-11T13:02:33.366Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC38-overflow",
+      "requestId": "6532c5eb-0040-4ae0-8f10-6c5424567343",
+      "tc": "TC-38",
+      "createdAt": "2026-12-11T13:02:36.011Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC38-precision",
+      "requestId": "6532c680-0041-4c8a-8fa1-94653c8bbdce",
+      "tc": "TC-38",
+      "createdAt": "2026-12-11T13:02:36.160Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC38-max-total",
+      "requestId": "6532c6e0-0042-4bbe-8582-3d574edbcf4c",
+      "tc": "TC-38",
+      "createdAt": "2026-12-11T13:02:36.256Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC41-b-unpaid",
+      "requestId": "6532cd32-0043-437b-8784-fe758344741f",
+      "tc": "TC-41",
+      "createdAt": "2026-12-11T13:02:37.874Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC43-mixed",
+      "requestId": "6532d0cd-0044-4529-8222-9753f2976ca1",
+      "tc": "TC-43",
+      "createdAt": "2026-12-11T13:02:38.797Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC43-all-b",
+      "requestId": "6532d0db-0045-4d89-8425-c834f8722b3b",
+      "tc": "TC-43",
+      "createdAt": "2026-12-11T13:02:38.811Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC43-same-req",
+      "requestId": "6532d1d1-0046-426f-80aa-0121e13c85f5",
+      "tc": "TC-43",
+      "createdAt": "2026-12-11T13:02:39.057Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC44-accept",
+      "requestId": "6532d237-0047-4585-8e9f-b6f306f5893c",
+      "tc": "TC-44",
+      "createdAt": "2026-12-11T13:02:39.159Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC44-accept-unpaid",
+      "requestId": "6532d2e2-0048-4dc3-8919-c03cfdbd491e",
+      "tc": "TC-44",
+      "createdAt": "2026-12-11T13:02:39.330Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC44-reject",
+      "requestId": "6532d2ff-0049-4592-884e-3d2158b13de3",
+      "tc": "TC-44",
+      "createdAt": "2026-12-11T13:02:39.359Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC44-start-cancel",
+      "requestId": "6532d3d7-004a-4df1-8b97-4e9153dac23c",
+      "tc": "TC-44",
+      "createdAt": "2026-12-11T13:02:39.575Z"
+    },
+    {
+      "label": "phase13-P1320261211210106-TC45-new-order",
+      "requestId": "6532d55c-004b-45ab-8a27-dd990214440c",
+      "tc": "TC-45",
+      "createdAt": "2026-12-11T13:02:39.964Z"
+    }
+  ],
+  "named": {
+    "merchantA": "34",
+    "merchantB": "35",
+    "merchantAUser": "173",
+    "merchantBUser": "174",
+    "c1Id": "175",
+    "c2Id": "176",
+    "c3Id": "177",
+    "c4Id": "178",
+    "c5Id": "179",
+    "c6Id": "180",
+    "c7Id": "181",
+    "c8Id": "182",
+    "catA1": "73",
+    "catA2": "74",
+    "catA3": "75",
+    "catB1": "76",
+    "pMain1": "408",
+    "pMain2": "409",
+    "pPickup": "410",
+    "pLimited": "411",
+    "pSoldOut": "412",
+    "pDelete": "413",
+    "pRef": "414",
+    "pStock": "415",
+    "pSnap": "416",
+    "pFault1": "417",
+    "pFault2": "418",
+    "pLow": "419",
+    "pB1": "420",
+    "pB2": "421",
+    "SP1": "422",
+    "SP2": "423",
+    "SP3": "424",
+    "SP4": "425",
+    "SP5": "426",
+    "SP6": "427",
+    "SP7": "428",
+    "SP8": "429",
+    "SP9": "430",
+    "SP10": "431",
+    "SP11": "432",
+    "SP12": "433",
+    "SP13": "434",
+    "SP14": "435",
+    "c9Id": "183",
+    "pSame6": "436",
+    "pSame8": "437",
+    "catBDup": "78",
+    "catDisable": "79",
+    "pDisabledCatProduct": "438",
+    "tc12Order": "259",
+    "tc13Merged": "260",
+    "tc13Pickup": "261",
+    "tc15Order": "263",
+    "tc16Order": "264",
+    "tc17Order": "267",
+    "bPaid": "270",
+    "tc18C1A": "268",
+    "tc18C2A": "269",
+    "tc19Order": "271",
+    "tc20Order": "272",
+    "tc21Manual": "273",
+    "tc21Auto": "274",
+    "tc22Race": "275",
+    "tc23Other": "279",
+    "tc25Order": "283",
+    "tc26Order": "284",
+    "tc27Order": "285",
+    "tc28Order": "287",
+    "tc29Order": "288",
+    "tc32Ho1": "298",
+    "tc32Ho2": "299",
+    "tc32Ho3": "300",
+    "pMaxPrice": "440",
+    "merchantC": "36",
+    "pBVisible": "421",
+    "bUnpaid": "303",
+    "bUnpaidStockBefore": 28,
+    "tc44Accepted": "305"
+  },
+  "triggers": [],
+  "customerPassword": "<redacted-ephemeral-test-secret>",
+  "tokensIssued": [
+    "admin",
+    "merchantA",
+    "merchantB",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "c8"
+  ]
+}

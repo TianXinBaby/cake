@@ -1,0 +1,23 @@
+{
+  "browser": "edge",
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "consoleNoise": [
+    {
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 ()",
+      "at": "2026-12-11T14:46:34.465Z"
+    },
+    {
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 401 ()",
+      "at": "2026-12-11T14:47:04.786Z"
+    },
+    {
+      "kind": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 403 ()",
+      "at": "2026-12-11T14:47:28.553Z"
+    }
+  ],
+  "networkFailures": []
+}

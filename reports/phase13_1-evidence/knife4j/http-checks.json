@@ -1,0 +1,178 @@
+[
+  {
+    "id": "HTTP-DOC-HTML",
+    "group": "http",
+    "label": "GET /doc.html 返回 200 且 HTML 含 Knife4j UI 标志",
+    "expected": "HTTP 200 + 至少 2 个 Knife4j UI 标志",
+    "actual": "HTTP 200 / content-type=text/html;charset=UTF-8 / bytes=1903 / 标志=Knife4j 字样、webjars/js/app 资源引用、#app 挂载点",
+    "status": "PASS",
+    "evidence": [
+      "http:#5"
+    ]
+  },
+  {
+    "id": "HTTP-API-DOCS",
+    "group": "http",
+    "label": "GET /v3/api-docs 返回 200 且为合法 OpenAPI JSON",
+    "expected": "HTTP 200 + openapi + paths",
+    "actual": "HTTP 200 / bytes=107141 / openapi=3.1.0 / paths=37",
+    "status": "PASS",
+    "evidence": [
+      "http:#6"
+    ]
+  },
+  {
+    "id": "HTTP-SWAGGER-CONFIG",
+    "group": "http",
+    "label": "GET /v3/api-docs/swagger-config 返回 200 JSON（Knife4j/springdoc 分组配置）",
+    "expected": "HTTP 200 + JSON object",
+    "actual": "HTTP 200 / bytes=158 / keys=configUrl,oauth2RedirectUrl,url,validatorUrl",
+    "status": "PASS",
+    "evidence": [
+      "http:#7"
+    ]
+  },
+  {
+    "id": "HTTP-PUBLIC-MERCHANTS",
+    "group": "http",
+    "label": "匿名访问公开商家接口 GET /api/merchants 返回 200（经真实后端）",
+    "expected": "HTTP 200 / code 200",
+    "actual": "HTTP 200 / code 200 / msg=- / 10ms / records=1",
+    "status": "PASS",
+    "evidence": [
+      "http:#8"
+    ]
+  },
+  {
+    "id": "HTTP-LOGIN-ADMIN",
+    "group": "http",
+    "label": "ADMIN（138****0000）：POST /api/auth/login 真实登录成功并取得 JWT",
+    "expected": "HTTP 200 / code 200 / role=ADMIN / JWT",
+    "actual": "HTTP 200 / code 200 / role=ADMIN / token=JWT(172字符) / 68ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#9"
+    ]
+  },
+  {
+    "id": "HTTP-LOGIN-MERCHANT",
+    "group": "http",
+    "label": "MERCHANT（139****0001）：POST /api/auth/login 真实登录成功并取得 JWT",
+    "expected": "HTTP 200 / code 200 / role=MERCHANT / JWT",
+    "actual": "HTTP 200 / code 200 / role=MERCHANT / token=JWT(176字符) / 61ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#10"
+    ]
+  },
+  {
+    "id": "HTTP-REGISTER-CUSTOMER",
+    "group": "http",
+    "label": "真实 POST /api/auth/register 注册本脚本 CUSTOMER 夹具（固定 CUSTOMER 角色）",
+    "expected": "HTTP 201 / code 200 / role=CUSTOMER / 记录 ID",
+    "actual": "HTTP 201 / code 200 / id=21 / phone=139****8516 / role=CUSTOMER / 68ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#11"
+    ]
+  },
+  {
+    "id": "HTTP-LOGIN-CUSTOMER",
+    "group": "http",
+    "label": "CUSTOMER（本脚本夹具 139****8516）：POST /api/auth/login 真实登录成功并取得 JWT",
+    "expected": "HTTP 200 / code 200 / role=CUSTOMER / JWT",
+    "actual": "HTTP 200 / code 200 / role=CUSTOMER / token=JWT(177字符) / 57ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#12"
+    ]
+  },
+  {
+    "id": "HTTP-UNAUTH-ME",
+    "group": "http",
+    "label": "未认证访问 GET /api/users/me 返回 401（code 40102）",
+    "expected": "HTTP 401 / code 40102",
+    "actual": "HTTP 401 / code 40102 / msg=- / 13ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#13"
+    ]
+  },
+  {
+    "id": "HTTP-UNAUTH-ADMIN-ORDERS",
+    "group": "http",
+    "label": "未认证访问 GET /api/admin/orders 返回 401（code 40102）",
+    "expected": "HTTP 401 / code 40102",
+    "actual": "HTTP 401 / code 40102 / msg=- / 1ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#14"
+    ]
+  },
+  {
+    "id": "HTTP-CUSTOMER-TO-MERCHANT",
+    "group": "http",
+    "label": "CUSTOMER token 调商家接口 GET /api/merchant/orders 返回 403（code 40302）",
+    "expected": "HTTP 403 / code 40302",
+    "actual": "HTTP 403 / code 40302 / msg=- / 2ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#15"
+    ]
+  },
+  {
+    "id": "HTTP-MERCHANT-TO-ADMIN",
+    "group": "http",
+    "label": "MERCHANT token 调平台接口 GET /api/admin/orders 返回 403（code 40302）",
+    "expected": "HTTP 403 / code 40302",
+    "actual": "HTTP 403 / code 40302 / msg=- / 12ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#16"
+    ]
+  },
+  {
+    "id": "HTTP-ADMIN-ACCEPT",
+    "group": "http",
+    "label": "ADMIN token 调商家履约 POST /api/merchant/orders/{id}/accept 返回 403（code 40302）",
+    "expected": "HTTP 403 / code 40302",
+    "actual": "HTTP 403 / code 40302 / msg=- / 17ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#17"
+    ]
+  },
+  {
+    "id": "HTTP-CUSTOMER-ORDERS",
+    "group": "http",
+    "label": "CUSTOMER token 查询本人订单 GET /api/orders 返回 200",
+    "expected": "HTTP 200 / code 200",
+    "actual": "HTTP 200 / code 200 / msg=- / 17ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#18"
+    ]
+  },
+  {
+    "id": "HTTP-MERCHANT-ORDERS",
+    "group": "http",
+    "label": "MERCHANT token 查询本店订单 GET /api/merchant/orders 返回 200",
+    "expected": "HTTP 200 / code 200",
+    "actual": "HTTP 200 / code 200 / msg=- / 15ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#19"
+    ]
+  },
+  {
+    "id": "HTTP-ADMIN-ORDERS",
+    "group": "http",
+    "label": "ADMIN token 查询平台订单 GET /api/admin/orders 返回 200",
+    "expected": "HTTP 200 / code 200",
+    "actual": "HTTP 200 / code 200 / msg=- / 15ms",
+    "status": "PASS",
+    "evidence": [
+      "http:#20"
+    ]
+  }
+]

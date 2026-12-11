@@ -1,0 +1,45 @@
+﻿== six-table counts ==
+sys_user=6
+cake_merchant=2
+cake_category=8
+cake_product=32
+cake_order=10000
+cake_order_item=25000
+countsMatchManifest=True
+== distribution ==
+byStatus: 0=1000,1=500,2=250,3=6000,4=1000,5=500,6=250,7=500
+byOrderType: 1=6585,2=3415
+byMerchant: 920000001=6000,920000002=4000
+byCustomer: 910000004=5000,910000005=3000,910000006=2000
+itemsPerOrder: 1=2500,2=2500,3=2500,4=2500
+completedByMonth: 2025-12=264,2026-01=547,2026-02=453,2026-03=540,2026-04=481,2026-05=544,2026-06=482,2026-07=544,2026-08=492,2026-09=505,2026-10=487,2026-11=504,2026-12=157
+== integrity ==
+totalAmountMismatchRows=0; amountSums=3424723.50|3424723.50; completedNoItems=0; merchantSnapshotMismatch=0; expiredPendingAtVerify=0
+createMinMax=2025-12-15 00:00:00.000000|2026-12-11 22:38:39.309000
+completeMinMax=2025-12-15 01:30:00.000000|2026-12-10 23:59:59.999000
+== api expectations ==
+07_default_total=6000
+07_status3_total=4000
+07_range_status3_total=3816
+42_default_total=10000
+42_merchant_total=6000
+42_range_status3_total=5724
+23_default_total=5000
+23_status3_total=3500
+09_day_order_count=4000
+09_month_order_count=3825
+44_day_order_count=6000
+44_month_order_count=5736
+44_merchant_month_order_count=3825
+32_hot_full_items=10
+32_hot_recent_items=10
+45_hot_full_items=10
+45_hot_merchant_full_items=10
+27_detail_order_no=P13B1000000
+27_detail_items=1
+27_detail_status=3
+27_detail_total_amount=28.50
+04_merchant_products_total=16
+02_public_products_total=16
+16_public_merchants_total=2
+verification=OK -> D:\study\cake\reports\phase13_1-evidence\performance\data\verification.json, expectations.json

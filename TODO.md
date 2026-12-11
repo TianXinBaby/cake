@@ -1,6 +1,61 @@
 # 后续待办事项
 
-## Phase 13 补充当前审核清单（2026-12-11）
+## Phase 13.1 最终闭环本轮清单（2026-12-11）
+
+本轮授权边界：仅补齐 Knife4j/OpenAPI 在线接口文档（TC-37）并在最终版本上重跑完整回归与文档闭环；允许最小范围修改 `backend/pom.xml`、文档配置/注解、安全配置及对应测试；不重新开发首页或已有业务功能，不执行生产部署，不执行 Git 写操作。证据见[Phase 13.1 Knife4j 专项报告](reports/PHASE_13_1_KNIFE4J_REPORT.md)与[Phase 13 最终闭环报告](reports/PHASE_13_FINAL_CLOSURE_REPORT.md)。
+
+- [x] 依赖：新增 `knife4j-openapi3-jakarta-spring-boot-starter 4.5.0`（排除其传递的 springdoc 2.3.0）+ `springdoc-openapi-starter-webmvc-ui 2.9.1`（唯一 springdoc）；未升级 Spring Boot 3.5.16 / JDK 18；依赖树无 springfox/javax。
+- [x] 文档配置：标题「蛋糕店订单管理系统 API」、版本 V1.1、10 个中文模块 tag、45 个 operation（operationId 严格 API-01…API-45）、7 个公开接口无 security、38 个 bearerAuth、27 条错误码表、18 个请求体 schema、请求/响应示例；`/doc.html`、`/v3/api-docs`、`/v3/api-docs/swagger-config` 均 200。
+- [x] 45 个接口注解：12 个 Controller 仅新增文档注解（无业务逻辑改动）；45/45 一致性矩阵 PASS（method/path/operationId/tag/鉴权/操作数）。
+- [x] 安全最小适配：dev/mysql-test 仅文档 GET 路径 `permitAll`；其他 profile（含 prod）文档路径 `denyAll`；原 JWT/角色/归属/账号状态规则不变。
+- [x] prod 默认关闭：`springdoc.api-docs.enabled=false`、`springdoc.swagger-ui.enabled=false`、`knife4j.enable=false`、`knife4j.production=true`；实测 prod 匿名 401、已认证 ADMIN 403，业务 API 200。
+- [x] 兼容 shim：`Knife4jCompatibilityConfiguration` 处理 knife4j 4.5.0 与 springdoc 2.9.1 的 `getGroupConfigs()` List/Set 二进制不兼容（空实现分组 hook，不影响 UI/调试），记录为文档专项补偿代码。
+- [x] OpenAPI 测试：新增 `OpenApiDocumentationTests`（9 项）+ `DocProductionClosureTests`（2 项）；后端全量 **633 项，Failures 0 / Errors 0 / Skipped 0，BUILD SUCCESS**。
+- [x] 最终 JAR 重建：`backend/target/cake-order-platform-0.0.1-SNAPSHOT.jar`，41,085,067 B，2026-12-11 22:38:43 构建，SHA-256 `99B0211C25AEA54929AF8F689E6A8AECE04BCED13F83FB4B780FC2E91CEA349A`。
+- [x] TC-37 专项：**PASS**，11 项要求逐条真实执行、107/107 检查 PASS；真实 Chrome/Edge 页面在线调试（登录 200、JWT Bearer 注入、三角色 200、匿名 401、越权 403），各 12 张截图。
+- [x] TC-01～46 重跑（最终 JAR + 隔离 MySQL 3319，无 Mock）：acceptance 原始 43 PASS / 0 FAIL / 3 BLOCKED（TC-34/36/37 按设计转专项），合并三项专项后 **46/46 PASS**；步骤 125 PASS、45/45 API、593 次 HTTP、443 次 SQL、`defects=[]`。
+- [x] 前端回归与生产构建：37 文件 **681 项全部通过**；`npm run build` 成功（Vite 7.3.8，8.34s），保留既有 >500 kB chunk 提示。
+- [x] 万单性能（最终 JAR）：130/130 轮 ≤2000 ms，最大 **162.869 ms**（P50 29.658 / P95 120.314 / P99 153.191 ms）；10,000 订单 / 25,000 明细；测后 perf 库 0 行、8082 已停止。
+- [x] Chrome/Edge 18 页面矩阵（最终 JAR）：**2 浏览器 × 3 尺寸 × 18 页面 = 108/108 格 PASS，1744 条断言 0 FAIL，218 张截图**；Chrome/Edge 各 54/54 格、各 872 条断言、0 SKIP，未捕获异常 0/console.error 0，执行 291.2s；首页两浏览器×3 视口 PASS；UI-03 自动刷新 Chrome 1227 ms / Edge 1229 ms；清理后功能库六表 2/1/4/8/0/0（证据目录 `reports/phase13_1-evidence/browser/`）。
+- [x] 数据与文件保护：开发库 3306 未连接未修改；功能库收尾 2/1/4/8/0/0，JUnit/perf 库 0 行；原始 DOCX、`database/` SQL SHA-256 未变；历史报告未改。
+- [x] 文档闭环：新增 `reports/PHASE_13_1_KNIFE4J_REPORT.md`、`reports/PHASE_13_FINAL_CLOSURE_REPORT.md`，同步 README、PROJECT_STATUS、TODO、TRACEABILITY_MATRIX、PHASE_PLAN；本轮无 Git 写操作。
+
+**本轮结论：TC-37 PASS，Phase 13 由 PARTIAL 更新为 PASS（课程项目验收口径，待负责人审核；生产部署/证书未执行）。**
+
+**后续（需另行授权）**：
+
+- [ ] 生产部署：正式环境部署、HTTPS 证书/域名、生产配置与固定 JWT 密钥注入（本轮未执行，不得写为“已部署生产”）。
+- [ ] Knife4j 兼容 shim 长期处理：升级到官方匹配的 knife4j/springdoc 组合后移除补偿代码，并重跑文档与回归测试。
+- [ ] 前端 >500 kB chunk 分包优化（`ChartContainer`、主包），不得为消除提示引入无关复杂度。
+- [ ] offset 分页一致性（列表分页非原子）与 3 秒轮询非强实时的口径确认/优化。
+- [ ] 商家账号启停需求确认（KN-04 需求歧义）：确认后若需接口再补后端契约，不自行扩功能。
+
+下方 Phase 13 综合收尾清单为当轮历史记录（其 TC-37 待决策项已由本轮 Phase 13.1 闭环），历史条目与数字原文保留。
+
+## Phase 13 综合收尾当轮清单（2026-12-11，历史语境）
+
+本轮授权：顾客端首页开发、既有页面缺陷修复、Phase 10/11/12 真实验收、完整 Phase 13、文档与最终交付。基线 `main` @ `b2c12304b7a890b06e22268f1cddd738fd73c218`；本轮无 Git 写操作。完整证据见[Phase 13 最终验收报告](reports/PHASE_13_FINAL_ACCEPTANCE_REPORT.md)。
+
+- [x] 新增顾客端首页 `HomeView.vue` + `HomeView.test.js`，根路径 `/` 由空白出口改为首页并保留 9 条 `?notice=` 权限提示；其余路由/守卫零改动；仅最小调整 `application.test.js` 过期断言与 `vite.config.js` 监听忽略（环境修复）。
+- [x] 前端全量回归：**37 文件 681 项通过**，生产 build 成功（保留既有 >500 kB chunk 提示）。
+- [x] 首页真实浏览器专项：Chrome 三尺寸 **138 项检查、16 张截图 PASS**，无 console error、无横向溢出。
+- [x] 既有页面缺陷排查与修复：本轮 TC 验收 **0 FAIL**，未发现需要修改既有业务页面/后端的产品缺陷；发现的唯一 FAIL 是本轮新增浏览器验收脚本自身的跨视口导航缺陷（失败截图为 /checkout），修复脚本后重跑通过，**非产品代码缺陷、不影响功能**。Phase 13 补充分项曾修复的“本次提交订单旧快照覆盖列表新状态”属历史已修复项，本轮仅复核。
+- [x] 后端全量测试（真实 MySQL JUnit 库）：**622 项，Failures 0 / Errors 0 / Skipped 0，BUILD SUCCESS**；后端源码本轮无最终修改，phone 校验修复已按负责人决定撤销。
+- [x] TC-01～46 真实 HTTP（真实 JAR 8080 + 隔离 MySQL 3319，无 Mock）：**593 次 HTTP、365 次 SQL；43 PASS / 0 FAIL / 3 BLOCKED**；TC-34 由 1 万订单性能补齐、TC-36 由 Chrome/Edge 矩阵补齐（合并 PASS）；TC-37 六表重建与 45 路由一致性 2 步 PASS、Knife4j 在线调试 1 步 BLOCKED。合并后口径：**45 PASS / 0 FAIL / 1 BLOCKED**。
+- [x] 45/45 API 均有真实成功调用与权限/错误码断言（`acceptance/api-coverage.json`）。
+- [x] 1 万订单性能：10,000 订单 / 25,000 明细 / 2 商家，26 场景 × 5 轮 = **130/130 轮 ≤2000 ms，最大 147.507 ms**；测后六表归零、8082 后端已停止。
+- [x] Chrome/Edge 真实浏览器矩阵：158 双浏览器 × 3 尺寸 × 18 页面 = **108/108 格 PASS（Chrome 877 / Edge 873 项检查）、224 张截图、0 未捕获异常/0 console.error**；UI-03 自动刷新实测 Chrome 1216 ms / Edge 1387 ms。
+- [x] 数据库隔离与清理：仅使用 `127.0.0.1:3319` 临时 MySQL 8.0.19 的三个临时库（功能/后端 JUnit/性能），**开发库 3306 `cake_order_system` 未连接、未修改**；验收脚本夹具按记录 ID 精确清理残留 0；Lead 最终收尾后功能库六表恢复种子基线 **2/1/4/8/0/0**，JUnit/性能库六表均 0 行；8080/5173/3319/8082 已停止（见 `reports/final-acceptance-evidence/environment/final-cleanup.md`）。
+- [x] 文档与交付同步：新增最终验收报告、首页报告与范围审计，更新 README、PROJECT_STATUS、TODO、TRACEABILITY_MATRIX、PHASE_PLAN；原始 DOCX、`database/` SQL、`backend/pom.xml`、`frontend/package-lock.json` 与历史 `reports/PHASE_*.md` 未修改（受保护文件 SHA-256 复核不变）。
+- [x] `ACCEPTED-POLICY-01`（2026-12-11）：负责人确认不需要大陆手机号校验，后端保持原实现；非法手机号由 DB `ck_order_phone` 拒绝并返回 HTTP 500/50001，不记缺陷、不修复。
+- [x] 历史欠账关闭：TC-15 并发抢库存、TC-34 1 万订单性能、TC-36 双浏览器页面完整性均由本轮真实证据补齐；TC-37 除 Knife4j 子项外已通过。
+- [ ] **待负责人决策：TC-37 的 Knife4j/OpenAPI 缺口**——`backend/pom.xml` 无 springdoc/knife4j 依赖，`/doc.html`、`/v3/api-docs` 不可用；是补装依赖并重跑后端回归，还是接受为已知交付缺口并在最终报告声明，须负责人决定；本轮未自行修改受保护 pom。
+- [ ] 待负责人对 **PARTIAL（45 PASS / 1 BLOCKED）** 最终结论做裁定。
+- [ ] 生产部署/HTTPS 证书/生产配置注入未执行（生产 JWT 密钥须外部固定注入；开发配置每次重启随机生成）。
+- [ ] 已知边界保留：列表 offset 分页非原子、3 秒轮询不承诺强实时、长期库存容量不足（DEC-01 已接受）、>500 kB chunk 提示、无商家账号启停 API（KN-04）、平台订单顾客检索仅 userId。
+- [ ] 浏览器页面隐藏/恢复为 CDP DOM 模拟，非操作系统级切窗人工验收；三尺寸为浏览器视口模拟，非真机。
+
+## Phase 13 补充子项历史审核清单（2026-12-11，历史语境）
 
 - [x] 记录授权边界：本轮仅“顾客端我的订单实时更新”补充分项；Phase 10 报告与 PARTIAL 结论保持原文，完整 Phase 13 未授权、不提前通过。
 - [x] 复用 API-23/24、订单详情/时间线/公共确认与认证 Store；未新增 API、未改数据库结构、未引入 WebSocket/SSE/Redis/消息队列、未安装依赖。

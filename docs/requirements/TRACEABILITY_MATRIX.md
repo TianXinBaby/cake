@@ -1,6 +1,94 @@
 # 需求追踪矩阵 V1.1
 
-## 当前 Phase 13 补充追踪（2026-12-11）
+## Phase 13.1 最终闭环追踪（2026-12-11，本轮更新：PARTIAL → PASS）
+
+本轮在负责人授权下补齐 TC-37 的 Knife4j/OpenAPI 在线接口文档，并在最终 JAR 上重跑完整回归。**结论：Phase 13 课程项目验收 PASS（待负责人审核；生产部署未执行）；TC-37 由 BLOCKED 更新为 PASS，TC-01～46 合并 46/46 PASS。** 历史 PARTIAL 与 BLOCKED 原文保留在下方「Phase 13 完整验收追踪」章节，不回写。完整记录见[Phase 13.1 Knife4j 专项报告](../../reports/PHASE_13_1_KNIFE4J_REPORT.md)与[Phase 13 最终闭环报告](../../reports/PHASE_13_FINAL_CLOSURE_REPORT.md)。
+
+| 追踪项 | 本轮结果 | 证据 |
+| --- | --- | --- |
+| TC-37（Knife4j/OpenAPI） | **PASS**：11 项要求逐条执行、107/107 检查 PASS；`/doc.html` 200、`/v3/api-docs` 200（45 operation）、45/45 矩阵；真实 Chrome/Edge 在线登录/JWT/三角色/401/403；prod 关闭实测 | [专项报告](../../reports/PHASE_13_1_KNIFE4J_REPORT.md)、`reports/phase13_1-evidence/knife4j/`、`reports/phase13_1-evidence/environment/prod-closure-http.json` |
+| TC-01～46 | **46/46 PASS**：acceptance 原始 43 PASS / 0 FAIL / 3 BLOCKED（TC-34/36/37 按设计转专项），合并专项后 46/46；步骤 125 PASS、45/45 API、593 次 HTTP、443 次 SQL、`defects=[]` | `reports/phase13_1-evidence/acceptance/` |
+| 接口文档 / OpenAPI | 标题「蛋糕店订单管理系统 API」、V1.1、10 个中文 tag、45 个 operation（operationId API-01…API-45）、7 个公开接口无 security、38 个 bearerAuth、27 条错误码、请求/响应/示例；依赖 knife4j 4.5.0 + springdoc 2.9.1（唯一 springdoc），兼容 shim 记录为补偿代码 | `reports/phase13_1-evidence/backend/dependency-tree.log`、专项报告 §2～§4 |
+| 后端 / 前端回归 | 后端 **633 项**（Failures 0 / Errors 0 / Skipped 0，BUILD SUCCESS）；前端 **37 文件 681 项**全部通过、`npm run build` 成功（Vite 7.3.8，8.34s） | `reports/phase13_1-evidence/backend-mysql/`、`reports/phase13_1-evidence/frontend/` |
+| 浏览器 / 性能 | 18 页面 Chrome/Edge 矩阵：**2 浏览器 × 3 尺寸 × 18 页面 = 108/108 格 PASS，1744 条断言 0 FAIL，218 张截图**（Chrome/Edge 各 54/54 格、872 条断言、0 SKIP；未捕获异常 0/console.error 0；执行 291.2s；UI-03 自动刷新 Chrome 1227 ms / Edge 1229 ms）；万单性能 130/130 轮 ≤2000 ms，最大 162.869 ms（P50 29.658 / P95 120.314 / P99 153.191 ms） | `reports/phase13_1-evidence/browser/`、`reports/phase13_1-evidence/performance/` |
+| 最终 JAR / 数据保护 | 41,085,067 B，2026-12-11 22:38:43 构建，SHA-256 `99B0211C…349A`；开发库 3306 未连接未修改，功能库 2/1/4/8/0/0、JUnit/perf 库 0 行；原始 DOCX 与 SQL 哈希未变 | `reports/phase13_1-evidence/environment/` |
+
+## Phase 13 完整验收追踪（2026-12-11 综合收尾，当轮历史章节；TC-37 行与统计已按本轮更新，其余原文保留）
+
+> 历史说明：本节记录上一轮综合收尾的当轮真实结果（含 TC-37 BLOCKED 事实）；本轮 Phase 13.1 已补齐 Knife4j/OpenAPI 并把 TC-37 更新为 PASS、统计更新为 46/46。历史 BLOCKED 事实保留在下方 TC-37 行说明中，其余原文与数字不回写。
+
+本轮在负责人授权下完成完整 Phase 13：真实 HTTP 验收 TC-01～46、45 个 API 真实覆盖、Chrome/Edge × 三尺寸 × 18 页面、1 万订单性能、后端/前端全量回归与最终交付。**结论 PARTIAL：TC 合并口径 45 PASS / 0 FAIL / 1 BLOCKED（仅 TC-37 Knife4j 在线调试子项）**；历史章节与历史证据保留，不回写。完整记录见[Phase 13 最终验收报告](../../reports/PHASE_13_FINAL_ACCEPTANCE_REPORT.md)。
+
+### 1. 本轮新增补充页面（非原 17 页编号）
+
+| 页面 | 路由 | 实现与契约 | 本轮证据 |
+| --- | --- | --- | --- |
+| 顾客端首页（补充页面，**不占 UI-18 编号**，不改变原 17 页验收口径） | `/` | 新增 `frontend/src/views/shop/HomeView.vue`：顶部导航（匿名/ADMIN/MERCHANT/CUSTOMER 导航与退出）、主视觉 Banner、平台服务、店铺展示（API-33）、店铺搜索（API-33 keyword）、页脚；保留原 9 条 `?notice=` 权限提示；未新增后端接口/依赖 | `reports/final-acceptance-evidence/home/README.md`（37 文件 681 项测试、build 成功、Chrome 三尺寸 138 项检查/16 截图）；`browser/summary.md` 首页 18/20 项 × 3 视口 × 双浏览器 PASS |
+
+### 2. 45 个 API 本轮真实覆盖
+
+本轮真实 HTTP 对 API-01～API-45 **45/45 全部**取得真实成功调用，并覆盖角色越权（40302/40102）、参数错误（40001）、资源不存在（40401/40402/40404）、状态冲突（409xx）、50001 等错误码断言；明细见 `reports/final-acceptance-evidence/acceptance/api-coverage.json` 与本报告 §5 表，历史契约与本节不冲突。
+
+### 3. 18 个页面本轮真实浏览器结果
+
+原 17 页 + 新增首页，共 18 页；Chrome 158 与 Edge 158 各在 1366×768、1920×1080、390×844 三视口执行：**108/108 格 PASS（Chrome 877 项、Edge 873 项检查），224 张截图，0 未捕获异常/0 console.error**。首页三尺寸双浏览器 PASS；my-orders 首轮 2 视口 FAIL 系验收脚本跨视口导航缺陷，修复脚本重跑 PASS（非产品缺陷，过程记录见 `browser/summary.md` “脚本自身问题修复与重跑记录”）。证据：`reports/final-acceptance-evidence/browser/summary.md`、`browser/{chrome,edge}/summary.md`。
+
+### 4. TC-01～46 本轮真实结果
+
+> 状态口径：本轮真实执行，历史证据仅作旁证。证据路径均相对 `reports/final-acceptance-evidence/`。
+
+| TC | 场景（原文） | 本轮状态 | 本轮证据 |
+| --- | --- | --- | --- |
+| TC-01 | 顾客注册与注册契约 | PASS | `acceptance/tc-matrix.json`（TC-01，2 步）、`run-summary.md` §2 |
+| TC-02 | 公开注册提权拒绝 | PASS | `acceptance/tc-matrix.json`（TC-02） |
+| TC-03 | 登录失败锁定与期满重试 | PASS | `acceptance/tc-matrix.json`（TC-03）；DB 构造时间边界 |
+| TC-04 | 禁用账号与 JWT 失效/篡改 | PASS | `acceptance/tc-matrix.json`（TC-04） |
+| TC-05 | 退出登录使全部旧令牌失效 | PASS | `acceptance/tc-matrix.json`（TC-05）；浏览器 TC-5 专项 4/4 PASS |
+| TC-06 | 本人资料与密码修改 | PASS | `acceptance/tc-matrix.json`（TC-06） |
+| TC-07 | 公开浏览商品、分类、商家 | PASS | `acceptance/tc-matrix.json`（TC-07） |
+| TC-08 | 商品创建/编辑与同店规格 | PASS | `acceptance/tc-matrix.json`（TC-08） |
+| TC-09 | 分类与商品删除保护 | PASS | `acceptance/tc-matrix.json`（TC-09） |
+| TC-10 | 分类维护、唯一性与启停约束 | PASS | `acceptance/tc-matrix.json`（TC-10） |
+| TC-11 | 库存增减与 expectedStock 并发 | PASS | `acceptance/tc-matrix.json`（TC-11） |
+| TC-12 | 下单计价与客户端篡改拒绝 | PASS | `acceptance/tc-matrix.json`（TC-12） |
+| TC-13 | 下单校验、合并与非法手机号口径 | PASS（按 ACCEPTED-POLICY-01） | `acceptance/tc-matrix.json`（TC-13）；DB `ck_order_phone` 拒绝 500/50001 |
+| TC-14 | 整单回滚与商品不可用 | PASS | `acceptance/tc-matrix.json`（TC-14） |
+| TC-15 | 并发抢最后一件库存 | PASS（历史欠账已补） | `acceptance/tc-matrix.json`（TC-15，Promise.all 仅一单成功） |
+| TC-16 | 重复请求幂等与内容冲突 | PASS | `acceptance/tc-matrix.json`（TC-16） |
+| TC-17 | 下单事务故障注入回滚与重试 | PASS | `acceptance/tc-matrix.json`（TC-17） |
+| TC-18 | 三角色订单查询与归属隔离 | PASS | `acceptance/tc-matrix.json`（TC-18）；浏览器 1366/1920/390 全 PASS |
+| TC-19 | 模拟支付成功与重复支付 | PASS | `acceptance/tc-matrix.json`（TC-19） |
+| TC-20 | 模拟支付失败与越权支付 | PASS | `acceptance/tc-matrix.json`（TC-20） |
+| TC-21 | 付款超时：手工与后台扫描 | PASS | `acceptance/tc-matrix.json`（TC-21，15,182 ms） |
+| TC-22 | 截止点支付与超时取消并发 | PASS | `acceptance/tc-matrix.json`（TC-22，57,816 ms） |
+| TC-23 | 取消订单规则与回补 | PASS | `acceptance/tc-matrix.json`（TC-23） |
+| TC-24 | 并发取消与回补故障回滚 | PASS | `acceptance/tc-matrix.json`（TC-24） |
+| TC-25 | 配送订单完整履约链 | PASS | `acceptance/tc-matrix.json`（TC-25） |
+| TC-26 | 自提订单完整履约链 | PASS | `acceptance/tc-matrix.json`（TC-26） |
+| TC-27 | 非法状态推进与终态保护 | PASS | `acceptance/tc-matrix.json`（TC-27） |
+| TC-28 | 接单与取消并发竞争 | PASS | `acceptance/tc-matrix.json`（TC-28） |
+| TC-29 | 历史订单快照不可变 | PASS | `acceptance/tc-matrix.json`（TC-29）；浏览器 TC-29 专项各 8/8 PASS |
+| TC-30 | 销售统计完成时间口径与边界 | PASS | `acceptance/tc-matrix.json`（TC-30） |
+| TC-31 | 统计无数据补零与缺失日期 | PASS | `acceptance/tc-matrix.json`（TC-31） |
+| TC-32 | 热销排行排序/快照/下架历史 | PASS | `acceptance/tc-matrix.json`（TC-32） |
+| TC-33 | 参数校验与统一异常契约 | PASS | `acceptance/tc-matrix.json`（TC-33）；ACCEPTED-POLICY-01 |
+| TC-34 | 订单量/分页/隔离与响应计时 | **PASS（合并性能专项）** | `acceptance/tc-matrix.json`（TC-34 功能侧）+ `performance/summary.md`（26 场景×5 轮=130/130 ≤2000 ms，最大 147.507 ms，10,000 订单/25,000 明细） |
+| TC-35 | 权限矩阵与搜索注入安全 | PASS | `acceptance/tc-matrix.json`（TC-35）；浏览器权限守卫 27/27 PASS |
+| TC-36 | 两浏览器两分辨率页面完整性 | **PASS（合并浏览器专项）** | `browser/summary.md`（Chrome 54/54、Edge 54/54 格 PASS；108/108、1750 项检查、224 截图）；首轮 my-orders 脚本问题与重跑见其中“脚本自身问题修复与重跑记录” |
+| TC-37 | 数据库初始化与 45 接口一致性 | **PASS（Phase 13.1 本轮补齐；历史 BLOCKED 见说明）** | 本轮证据：[Phase 13.1 专项报告](../../reports/PHASE_13_1_KNIFE4J_REPORT.md) §5、`reports/phase13_1-evidence/knife4j/`（`/doc.html` 200、`/v3/api-docs` 200 且 45 operation、45/45 operationId 矩阵、Chrome/Edge 各 12 张截图、三角色在线调试 200、匿名 401/越权 403、prod 关闭实测；专项 107/107 PASS）、`reports/phase13_1-evidence/environment/prod-closure-http.json`。**历史事实（保留）**：上一轮为 BLOCKED（2 步 PASS + 1 步 BLOCKED），原因见 `acceptance/tc-matrix.json`（TC-37）与 `acceptance/defects.json` GAP-TC-37-KNIFE4J：pom 无 springdoc/knife4j，`/doc.html`、`/v3/api-docs` 不可用，需负责人决策是否补装；本轮已获授权补装并验证。 |
+| TC-38 | 金额精度与 DECIMAL 上限 | PASS | `acceptance/tc-matrix.json`（TC-38） |
+| TC-39 | 平台商家管理与回滚 | PASS | `acceptance/tc-matrix.json`（TC-39）；浏览器 TC-39 专项各 6/6 PASS |
+| TC-40 | 平台用户管理与令牌失效 | PASS | `acceptance/tc-matrix.json`（TC-40）；浏览器 TC-40 专项各 4/4 PASS |
+| TC-41 | 商家浏览隔离与店铺停用 | PASS | `acceptance/tc-matrix.json`（TC-41） |
+| TC-42 | 商家资源隔离与归属防护 | PASS | `acceptance/tc-matrix.json`（TC-42） |
+| TC-43 | 跨店混单与同请求号换店 | PASS | `acceptance/tc-matrix.json`（TC-43） |
+| TC-44 | 接单/拒单幂等与制作取消竞争 | PASS | `acceptance/tc-matrix.json`（TC-44） |
+| TC-45 | 停用店铺下单/支付/历史履约 | PASS | `acceptance/tc-matrix.json`（TC-45） |
+| TC-46 | 平台只读订单与统计（含停用店） | PASS | `acceptance/tc-matrix.json`（TC-46） |
+
+**当轮统计（历史事实保留）**：TC 合并口径 45 PASS / 0 FAIL / 1 BLOCKED（TC-37）；接受断言 125 步 PASS、0 FAIL；真实 HTTP 593 次、SQL 365 次；45/45 API 覆盖。**Phase 13.1 本轮更新：TC-01～46 合并 46/46 PASS（TC-37 转 PASS），真实 HTTP 593 次、SQL 443 次，详见文首。** `ACCEPTED-POLICY-01`、REQ-Q04、DEC-01 与长期库存容量边界见最终报告 §12 / [闭环报告](../../reports/PHASE_13_FINAL_CLOSURE_REPORT.md) §10。
+
+## Phase 13 补充子项历史追踪（2026-12-11，历史语境）
 
 本轮仅追加“顾客端我的订单实时更新”补充分项；不改变 API、六表结构、依赖或历史验收结论，**完整 Phase 13 未执行、不提前通过**。Phase 10 原报告及其 PARTIAL 结论保持原文。以下证据区分前端测试、真实 HTTP 与真实浏览器三类，不以模拟结果冒充真实联调。详细内容见[Phase 13 报告](../../reports/PHASE_13_REPORT.md)。
 

@@ -1,0 +1,34 @@
+﻿# 8082 backend start record (reconstructed from logs/8082-start-info.txt + logs/8082-backend.out.log)
+# note: the original wrapper console capture blocked on the long-lived java child handle; no startup fact is lost.
+== start-info.txt ==
+PID=34228
+startedAt=2026-12-11 22:40:35.407 +08:00
+SERVER_ADDRESS=127.0.0.1
+SERVER_PORT=8082
+SPRING_PROFILES_ACTIVE=dev
+DB_HOST=127.0.0.1
+DB_PORT=3319
+DB_NAME=cake_order_system_phase13_1_perf
+ENV_FILE=C:\Users\xiaochao\AppData\Local\Temp\cake-phase13_1-acceptance\env.ps1
+JAVA_HOME=D:\study\jdk18
+JAVA_EXE=D:\study\jdk18\bin\java.exe
+JAR=D:\study\cake\backend\target\cake-order-platform-0.0.1-SNAPSHOT.jar
+JAR_BYTES=41085067
+JAR_SHA256=99B0211C25AEA54929AF8F689E6A8AECE04BCED13F83FB4B780FC2E91CEA349A
+JAR_LAST_WRITE_TIME=2026-12-11 22:38:43.302 +08:00
+TIMEOUT_SCAN_OVERRIDE=cake.order.timeout-initial-delay-ms=3600000,cake.order.timeout-scan-ms=3600000
+stdoutLog=D:\study\cake\reports\phase13_1-evidence\performance\logs\8082-backend.out.log
+stderrLog=D:\study\cake\reports\phase13_1-evidence\performance\logs\8082-backend.err.log
+readyAfterSeconds=5.7
+
+== startup log lines ==
+2026-12-11T22:40:36.208+08:00  INFO 34228 --- [cake-order-platform] [           main] c.c.p.CakeOrderPlatformApplication       : Starting CakeOrderPlatformApplication v0.0.1-SNAPSHOT using Java 18.0.2.1 with PID 34228 (D:\study\cake\backend\target\cake-order-platform-0.0.1-SNAPSHOT.jar started by xiaochao in D:\study\cake)
+2026-12-11T22:40:36.209+08:00  INFO 34228 --- [cake-order-platform] [           main] c.c.p.CakeOrderPlatformApplication       : The following 1 profile is active: "dev"
+2026-12-11T22:40:38.038+08:00  INFO 34228 --- [cake-order-platform] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8082 (http)
+2026-12-11T22:40:40.345+08:00  INFO 34228 --- [cake-order-platform] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8082 (http) with context path '/'
+2026-12-11T22:40:40.358+08:00  INFO 34228 --- [cake-order-platform] [           main] c.c.p.CakeOrderPlatformApplication       : Started CakeOrderPlatformApplication in 4.558 seconds (process running for 4.929)
+
+== readiness ==
+GET http://127.0.0.1:8082/api/merchants?page=1&size=10 -> HTTP 200 (readyAfterSeconds=5.7)
+JVM: D:\study\jdk18\bin\java.exe (18.0.2.1+1-1), default JVM args (no -Xmx override)
+Port 8082 owned by PID 34228; 8080/5173/3319 untouched.

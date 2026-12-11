@@ -51,3 +51,14 @@ mybatis-plus:
 cake:
   security:
     jwt-secret-base64: ${JWT_SECRET_BASE64:}
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  paths-to-match: /api/**
+  default-produces-media-type: application/json
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn

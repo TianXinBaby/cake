@@ -1,5 +1,5 @@
 import { h } from 'vue'
-import { createRouter, createWebHistory, useRoute } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth.js'
 import { getCurrentUser } from '../api/users.js'
 import { getShopProduct } from '../api/catalog.js'
@@ -7,6 +7,7 @@ import { useCartStore } from '../stores/cart.js'
 import { ElMessageBox } from 'element-plus'
 import RegisterView from '../views/auth/RegisterView.vue'
 import ProfileView from '../views/profile/ProfileView.vue'
+import HomeView from '../views/shop/HomeView.vue'
 import PublicMerchantsView from '../views/shop/MerchantsView.vue'
 import MerchantDetailView from '../views/shop/MerchantDetailView.vue'
 import AdminLayout from '../layouts/AdminLayout.vue'
@@ -22,26 +23,6 @@ import MyOrdersView from '../views/shop/MyOrdersView.vue'
 import MerchantProductsView from '../views/merchant/ProductsView.vue'
 import MerchantCategoriesView from '../views/merchant/CategoriesView.vue'
 import MerchantOrdersView from '../views/merchant/OrdersView.vue'
-
-const notices = {
-  'admin-login': '请先使用管理员账号登录后访问后台管理。',
-  'admin-forbidden': '无权限访问平台管理，请使用管理员账号。',
-  'admin-unavailable': '暂时无法确认账号权限，请稍后重试。',
-  'merchant-login': '请先使用商家账号登录后访问商家中心。',
-  'merchant-forbidden': '无权限访问商家中心，请使用商家账号。',
-  'merchant-unavailable': '暂时无法确认账号权限，请稍后重试。',
-  'customer-login': '请先使用顾客账号登录后查看订单。',
-  'customer-forbidden': '无权限访问顾客订单，请使用顾客账号。',
-  'customer-unavailable': '暂时无法确认账号权限，请稍后重试。',
-}
-
-const FoundationOutlet = {
-  name: 'FoundationOutlet',
-  setup() {
-    const route = useRoute()
-    return () => notices[route.query.notice] ? h('p', { class: 'access-notice', role: 'alert' }, notices[route.query.notice]) : null
-  },
-}
 
 // 现有顾客页保留自身 shop-header/main；布局仅补共用会话栏。
 function customerPage(component) {
@@ -63,8 +44,8 @@ export function createAppRouter(history = createWebHistory(import.meta.env.BASE_
       { path: '/merchants/:id', component: customerPage(MerchantDetailView) },
       {
         path: '/',
-        // 已授权的管理页面退回此出口；登录页为 UI-01。
-        component: FoundationOutlet,
+        // 顾客端首页：匿名与三角色均可访问；守卫的权限异常提示经 ?notice= 在首页顶部渲染。
+        component: HomeView,
       },
       {
         path: '/shop/:merchantId',

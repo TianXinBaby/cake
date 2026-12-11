@@ -1,0 +1,73 @@
+﻿{
+    "executedAt":  "2026-12-11T22:55:31+08:00",
+    "dbCountsBeforeCleanup":  {
+                                  "cake_order_system_phase13_1_test":  "2/1/4/8/0/0",
+                                  "cake_order_system_phase13_1_mysql_test":  "0/0/0/0/0/0",
+                                  "cake_order_system_phase13_1_perf":  "0/0/0/0/0/0"
+                              },
+    "stopped":  {
+                    "backend8080":  "stopped pid=24668 (verified java + final jar command line)",
+                    "vite5173":  "stopped pid=20204 (verified node + vite command line)",
+                    "mysql3319":  "stop-mysql-3319.ps1 exit=0 (shutdown + RemoveData)"
+                },
+    "portsAfter":  {
+                       "8080":  "not listening",
+                       "8082":  "not listening",
+                       "5173":  "not listening",
+                       "3319":  "not listening",
+                       "8081":  "not listening"
+                   },
+    "protectedHashes":  {
+                            "第5组+肖琳+蛋糕店订单管理系统需求说明书.docx":  "actual=6E2CA1BED2B6085A445C22BA8BFF1775FDC4E6D0C5EDD6B70FB8C1FE85B6DBE7 expected=6E2CA1BED2B6085A445C22BA8BFF1775FDC4E6D0C5EDD6B70FB8C1FE85B6DBE7 unchanged=True",
+                            "database\\schema\\01_create_tables.sql":  "actual=CC558299FEBB3EBA315B095CB8D31115FEBFEA0D62001C01CA2C26E5E44B3902 expected=CC558299FEBB3EBA315B095CB8D31115FEBFEA0D62001C01CA2C26E5E44B3902 unchanged=True",
+                            "database\\indexes\\02_create_indexes.sql":  "actual=0B5706A06C8557180897E37224F348379A36EE8D2718D022CD9C28EB93544667 expected=0B5706A06C8557180897E37224F348379A36EE8D2718D022CD9C28EB93544667 unchanged=True",
+                            "database\\constraints\\03_data_constraints.sql":  "actual=5563BC46675E81B01DE4FF9CD9FBCD52AB8D83487670591011692BBF4F6FD6E4 expected=5563BC46675E81B01DE4FF9CD9FBCD52AB8D83487670591011692BBF4F6FD6E4 unchanged=True",
+                            "frontend\\package-lock.json":  "actual=AF9803E0FB863C0599367E905B701615F8C3E1641BA2B786F53E9B29EFEFABB0 expected=AF9803E0FB863C0599367E905B701615F8C3E1641BA2B786F53E9B29EFEFABB0 unchanged=True"
+                        },
+    "gitStatus":  [
+                      " M PROJECT_STATUS.md",
+                      " M README.md",
+                      " M TODO.md",
+                      " M backend/pom.xml",
+                      " M backend/src/main/java/com/cake/platform/config/AuthenticationConfiguration.java",
+                      " M backend/src/main/java/com/cake/platform/controller/admin/AdminController.java",
+                      " M backend/src/main/java/com/cake/platform/controller/auth/AuthController.java",
+                      " M backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+                      " M backend/src/main/java/com/cake/platform/controller/catalog/PublicCatalogController.java",
+                      " M backend/src/main/java/com/cake/platform/controller/merchant/PublicMerchantController.java",
+                      " M backend/src/main/java/com/cake/platform/controller/order/AdminOrderController.java",
+                      " M backend/src/main/java/com/cake/platform/controller/order/CustomerOrderController.java",
+                      " M backend/src/main/java/com/cake/platform/controller/order/MerchantOrderController.java",
+                      " M backend/src/main/java/com/cake/platform/controller/stats/AdminStatisticsController.java",
+                      " M backend/src/main/java/com/cake/platform/controller/stats/MerchantStatisticsController.java",
+                      " M backend/src/main/java/com/cake/platform/controller/user/UserController.java",
+                      " M backend/src/main/resources/application-dev.yml",
+                      " M backend/src/main/resources/application-prod.yml",
+                      " M backend/src/main/resources/application.yml",
+                      " M docs/plan/PHASE_PLAN.md",
+                      " M docs/requirements/TRACEABILITY_MATRIX.md",
+                      " M frontend/src/application.test.js",
+                      " M frontend/src/router/index.js",
+                      " M frontend/vite.config.js",
+                      "?? backend/src/main/java/com/cake/platform/docs/",
+                      "?? backend/src/test/java/com/cake/platform/docs/",
+                      "?? frontend/src/shop/final-browser-acceptance.mjs",
+                      "?? frontend/src/shop/knife4j-acceptance.mjs",
+                      "?? frontend/src/shop/phase13-acceptance.mjs",
+                      "?? frontend/src/views/shop/HomeView.test.js",
+                      "?? frontend/src/views/shop/HomeView.vue",
+                      "?? reports/FINAL_REMAINING_SCOPE_AUDIT.md",
+                      "?? reports/HOME_PAGE_REPORT.md",
+                      "?? reports/PHASE_13_1_KNIFE4J_REPORT.md",
+                      "?? reports/PHASE_13_FINAL_ACCEPTANCE_REPORT.md",
+                      "?? reports/PHASE_13_FINAL_CLOSURE_REPORT.md",
+                      "?? reports/final-acceptance-evidence/",
+                      "?? reports/phase13_1-evidence/"
+                  ],
+    "tempRemoved":  true,
+    "protectedFilesUnchanged":  true,
+    "finalJarHash":  "99B0211C25AEA54929AF8F689E6A8AECE04BCED13F83FB4B780FC2E91CEA349A",
+    "gitBranch":  "main",
+    "gitHead":  "b2c12304b7a890b06e22268f1cddd738fd73c218",
+    "gitWriteOperations":  "none executed this round (no add/commit/push/merge/reset/rebase/clean/checkout)"
+}

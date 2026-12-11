@@ -1,0 +1,1449 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-11T12:47:34.865Z",
+  "finishedAt": "2026-12-11T12:47:54.365Z",
+  "siteUrl": "http://127.0.0.1:5173",
+  "backendUrl": "http://127.0.0.1:8080",
+  "browser": "chrome",
+  "browserVersion": "Chrome/158.0.8127.108",
+  "viewports": [
+    "1366x768",
+    "1920x1080",
+    "390x844"
+  ],
+  "scenarioRoles": [
+    "anonymous",
+    "ADMIN",
+    "MERCHANT",
+    "CUSTOMER"
+  ],
+  "credentials": "通过环境变量注入；证据只记录手机号后四位，不记录密码或 JWT",
+  "accountPhoneSuffixes": {
+    "ADMIN": "0000",
+    "MERCHANT": "0001",
+    "CUSTOMER": "1211"
+  },
+  "screenshots": [
+    "1366x768-anonymous-viewport.png",
+    "1366x768-anonymous-full.png",
+    "1366x768-anonymous-notice.png",
+    "1920x1080-anonymous-viewport.png",
+    "1920x1080-anonymous-full.png",
+    "1920x1080-anonymous-notice.png",
+    "390x844-anonymous-viewport.png",
+    "390x844-anonymous-full.png",
+    "390x844-anonymous-menu-open.png",
+    "390x844-anonymous-notice.png",
+    "admin-1366x768-viewport.png",
+    "admin-1366x768-full.png",
+    "merchant-1366x768-viewport.png",
+    "merchant-1366x768-full.png",
+    "customer-1366x768-viewport.png",
+    "customer-1366x768-full.png"
+  ],
+  "checks": [
+    {
+      "check": "anonymous-1366x768.root-not-blank",
+      "ok": true,
+      "detail": "#app children=1"
+    },
+    {
+      "check": "anonymous-1366x768.hero-title",
+      "ok": true,
+      "detail": "把每一份甜蜜，送到重要的人身边"
+    },
+    {
+      "check": "anonymous-1366x768.hero-description",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店，挑选喜欢的口味，让每一个重要时刻都值得庆祝。"
+    },
+    {
+      "check": "anonymous-1366x768.hero-image-main",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"}]"
+    },
+    {
+      "check": "anonymous-1366x768.services-4",
+      "ok": true,
+      "detail": "[\"多家蛋糕店选择\",\"多种蛋糕规格\",\"配送和到店自提\",\"订单进度查询\"]"
+    },
+    {
+      "check": "anonymous-1366x768.featured-title",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店"
+    },
+    {
+      "check": "anonymous-1366x768.featured-description",
+      "ok": true,
+      "detail": "挑选一家喜欢的店铺，开启甜蜜体验。"
+    },
+    {
+      "check": "anonymous-1366x768.featured-real-api",
+      "ok": true,
+      "detail": "cards=[{\"name\":\"奶油星球\",\"link\":\"/merchants/1\"}]"
+    },
+    {
+      "check": "anonymous-1366x768.featured-more-link",
+      "ok": true,
+      "detail": "/merchants"
+    },
+    {
+      "check": "anonymous-1366x768.search-title",
+      "ok": true,
+      "detail": "按店名，找到想去的那一家"
+    },
+    {
+      "check": "anonymous-1366x768.footer-copyright",
+      "ok": true,
+      "detail": "© 2026 蛋糕店订单管理系统"
+    },
+    {
+      "check": "anonymous-1366x768.hero-images-loaded",
+      "ok": true,
+      "detail": "[{\"src\":\"/images/cake-01.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-03.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-02.png\",\"loaded\":true,\"naturalWidth\":1220}]"
+    },
+    {
+      "check": "anonymous-1366x768.no-horizontal-overflow",
+      "ok": true,
+      "detail": "overflowX=0px"
+    },
+    {
+      "check": "anonymous-1366x768.nav-anonymous",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\"]"
+    },
+    {
+      "check": "anonymous-1366x768.login-register",
+      "ok": true,
+      "detail": "login=true register=true signout=false"
+    },
+    {
+      "check": "anonymous-1366x768.no-my-orders",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\"]"
+    },
+    {
+      "check": "anonymous-1366x768.no-role-entry",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\"]"
+    },
+    {
+      "check": "anonymous-1366x768.banner-only-primary",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"}]"
+    },
+    {
+      "check": "anonymous-1366x768.notice-rendered",
+      "ok": true,
+      "detail": "无权限访问平台管理，请使用管理员账号。"
+    },
+    {
+      "check": "anonymous-1366x768.no-console-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "anonymous-1366x768.no-page-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "anonymous-1366x768.real-merchants-api",
+      "ok": true,
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/merchants\",\"status\":200,\"ts\":1796993255616}"
+    },
+    {
+      "check": "anonymous-1920x1080.root-not-blank",
+      "ok": true,
+      "detail": "#app children=1"
+    },
+    {
+      "check": "anonymous-1920x1080.hero-title",
+      "ok": true,
+      "detail": "把每一份甜蜜，送到重要的人身边"
+    },
+    {
+      "check": "anonymous-1920x1080.hero-description",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店，挑选喜欢的口味，让每一个重要时刻都值得庆祝。"
+    },
+    {
+      "check": "anonymous-1920x1080.hero-image-main",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"}]"
+    },
+    {
+      "check": "anonymous-1920x1080.services-4",
+      "ok": true,
+      "detail": "[\"多家蛋糕店选择\",\"多种蛋糕规格\",\"配送和到店自提\",\"订单进度查询\"]"
+    },
+    {
+      "check": "anonymous-1920x1080.featured-title",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店"
+    },
+    {
+      "check": "anonymous-1920x1080.featured-description",
+      "ok": true,
+      "detail": "挑选一家喜欢的店铺，开启甜蜜体验。"
+    },
+    {
+      "check": "anonymous-1920x1080.featured-real-api",
+      "ok": true,
+      "detail": "cards=[{\"name\":\"奶油星球\",\"link\":\"/merchants/1\"}]"
+    },
+    {
+      "check": "anonymous-1920x1080.featured-more-link",
+      "ok": true,
+      "detail": "/merchants"
+    },
+    {
+      "check": "anonymous-1920x1080.search-title",
+      "ok": true,
+      "detail": "按店名，找到想去的那一家"
+    },
+    {
+      "check": "anonymous-1920x1080.footer-copyright",
+      "ok": true,
+      "detail": "© 2026 蛋糕店订单管理系统"
+    },
+    {
+      "check": "anonymous-1920x1080.hero-images-loaded",
+      "ok": true,
+      "detail": "[{\"src\":\"/images/cake-01.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-03.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-02.png\",\"loaded\":true,\"naturalWidth\":1220}]"
+    },
+    {
+      "check": "anonymous-1920x1080.no-horizontal-overflow",
+      "ok": true,
+      "detail": "overflowX=0px"
+    },
+    {
+      "check": "anonymous-1920x1080.nav-anonymous",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\"]"
+    },
+    {
+      "check": "anonymous-1920x1080.login-register",
+      "ok": true,
+      "detail": "login=true register=true signout=false"
+    },
+    {
+      "check": "anonymous-1920x1080.no-my-orders",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\"]"
+    },
+    {
+      "check": "anonymous-1920x1080.no-role-entry",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\"]"
+    },
+    {
+      "check": "anonymous-1920x1080.banner-only-primary",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"}]"
+    },
+    {
+      "check": "anonymous-1920x1080.notice-rendered",
+      "ok": true,
+      "detail": "无权限访问平台管理，请使用管理员账号。"
+    },
+    {
+      "check": "anonymous-1920x1080.no-console-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "anonymous-1920x1080.no-page-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "anonymous-1920x1080.real-merchants-api",
+      "ok": true,
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/merchants\",\"status\":200,\"ts\":1796993256995}"
+    },
+    {
+      "check": "anonymous-390x844.root-not-blank",
+      "ok": true,
+      "detail": "#app children=1"
+    },
+    {
+      "check": "anonymous-390x844.hero-title",
+      "ok": true,
+      "detail": "把每一份甜蜜，送到重要的人身边"
+    },
+    {
+      "check": "anonymous-390x844.hero-description",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店，挑选喜欢的口味，让每一个重要时刻都值得庆祝。"
+    },
+    {
+      "check": "anonymous-390x844.hero-image-main",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"}]"
+    },
+    {
+      "check": "anonymous-390x844.services-4",
+      "ok": true,
+      "detail": "[\"多家蛋糕店选择\",\"多种蛋糕规格\",\"配送和到店自提\",\"订单进度查询\"]"
+    },
+    {
+      "check": "anonymous-390x844.featured-title",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店"
+    },
+    {
+      "check": "anonymous-390x844.featured-description",
+      "ok": true,
+      "detail": "挑选一家喜欢的店铺，开启甜蜜体验。"
+    },
+    {
+      "check": "anonymous-390x844.featured-real-api",
+      "ok": true,
+      "detail": "cards=[{\"name\":\"奶油星球\",\"link\":\"/merchants/1\"}]"
+    },
+    {
+      "check": "anonymous-390x844.featured-more-link",
+      "ok": true,
+      "detail": "/merchants"
+    },
+    {
+      "check": "anonymous-390x844.search-title",
+      "ok": true,
+      "detail": "按店名，找到想去的那一家"
+    },
+    {
+      "check": "anonymous-390x844.footer-copyright",
+      "ok": true,
+      "detail": "© 2026 蛋糕店订单管理系统"
+    },
+    {
+      "check": "anonymous-390x844.hero-images-loaded",
+      "ok": true,
+      "detail": "[{\"src\":\"/images/cake-01.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-03.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-02.png\",\"loaded\":true,\"naturalWidth\":1220}]"
+    },
+    {
+      "check": "anonymous-390x844.no-horizontal-overflow",
+      "ok": true,
+      "detail": "overflowX=0px"
+    },
+    {
+      "check": "anonymous-390x844.nav-anonymous",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\"]"
+    },
+    {
+      "check": "anonymous-390x844.login-register",
+      "ok": true,
+      "detail": "login=true register=true signout=false"
+    },
+    {
+      "check": "anonymous-390x844.no-my-orders",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\"]"
+    },
+    {
+      "check": "anonymous-390x844.no-role-entry",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\"]"
+    },
+    {
+      "check": "anonymous-390x844.banner-only-primary",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"}]"
+    },
+    {
+      "check": "anonymous-390x844.mobile-menu-toggle-visible",
+      "ok": true,
+      "detail": "true"
+    },
+    {
+      "check": "anonymous-390x844.mobile-menu-opens",
+      "ok": true,
+      "detail": "aria-expanded=true"
+    },
+    {
+      "check": "anonymous-390x844.mobile-menu-escape",
+      "ok": true,
+      "detail": "Escape 后收起"
+    },
+    {
+      "check": "anonymous-390x844.notice-rendered",
+      "ok": true,
+      "detail": "无权限访问平台管理，请使用管理员账号。"
+    },
+    {
+      "check": "anonymous-390x844.no-console-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "anonymous-390x844.no-page-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "anonymous-390x844.real-merchants-api",
+      "ok": true,
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/merchants\",\"status\":200,\"ts\":1796993258480}"
+    },
+    {
+      "check": "admin-1366x768.root-not-blank",
+      "ok": true,
+      "detail": "#app children=1"
+    },
+    {
+      "check": "admin-1366x768.hero-title",
+      "ok": true,
+      "detail": "把每一份甜蜜，送到重要的人身边"
+    },
+    {
+      "check": "admin-1366x768.hero-description",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店，挑选喜欢的口味，让每一个重要时刻都值得庆祝。"
+    },
+    {
+      "check": "admin-1366x768.hero-image-main",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"}]"
+    },
+    {
+      "check": "admin-1366x768.services-4",
+      "ok": true,
+      "detail": "[\"多家蛋糕店选择\",\"多种蛋糕规格\",\"配送和到店自提\",\"订单进度查询\"]"
+    },
+    {
+      "check": "admin-1366x768.featured-title",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店"
+    },
+    {
+      "check": "admin-1366x768.featured-description",
+      "ok": true,
+      "detail": "挑选一家喜欢的店铺，开启甜蜜体验。"
+    },
+    {
+      "check": "admin-1366x768.featured-real-api",
+      "ok": true,
+      "detail": "cards=[{\"name\":\"奶油星球\",\"link\":\"/merchants/1\"}]"
+    },
+    {
+      "check": "admin-1366x768.featured-more-link",
+      "ok": true,
+      "detail": "/merchants"
+    },
+    {
+      "check": "admin-1366x768.search-title",
+      "ok": true,
+      "detail": "按店名，找到想去的那一家"
+    },
+    {
+      "check": "admin-1366x768.footer-copyright",
+      "ok": true,
+      "detail": "© 2026 蛋糕店订单管理系统"
+    },
+    {
+      "check": "admin-1366x768.hero-images-loaded",
+      "ok": true,
+      "detail": "[{\"src\":\"/images/cake-01.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-03.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-02.png\",\"loaded\":true,\"naturalWidth\":1220}]"
+    },
+    {
+      "check": "admin-1366x768.no-horizontal-overflow",
+      "ok": true,
+      "detail": "overflowX=0px"
+    },
+    {
+      "check": "admin-1366x768.user-info",
+      "ok": true,
+      "detail": "平台管理员 / 平台管理员"
+    },
+    {
+      "check": "admin-1366x768.sign-out-visible",
+      "ok": true,
+      "detail": "signout=true"
+    },
+    {
+      "check": "admin-1366x768.nav-has-home-and-merchants",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"平台管理\",\"个人中心\"]"
+    },
+    {
+      "check": "admin-1366x768.nav-has-personal-center",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"平台管理\",\"个人中心\"]"
+    },
+    {
+      "check": "admin-1366x768.nav-role-entry",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"平台管理\",\"个人中心\"]"
+    },
+    {
+      "check": "admin-1366x768.no-my-orders",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"平台管理\",\"个人中心\"]"
+    },
+    {
+      "check": "admin-1366x768.banner-only-primary",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"}]"
+    },
+    {
+      "check": "admin-1366x768.no-console-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "admin-1366x768.no-page-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "admin-1366x768.real-merchants-api",
+      "ok": true,
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/merchants\",\"status\":200,\"ts\":1796993260779}"
+    },
+    {
+      "check": "merchant-1366x768.root-not-blank",
+      "ok": true,
+      "detail": "#app children=1"
+    },
+    {
+      "check": "merchant-1366x768.hero-title",
+      "ok": true,
+      "detail": "把每一份甜蜜，送到重要的人身边"
+    },
+    {
+      "check": "merchant-1366x768.hero-description",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店，挑选喜欢的口味，让每一个重要时刻都值得庆祝。"
+    },
+    {
+      "check": "merchant-1366x768.hero-image-main",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"}]"
+    },
+    {
+      "check": "merchant-1366x768.services-4",
+      "ok": true,
+      "detail": "[\"多家蛋糕店选择\",\"多种蛋糕规格\",\"配送和到店自提\",\"订单进度查询\"]"
+    },
+    {
+      "check": "merchant-1366x768.featured-title",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店"
+    },
+    {
+      "check": "merchant-1366x768.featured-description",
+      "ok": true,
+      "detail": "挑选一家喜欢的店铺，开启甜蜜体验。"
+    },
+    {
+      "check": "merchant-1366x768.featured-real-api",
+      "ok": true,
+      "detail": "cards=[{\"name\":\"奶油星球\",\"link\":\"/merchants/1\"}]"
+    },
+    {
+      "check": "merchant-1366x768.featured-more-link",
+      "ok": true,
+      "detail": "/merchants"
+    },
+    {
+      "check": "merchant-1366x768.search-title",
+      "ok": true,
+      "detail": "按店名，找到想去的那一家"
+    },
+    {
+      "check": "merchant-1366x768.footer-copyright",
+      "ok": true,
+      "detail": "© 2026 蛋糕店订单管理系统"
+    },
+    {
+      "check": "merchant-1366x768.hero-images-loaded",
+      "ok": true,
+      "detail": "[{\"src\":\"/images/cake-01.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-03.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-02.png\",\"loaded\":true,\"naturalWidth\":1220}]"
+    },
+    {
+      "check": "merchant-1366x768.no-horizontal-overflow",
+      "ok": true,
+      "detail": "overflowX=0px"
+    },
+    {
+      "check": "merchant-1366x768.user-info",
+      "ok": true,
+      "detail": "奶油星球店主 / 商家"
+    },
+    {
+      "check": "merchant-1366x768.sign-out-visible",
+      "ok": true,
+      "detail": "signout=true"
+    },
+    {
+      "check": "merchant-1366x768.nav-has-home-and-merchants",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"商家中心\",\"个人中心\"]"
+    },
+    {
+      "check": "merchant-1366x768.nav-has-personal-center",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"商家中心\",\"个人中心\"]"
+    },
+    {
+      "check": "merchant-1366x768.nav-role-entry",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"商家中心\",\"个人中心\"]"
+    },
+    {
+      "check": "merchant-1366x768.no-my-orders",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"商家中心\",\"个人中心\"]"
+    },
+    {
+      "check": "merchant-1366x768.banner-only-primary",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"}]"
+    },
+    {
+      "check": "merchant-1366x768.no-console-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "merchant-1366x768.no-page-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "merchant-1366x768.real-merchants-api",
+      "ok": true,
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/merchants\",\"status\":200,\"ts\":1796993265685}"
+    },
+    {
+      "check": "customer-1366x768.root-not-blank",
+      "ok": true,
+      "detail": "#app children=1"
+    },
+    {
+      "check": "customer-1366x768.hero-title",
+      "ok": true,
+      "detail": "把每一份甜蜜，送到重要的人身边"
+    },
+    {
+      "check": "customer-1366x768.hero-description",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店，挑选喜欢的口味，让每一个重要时刻都值得庆祝。"
+    },
+    {
+      "check": "customer-1366x768.hero-image-main",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"},{\"text\":\"我的订单\",\"href\":\"/orders/mine\"}]"
+    },
+    {
+      "check": "customer-1366x768.services-4",
+      "ok": true,
+      "detail": "[\"多家蛋糕店选择\",\"多种蛋糕规格\",\"配送和到店自提\",\"订单进度查询\"]"
+    },
+    {
+      "check": "customer-1366x768.featured-title",
+      "ok": true,
+      "detail": "发现心仪的蛋糕店"
+    },
+    {
+      "check": "customer-1366x768.featured-description",
+      "ok": true,
+      "detail": "挑选一家喜欢的店铺，开启甜蜜体验。"
+    },
+    {
+      "check": "customer-1366x768.featured-real-api",
+      "ok": true,
+      "detail": "cards=[{\"name\":\"奶油星球\",\"link\":\"/merchants/1\"}]"
+    },
+    {
+      "check": "customer-1366x768.featured-more-link",
+      "ok": true,
+      "detail": "/merchants"
+    },
+    {
+      "check": "customer-1366x768.search-title",
+      "ok": true,
+      "detail": "按店名，找到想去的那一家"
+    },
+    {
+      "check": "customer-1366x768.footer-copyright",
+      "ok": true,
+      "detail": "© 2026 蛋糕店订单管理系统"
+    },
+    {
+      "check": "customer-1366x768.hero-images-loaded",
+      "ok": true,
+      "detail": "[{\"src\":\"/images/cake-01.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-03.png\",\"loaded\":true,\"naturalWidth\":1224},{\"src\":\"/images/cake-02.png\",\"loaded\":true,\"naturalWidth\":1220}]"
+    },
+    {
+      "check": "customer-1366x768.no-horizontal-overflow",
+      "ok": true,
+      "detail": "overflowX=0px"
+    },
+    {
+      "check": "customer-1366x768.user-info",
+      "ok": true,
+      "detail": "首页验收顾客 / 顾客"
+    },
+    {
+      "check": "customer-1366x768.sign-out-visible",
+      "ok": true,
+      "detail": "signout=true"
+    },
+    {
+      "check": "customer-1366x768.nav-has-home-and-merchants",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"我的订单\",\"个人中心\"]"
+    },
+    {
+      "check": "customer-1366x768.nav-has-personal-center",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"我的订单\",\"个人中心\"]"
+    },
+    {
+      "check": "customer-1366x768.nav-my-orders",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"我的订单\",\"个人中心\"]"
+    },
+    {
+      "check": "customer-1366x768.banner-my-orders",
+      "ok": true,
+      "detail": "[{\"text\":\"浏览蛋糕店→\",\"href\":\"/merchants\"},{\"text\":\"我的订单\",\"href\":\"/orders/mine\"}]"
+    },
+    {
+      "check": "customer-1366x768.no-admin-merchant-entry",
+      "ok": true,
+      "detail": "[\"首页\",\"商家列表\",\"我的订单\",\"个人中心\"]"
+    },
+    {
+      "check": "customer-1366x768.no-console-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "customer-1366x768.no-page-errors",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "customer-1366x768.real-merchants-api",
+      "ok": true,
+      "detail": "{\"method\":\"GET\",\"path\":\"/api/merchants\",\"status\":200,\"ts\":1796993270614}"
+    }
+  ],
+  "failedChecks": [],
+  "problems": [],
+  "scenarios": [
+    {
+      "scenario": "anonymous-1366x768",
+      "viewport": "1366x768",
+      "role": null,
+      "screenshots": [
+        "1366x768-anonymous-viewport.png",
+        "1366x768-anonymous-full.png",
+        "1366x768-anonymous-notice.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "dom": {
+        "path": "/",
+        "h1": "把每一份甜蜜，送到重要的人身边",
+        "navLabels": [
+          "首页",
+          "商家列表"
+        ],
+        "userLabel": null,
+        "roleLabel": null,
+        "featuredCards": [
+          {
+            "name": "奶油星球",
+            "link": "/merchants/1"
+          }
+        ],
+        "services": [
+          "多家蛋糕店选择",
+          "多种蛋糕规格",
+          "配送和到店自提",
+          "订单进度查询"
+        ],
+        "heroActions": [
+          {
+            "text": "浏览蛋糕店→",
+            "href": "/merchants"
+          }
+        ],
+        "notice": null,
+        "heroImagesLoaded": true,
+        "overflowX": 0,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/src/api/users.js",
+          "status": 200,
+          "ts": 1796993255461
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/catalog.js",
+          "status": 200,
+          "ts": 1796993255461
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/http.js",
+          "status": 200,
+          "ts": 1796993255469
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/auth.js",
+          "status": 200,
+          "ts": 1796993255470
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/admin.js",
+          "status": 200,
+          "ts": 1796993255482
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/orders.js",
+          "status": 200,
+          "ts": 1796993255485
+        },
+        {
+          "method": "GET",
+          "path": "/api/merchants",
+          "status": 200,
+          "ts": 1796993255616
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/users.js",
+          "status": 304,
+          "ts": 1796993256203
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/catalog.js",
+          "status": 304,
+          "ts": 1796993256203
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/http.js",
+          "status": 304,
+          "ts": 1796993256210
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/auth.js",
+          "status": 304,
+          "ts": 1796993256213
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/admin.js",
+          "status": 304,
+          "ts": 1796993256216
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/orders.js",
+          "status": 304,
+          "ts": 1796993256217
+        },
+        {
+          "method": "GET",
+          "path": "/api/merchants",
+          "status": 200,
+          "ts": 1796993256316
+        }
+      ],
+      "consoleNoise": [
+        {
+          "source": "log",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ]
+    },
+    {
+      "scenario": "anonymous-1920x1080",
+      "viewport": "1920x1080",
+      "role": null,
+      "screenshots": [
+        "1920x1080-anonymous-viewport.png",
+        "1920x1080-anonymous-full.png",
+        "1920x1080-anonymous-notice.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "dom": {
+        "path": "/",
+        "h1": "把每一份甜蜜，送到重要的人身边",
+        "navLabels": [
+          "首页",
+          "商家列表"
+        ],
+        "userLabel": null,
+        "roleLabel": null,
+        "featuredCards": [
+          {
+            "name": "奶油星球",
+            "link": "/merchants/1"
+          }
+        ],
+        "services": [
+          "多家蛋糕店选择",
+          "多种蛋糕规格",
+          "配送和到店自提",
+          "订单进度查询"
+        ],
+        "heroActions": [
+          {
+            "text": "浏览蛋糕店→",
+            "href": "/merchants"
+          }
+        ],
+        "notice": null,
+        "heroImagesLoaded": true,
+        "overflowX": 0,
+        "viewport": {
+          "width": 1920,
+          "height": 1080
+        }
+      },
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/src/api/users.js",
+          "status": 200,
+          "ts": 1796993256850
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/catalog.js",
+          "status": 200,
+          "ts": 1796993256850
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/http.js",
+          "status": 200,
+          "ts": 1796993256863
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/auth.js",
+          "status": 200,
+          "ts": 1796993256864
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/admin.js",
+          "status": 200,
+          "ts": 1796993256868
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/orders.js",
+          "status": 200,
+          "ts": 1796993256868
+        },
+        {
+          "method": "GET",
+          "path": "/api/merchants",
+          "status": 200,
+          "ts": 1796993256995
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/users.js",
+          "status": 304,
+          "ts": 1796993257670
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/catalog.js",
+          "status": 304,
+          "ts": 1796993257671
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/http.js",
+          "status": 304,
+          "ts": 1796993257675
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/auth.js",
+          "status": 304,
+          "ts": 1796993257676
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/admin.js",
+          "status": 304,
+          "ts": 1796993257686
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/orders.js",
+          "status": 304,
+          "ts": 1796993257689
+        },
+        {
+          "method": "GET",
+          "path": "/api/merchants",
+          "status": 200,
+          "ts": 1796993257722
+        }
+      ],
+      "consoleNoise": []
+    },
+    {
+      "scenario": "anonymous-390x844",
+      "viewport": "390x844",
+      "role": null,
+      "screenshots": [
+        "390x844-anonymous-viewport.png",
+        "390x844-anonymous-full.png",
+        "390x844-anonymous-menu-open.png",
+        "390x844-anonymous-notice.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "dom": {
+        "path": "/",
+        "h1": "把每一份甜蜜，送到重要的人身边",
+        "navLabels": [
+          "首页",
+          "商家列表"
+        ],
+        "userLabel": null,
+        "roleLabel": null,
+        "featuredCards": [
+          {
+            "name": "奶油星球",
+            "link": "/merchants/1"
+          }
+        ],
+        "services": [
+          "多家蛋糕店选择",
+          "多种蛋糕规格",
+          "配送和到店自提",
+          "订单进度查询"
+        ],
+        "heroActions": [
+          {
+            "text": "浏览蛋糕店→",
+            "href": "/merchants"
+          }
+        ],
+        "notice": null,
+        "heroImagesLoaded": true,
+        "overflowX": 0,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/src/api/users.js",
+          "status": 200,
+          "ts": 1796993258332
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/catalog.js",
+          "status": 200,
+          "ts": 1796993258332
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/http.js",
+          "status": 200,
+          "ts": 1796993258344
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/auth.js",
+          "status": 200,
+          "ts": 1796993258349
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/admin.js",
+          "status": 200,
+          "ts": 1796993258352
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/orders.js",
+          "status": 200,
+          "ts": 1796993258352
+        },
+        {
+          "method": "GET",
+          "path": "/api/merchants",
+          "status": 200,
+          "ts": 1796993258480
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/users.js",
+          "status": 304,
+          "ts": 1796993259247
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/catalog.js",
+          "status": 304,
+          "ts": 1796993259247
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/http.js",
+          "status": 304,
+          "ts": 1796993259252
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/auth.js",
+          "status": 304,
+          "ts": 1796993259253
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/admin.js",
+          "status": 304,
+          "ts": 1796993259261
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/orders.js",
+          "status": 304,
+          "ts": 1796993259262
+        },
+        {
+          "method": "GET",
+          "path": "/api/merchants",
+          "status": 200,
+          "ts": 1796993259322
+        }
+      ],
+      "consoleNoise": []
+    },
+    {
+      "scenario": "admin-1366x768",
+      "viewport": "1366x768",
+      "role": "ADMIN",
+      "screenshots": [
+        "admin-1366x768-viewport.png",
+        "admin-1366x768-full.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "dom": {
+        "path": "/",
+        "h1": "把每一份甜蜜，送到重要的人身边",
+        "navLabels": [
+          "首页",
+          "商家列表",
+          "平台管理",
+          "个人中心"
+        ],
+        "userLabel": "平台管理员",
+        "roleLabel": "平台管理员",
+        "featuredCards": [
+          {
+            "name": "奶油星球",
+            "link": "/merchants/1"
+          }
+        ],
+        "services": [
+          "多家蛋糕店选择",
+          "多种蛋糕规格",
+          "配送和到店自提",
+          "订单进度查询"
+        ],
+        "heroActions": [
+          {
+            "text": "浏览蛋糕店→",
+            "href": "/merchants"
+          }
+        ],
+        "notice": null,
+        "heroImagesLoaded": true,
+        "overflowX": 0,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/src/api/users.js",
+          "status": 200,
+          "ts": 1796993259859
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/catalog.js",
+          "status": 200,
+          "ts": 1796993259859
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/http.js",
+          "status": 200,
+          "ts": 1796993259876
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/auth.js",
+          "status": 200,
+          "ts": 1796993259877
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/admin.js",
+          "status": 200,
+          "ts": 1796993259879
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/orders.js",
+          "status": 200,
+          "ts": 1796993259880
+        },
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "status": 200,
+          "ts": 1796993260686
+        },
+        {
+          "method": "GET",
+          "path": "/api/merchants",
+          "status": 200,
+          "ts": 1796993260779
+        }
+      ],
+      "consoleNoise": []
+    },
+    {
+      "scenario": "merchant-1366x768",
+      "viewport": "1366x768",
+      "role": "MERCHANT",
+      "screenshots": [
+        "merchant-1366x768-viewport.png",
+        "merchant-1366x768-full.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "dom": {
+        "path": "/",
+        "h1": "把每一份甜蜜，送到重要的人身边",
+        "navLabels": [
+          "首页",
+          "商家列表",
+          "商家中心",
+          "个人中心"
+        ],
+        "userLabel": "奶油星球店主",
+        "roleLabel": "商家",
+        "featuredCards": [
+          {
+            "name": "奶油星球",
+            "link": "/merchants/1"
+          }
+        ],
+        "services": [
+          "多家蛋糕店选择",
+          "多种蛋糕规格",
+          "配送和到店自提",
+          "订单进度查询"
+        ],
+        "heroActions": [
+          {
+            "text": "浏览蛋糕店→",
+            "href": "/merchants"
+          }
+        ],
+        "notice": null,
+        "heroImagesLoaded": true,
+        "overflowX": 0,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/src/api/users.js",
+          "status": 200,
+          "ts": 1796993264745
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/catalog.js",
+          "status": 200,
+          "ts": 1796993264745
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/http.js",
+          "status": 200,
+          "ts": 1796993264761
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/auth.js",
+          "status": 200,
+          "ts": 1796993264764
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/admin.js",
+          "status": 200,
+          "ts": 1796993264766
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/orders.js",
+          "status": 200,
+          "ts": 1796993264767
+        },
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "status": 200,
+          "ts": 1796993265586
+        },
+        {
+          "method": "GET",
+          "path": "/api/merchants",
+          "status": 200,
+          "ts": 1796993265685
+        }
+      ],
+      "consoleNoise": []
+    },
+    {
+      "scenario": "customer-1366x768",
+      "viewport": "1366x768",
+      "role": "CUSTOMER",
+      "screenshots": [
+        "customer-1366x768-viewport.png",
+        "customer-1366x768-full.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "dom": {
+        "path": "/",
+        "h1": "把每一份甜蜜，送到重要的人身边",
+        "navLabels": [
+          "首页",
+          "商家列表",
+          "我的订单",
+          "个人中心"
+        ],
+        "userLabel": "首页验收顾客",
+        "roleLabel": "顾客",
+        "featuredCards": [
+          {
+            "name": "奶油星球",
+            "link": "/merchants/1"
+          }
+        ],
+        "services": [
+          "多家蛋糕店选择",
+          "多种蛋糕规格",
+          "配送和到店自提",
+          "订单进度查询"
+        ],
+        "heroActions": [
+          {
+            "text": "浏览蛋糕店→",
+            "href": "/merchants"
+          },
+          {
+            "text": "我的订单",
+            "href": "/orders/mine"
+          }
+        ],
+        "notice": null,
+        "heroImagesLoaded": true,
+        "overflowX": 0,
+        "viewport": {
+          "width": 1366,
+          "height": 768
+        }
+      },
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/src/api/users.js",
+          "status": 200,
+          "ts": 1796993269656
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/catalog.js",
+          "status": 200,
+          "ts": 1796993269656
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/http.js",
+          "status": 200,
+          "ts": 1796993269670
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/auth.js",
+          "status": 200,
+          "ts": 1796993269675
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/admin.js",
+          "status": 200,
+          "ts": 1796993269678
+        },
+        {
+          "method": "GET",
+          "path": "/src/api/orders.js",
+          "status": 200,
+          "ts": 1796993269679
+        },
+        {
+          "method": "POST",
+          "path": "/api/auth/login",
+          "status": 200,
+          "ts": 1796993270519
+        },
+        {
+          "method": "GET",
+          "path": "/api/merchants",
+          "status": 200,
+          "ts": 1796993270614
+        }
+      ],
+      "consoleNoise": []
+    }
+  ]
+}

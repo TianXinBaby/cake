@@ -1,0 +1,33 @@
+# Phase 13.1 browser-runner cleanup console output (attempt #2, fully-qualified names)
+-- 2026-12-11 22:54:00 CLEANUP begin
+DEL|cake_order_item=3
+DEL|cake_order=3
+DEL|cake_product=1
+DEL|cake_category=1
+DEL|cake_merchant=1
+DEL|sys_user=3
+RESTORE|cake_product.id=8.stock+2 rows=1
+-- 2026-12-11 22:54:00 CLEANUP committed
+AFTER|sys_user=2
+AFTER|cake_merchant=1
+AFTER|cake_category=4
+AFTER|cake_product=8
+AFTER|cake_order=0
+AFTER|cake_order_item=0
+-- residual probe (must be empty) ----
+-- final seed dump ----
+SYS_USER|1|13900000001|MERCHANT|1
+SYS_USER|2|13800000000|ADMIN|1
+MERCHANT|1|1|奶油星球|1
+CATEGORY|1|1|奶油蛋糕|0
+CATEGORY|2|1|慕斯蛋糕|1
+CATEGORY|3|1|芝士蛋糕|2
+CATEGORY|4|1|节日限定|3
+PRODUCT|1|1|1|经典草莓奶油蛋糕|1|32
+PRODUCT|2|1|1|巧克力熔岩蛋糕|1|15
+PRODUCT|3|1|2|芒果慕斯蛋糕|1|24
+PRODUCT|4|1|2|提拉米苏|1|18
+PRODUCT|5|1|3|原味重芝士蛋糕|1|0
+PRODUCT|6|1|1|红丝绒蛋糕|0|10
+PRODUCT|7|1|4|圣诞姜饼限定蛋糕|1|5
+PRODUCT|8|1|1|荔浦芋泥麻薯千层|1|28

@@ -1,0 +1,28 @@
+﻿== pre-import empty check ==
+empty=OK (0,0,0,0,0,0)
+== import static dimension rows ==
+static-data.sql imported
+== import order/item batches (20 batches) ==
+imported orders-000.sql
+imported orders-001.sql
+imported orders-002.sql
+imported orders-003.sql
+imported orders-004.sql
+imported orders-005.sql
+imported orders-006.sql
+imported orders-007.sql
+imported orders-008.sql
+imported orders-009.sql
+imported orders-010.sql
+imported orders-011.sql
+imported orders-012.sql
+imported orders-013.sql
+imported orders-014.sql
+imported orders-015.sql
+imported orders-016.sql
+imported orders-017.sql
+imported orders-018.sql
+imported orders-019.sql
+== import finished in 1.98s ==
+== post-import row counts ==
+sys_user=6 cake_merchant=2 cake_category=8 cake_product=32 cake_order=10000 cake_order_item=25000

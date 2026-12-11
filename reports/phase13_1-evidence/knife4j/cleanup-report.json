@@ -1,0 +1,24 @@
+{
+  "runTag": "KJ20261211144537",
+  "generatedAt": "2026-12-11T14:47:29.992Z",
+  "performed": true,
+  "target": {
+    "table": "sys_user",
+    "id": "21",
+    "phoneMasked": "139****8516"
+  },
+  "counts": {
+    "before": 1,
+    "orderRefs": 0,
+    "after": 0
+  },
+  "deletes": [
+    {
+      "target": "sys_user",
+      "id": "21",
+      "attempted": 1
+    }
+  ],
+  "errors": [],
+  "note": null
+}

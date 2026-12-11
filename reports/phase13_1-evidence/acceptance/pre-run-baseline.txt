@@ -1,0 +1,11 @@
+﻿# Phase 13.1 acceptance pre-run baseline
+timestamp=2026-12-11 22:39:46
+backend.pid=24668
+backend.jar.sha256=99B0211C25AEA54929AF8F689E6A8AECE04BCED13F83FB4B780FC2E91CEA349A
+db=127.0.0.1:3319/cake_order_system_phase13_1_test
+table.sys_user=2
+table.cake_merchant=1
+table.cake_category=4
+table.cake_product=8
+table.cake_order=0
+table.cake_order_item=0

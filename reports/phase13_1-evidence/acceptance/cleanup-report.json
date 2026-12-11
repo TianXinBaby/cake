@@ -1,0 +1,149 @@
+{
+  "performed": true,
+  "deletes": [
+    {
+      "target": "cake_order_item+cake_order",
+      "attemptedOrders": 48,
+      "itemsLeft": 0,
+      "ordersLeft": 0
+    },
+    {
+      "target": "cake_product",
+      "attempted": 33,
+      "remaining": 0
+    },
+    {
+      "target": "cake_category",
+      "attempted": 6,
+      "remaining": 0
+    },
+    {
+      "target": "cake_merchant",
+      "attempted": 3,
+      "remaining": 0
+    },
+    {
+      "target": "sys_user",
+      "attempted": 12,
+      "remaining": 0
+    }
+  ],
+  "startCounts": {
+    "users": 2,
+    "merchants": 1,
+    "categories": 4,
+    "products": 8,
+    "orders": 0,
+    "items": 0
+  },
+  "baselineCounts": {
+    "users": 2,
+    "merchants": 1,
+    "categories": 4,
+    "products": 8,
+    "orders": 0,
+    "items": 0
+  },
+  "endCounts": {
+    "users": 3,
+    "merchants": 1,
+    "categories": 4,
+    "products": 8,
+    "orders": 0,
+    "items": 0
+  },
+  "diff": {
+    "users": 1,
+    "merchants": 0,
+    "categories": 0,
+    "products": 0,
+    "orders": 0,
+    "items": 0
+  },
+  "residual": {
+    "ourUsers": 0,
+    "ourMerchants": 0,
+    "ourProducts": 0,
+    "ourOrders": 0
+  },
+  "notes": [
+    "六表总行数与运行开始快照存在差异 {\"users\":1,\"merchants\":0,\"categories\":0,\"products\":0,\"orders\":0,\"items\":0}：来自其他成员并发写入（本脚本残留检查应为 0），未删除他人数据。",
+    "其他成员/并发夹具用户（只读记录，未删除）：无",
+    "数据库中保留的其他商家（含种子，未删除）：1/奶油星球",
+    "清理失败：Lead 探针用户不得被清理删除：期望 \"[\\\"5\\\",\\\"13910000001\\\"]\"，实际 \"null\""
+  ],
+  "leadProbe": {
+    "userBefore": [
+      "5",
+      "13910000001"
+    ],
+    "orderBefore": [
+      "2",
+      "2",
+      "5",
+      "0"
+    ],
+    "note": "Lead 探针数据保留，由 Lead 收尾统一清理；本脚本按记录 ID 删除，不得触碰",
+    "userAfter": null,
+    "orderAfter": null
+  },
+  "ourOrderIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "ourKitchen": {
+    "users": 12,
+    "merchants": 3,
+    "categories": 6,
+    "products": 35,
+    "orders": 48,
+    "requestIds": 75
+  },
+  "runTag": "P1320261211223946"
+}

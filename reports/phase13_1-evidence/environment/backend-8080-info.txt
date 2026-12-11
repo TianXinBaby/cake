@@ -1,0 +1,14 @@
+PID=24668
+startedAt=2026-12-11 22:38:52.330 +08:00
+readyAfterSeconds=5.4
+SERVER_ADDRESS=127.0.0.1
+SERVER_PORT=8080
+SPRING_PROFILES_ACTIVE=dev
+DB_HOST=127.0.0.1
+DB_PORT=3319
+DB_NAME=cake_order_system_phase13_1_test
+JAVA_HOME=D:\study\jdk18
+JAR=D:\study\cake\backend\target\cake-order-platform-0.0.1-SNAPSHOT.jar
+JAR_SHA256=99B0211C25AEA54929AF8F689E6A8AECE04BCED13F83FB4B780FC2E91CEA349A
+stdoutLog=D:\study\cake\reports\phase13_1-evidence\environment\backend-8080.out.log
+stderrLog=D:\study\cake\reports\phase13_1-evidence\environment\backend-8080.err.log

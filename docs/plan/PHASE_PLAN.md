@@ -1,6 +1,52 @@
 # Phase 0 至 Phase 13 开发计划
 
-## 当前执行授权与停止点：Phase 13 补充需求（2026-12-11）
+## 当前执行授权与停止点：Phase 13.1 最终闭环（2026-12-11）
+
+负责人本轮授权补齐 TC-37 的 Knife4j/OpenAPI 在线接口调试，并在最终版本上完成完整回归与文档闭环。授权范围：最小范围修改 `backend/pom.xml`（knife4j/springdoc 依赖）、接口文档配置与 45 个接口的文档注解、安全配置中的文档路径、应用配置中的文档开关及对应测试；不重新开发首页或已有业务功能，不改六表/业务规则/前端业务代码，不执行生产部署、不安装无关依赖、不执行 Git 写操作。代码基线 `main` @ `b2c12304b7a890b06e22268f1cddd738fd73c218`；本轮全程只读 Git。原计划 Phase 0～13 编号与页面归属保留。
+
+**实际执行记录（本轮真实执行，非历史数字）**
+
+| 交付/验证项 | 实际结果 |
+| --- | --- |
+| Knife4j/OpenAPI 依赖与配置 | knife4j-openapi3-jakarta-spring-boot-starter 4.5.0（排除传递 springdoc 2.3.0）+ springdoc-openapi-starter-webmvc-ui 2.9.1（唯一 springdoc）；未升级 Spring Boot 3.5.16 / JDK 18，无 springfox/javax；`Knife4jCompatibilityConfiguration` 兼容 shim 记录为文档专项补偿代码 |
+| 接口文档 | 标题「蛋糕店订单管理系统 API」、版本 V1.1、10 个中文模块 tag、45 个 operation（operationId API-01…API-45）、7 个公开接口无 security、38 个 bearerAuth、27 条错误码、请求/响应/示例；`/doc.html` 200、`/v3/api-docs` 200（45 operation）、`/v3/api-docs/swagger-config` 200；45/45 接口一致性矩阵 PASS |
+| 安全与环境 | dev/mysql-test 仅文档 GET 路径 `permitAll`；其他 profile（含 prod）文档路径 `denyAll`；prod 四个文档开关默认关闭，实测匿名 401、已认证 ADMIN 403、业务 API 200；原 JWT/角色/归属规则不变 |
+| 后端回归 | **633 项，Failures 0 / Errors 0 / Skipped 0，BUILD SUCCESS**（历史 622 项 + 新增 11 项：OpenApiDocumentationTests 9、DocProductionClosureTests 2） |
+| 前端回归/构建 | **37 文件 681 项全部通过**；`npm run build` 成功（Vite 7.3.8，8.34s，保留既有 >500 kB chunk 提示） |
+| TC-01～46 | acceptance 原始 43 PASS / 0 FAIL / 3 BLOCKED（TC-34/36/37 按设计转专项），合并后 **46/46 PASS**；步骤 125 PASS、45/45 API、593 次 HTTP、443 次 SQL、`defects=[]` |
+| TC-37 专项 | **PASS**：11 项要求逐条执行、107/107 检查；Chrome/Edge 真实页面在线登录/JWT 注入/三角色 200/匿名 401/越权 403，各 12 张截图；prod 关闭实测 |
+| 万单性能 | 最终 JAR、隔离 perf 库 + 独立 8082：**130/130 轮 ≤2000 ms**，最大 **162.869 ms**（P50 29.658 / P95 120.314 / P99 153.191 ms）；10,000 订单 / 25,000 明细；测后 perf 库 0 行、8082 已停止 |
+| 浏览器矩阵 | 最终 JAR 上 Chrome/Edge × 3 尺寸 × 18 页面：**2 浏览器 × 3 尺寸 × 18 页面 = 108/108 格 PASS，1744 条断言 0 FAIL，218 张截图**（Chrome/Edge 各 54/54 格、872 条断言、0 SKIP；未捕获异常 0/console.error 0；执行 291.2s；首页两浏览器×3 视口 PASS；UI-03 自动刷新 Chrome 1227 ms / Edge 1229 ms；清理后功能库六表 2/1/4/8/0/0） |
+| 数据收尾/受保护文件 | 开发库 3306 未连接未修改；功能库收尾 2/1/4/8/0/0，JUnit/perf 库 0 行；原始 DOCX、`database/` SQL SHA-256 未变；`backend/pom.xml` 属本轮授权修改；历史报告未改；8080/5173/3319/8082 已停止 |
+| 最终 JAR | `backend/target/cake-order-platform-0.0.1-SNAPSHOT.jar`，41,085,067 B，2026-12-11 22:38:43，SHA-256 `99B0211C25AEA54929AF8F689E6A8AECE04BCED13F83FB4B780FC2E91CEA349A` |
+| 文档闭环 | 新增 `reports/PHASE_13_1_KNIFE4J_REPORT.md`、`reports/PHASE_13_FINAL_CLOSURE_REPORT.md` 并同步 README、PROJECT_STATUS、TODO、TRACEABILITY_MATRIX、PHASE_PLAN；历史报告保留原文 |
+
+**结论：Phase 13 课程项目验收 PASS（待负责人审核；生产部署/证书未执行）**——TC-37 由 BLOCKED 更新为 PASS，TC-01～46 合并 46/46 PASS。上述变化仅以本轮新增证据记录；上一轮 PARTIAL 结论原文保留。已接受政策/限制不变：ACCEPTED-POLICY-01、REQ-Q04、REQ-Q08、DEC-01、库存长期容量边界、offset 分页非原子、3 秒轮询非强实时、>500 kB chunk、无商家账号启停 API（KN-04）；**生产部署未执行，不得表述为“已部署生产”**。详见[Phase 13 最终闭环报告](../../reports/PHASE_13_FINAL_CLOSURE_REPORT.md)。
+
+**停止点：本轮 Phase 13.1 交付后停止，不自动进入 Phase 14，不新增无关业务功能，不执行 Git 写操作；等待负责人审核。** 下方 Phase 13 综合收尾章节为其当轮历史记录（PARTIAL 结论已被本轮闭环报告更新，原文保留），更早章节的“本轮/当前/停止点”均保留历史语境。
+
+## Phase 13 历史执行授权与停止点：Phase 13 完整验收（2026-12-11 综合收尾，其 PARTIAL 结论已由 Phase 13.1 更新，原文保留）
+
+负责人本轮授权综合收尾：顾客端首页开发、既有页面缺陷修复、Phase 10/11/12 真实环境验收、完整 Phase 13（系统联调、测试与最终交付）及文档交付。代码基线 `main` @ `b2c12304b7a890b06e22268f1cddd738fd73c218`；本轮全程只读 Git，未执行 add/commit/push/merge/reset/rebase/checkout。
+
+**实际执行记录（本轮真实执行，非历史数字）**
+
+| 交付/验证项 | 实际结果 |
+| --- | --- |
+| 顾客端首页（新增补充页面，不占原 UI 编号） | `HomeView.vue` + `HomeView.test.js` 新增；`/` 由空白 `FoundationOutlet` 改为首页并保留 9 条 `?notice=` 权限提示；其余 22 条路由与守卫零改动；`application.test.js` 仅最小修正过期断言；`vite.config.js` 仅环境级监听忽略修复。前端全量 37 文件 681 项通过、build 成功；Chrome 三尺寸 138 项检查/16 截图 PASS |
+| 后端全量回归（含真实 MySQL 套件） | `mvnw -B test`（`CAKE_MYSQL_TEST_ENABLED=true`，隔离 JUnit 库）：622 项，Failures 0 / Errors 0 / Skipped 0，BUILD SUCCESS；后端源码本轮无最终修改 |
+| TC-01～46 真实 HTTP | 真实 JAR 8080 + 隔离 MySQL 3319，无 Mock：593 次 HTTP、365 次 SQL；43 PASS / 0 FAIL / 3 BLOCKED；TC-34 由性能专项、TC-36 由浏览器专项补齐合并；TC-37 保留 Knife4j 子项 BLOCKED |
+| 45 个 API | 45/45 有真实成功调用与权限/错误码断言 |
+| 1 万订单性能 | 隔离 perf 库（10,000 订单/25,000 明细/2 商家）：26 场景×5 轮=130/130 轮 ≤2000 ms，最大 147.507 ms；测后六表归零、8082 已停止 |
+| Chrome/Edge 页面矩阵 | 真实 Chrome 158 + Edge 158 × 1366×768/1920×1080/390×844 × 18 页面：108/108 格 PASS（Chrome 877/Edge 873 项检查）、224 张截图、0 未捕获异常/0 console.error；UI-03 自动刷新 Chrome 1216 ms / Edge 1387 ms |
+| 数据库隔离与收尾 | 仅使用 3319 上三个临时库（功能/JUnit/性能）；开发库 3306 未连接未修改；功能库最终清理后六表 **2/1/4/8/0/0**（与种子基线一致），JUnit/性能库 0 行；8080/5173/3319/8082 均已停止，MySQL80（3306）保持原状 |
+| 受保护文件 | 原始 DOCX、`database/**` SQL、`backend/pom.xml`、`frontend/package-lock.json` 的 SHA-256 与本轮开始基线一致；历史 `reports/PHASE_*.md` 未修改 |
+
+**结论：PARTIAL，待负责人决策/裁定。** 阻塞点仅 TC-37 的 Knife4j/OpenAPI 在线调试：`backend/pom.xml` 无 springdoc/knife4j 依赖，`/doc.html`、`/v3/api-docs` 不可用，属原始需求交付缺口；本轮未自行修改受保护 pom，需负责人决定“补装依赖并重跑后端回归”或“接受为已知缺口”。其余 45 项 TC、45/45 API、18 页浏览器矩阵与 1 万订单性能均有本轮真实证据，无 FAIL。已接受政策/边界：ACCEPTED-POLICY-01（不做大陆手机号校验）、REQ-Q04（超时优先）、DEC-01 与长期库存容量不足、offset 分页非原子、3 秒轮询非强实时、>500 kB chunk、无商家账号启停 API；生产部署/证书未执行。详见[Phase 13 最终验收报告](../../reports/PHASE_13_FINAL_ACCEPTANCE_REPORT.md)。
+
+**停止点：本轮交付后停止，等待负责人对 PARTIAL 结论与 Knife4j 缺口作出决定；不自动进入其他阶段，不自动提交、推送或合并；不把本轮结论扩大为“生产可部署”或“全部 PASS”。** 下方 Phase 13 补充及更早章节的“本轮/当前/停止点”保留历史语境，以本节为准。
+
+## Phase 13 补充需求历史执行授权与停止点（2026-12-11）
 
 负责人本轮仅以“Phase 13 补充需求：顾客端我的订单实时更新”单独授权补充分项，**不构成完整 Phase 13 系统总验收授权**；Phase 10 原报告及其 PARTIAL 验收结论、Phase 11/12 历史 PARTIAL 结论均保持原文，不提前修改。原计划 Phase 0～13 编号及页面归属保留。本轮仅修改顾客端 UI-03 实时更新相关的 `frontend/src`、公共轮询调度与测试，并同步状态/追踪/阶段计划与新增 Phase 13 报告；不新增 API、不修改数据库结构、不引入 WebSocket/SSE/Redis/消息队列、不安装依赖、不执行 Git 写操作；真实联调仅使用负责人运行时提供的本机 MySQL 凭据所连接的专用测试库与既有隔离范围，不写开发库。
 
@@ -312,9 +358,13 @@ API-11 的退出入口由所有已登录页面共用，实际页面接入随 Pha
 | 验收通过条件 | 20/45/17覆盖100%，TC-01～46全部通过且可追溯；角色/混店/超卖/重复回补关键问题为零；性能/兼容/启动重建/接口文档通过，无敏感秘密提交；用户最终审核。 |
 | 下一阶段依赖 | 无 Phase 14 自动授权；完成后停止，交付结果与已知限制。发布、commit、push或新需求必须单独由用户明确授权。 |
 
-## 当前停止点
+## 当前停止点（Phase 13.1 最终闭环，2026-12-11）
 
-Phase 13 补充分项（顾客端我的订单实时更新）已完成交付与真实联调，**建议 PASS，等待负责人审核；完整 Phase 13 最终验收未执行，不提前通过**。Phase 10 原报告及 PARTIAL 结论、Phase 11/12 历史 PARTIAL 结论均保持原文。测试库夹具已精确清理并复核六表 0 行，开发库未连接、未修改；JAR/Vite 已停止，本机 MySQL80 服务保持原状；未执行 Git 写操作。详细证据见[Phase 13 报告](../../reports/PHASE_13_REPORT.md)。
+2026-12-11 Phase 13.1 最终闭环已执行完毕：TC-37 Knife4j/OpenAPI 补齐并 **PASS**（107/107），TC-01～46 合并 **46/46 PASS**，后端 633 项、前端 37 文件 681 项与生产构建通过，最终 JAR 上 18 页面浏览器矩阵、万单 130/130 轮 ≤2000 ms（最大 162.869 ms）均有本轮真实证据；**Phase 13 结论由 PARTIAL 更新为 PASS（课程项目验收口径，待负责人审核；生产部署未执行）**。隔离测试数据已收尾（功能库六表恢复种子基线 2/1/4/8/0/0，JUnit/perf 库 0 行，开发库 3306 未连接未修改），8080/5173/3319/8082 已停止；本轮无 Git 写操作。**本轮完成后停止，不进入 Phase 14，不执行 Git 提交/推送/合并；等待负责人审核。** 详见[Phase 13 最终闭环报告](../../reports/PHASE_13_FINAL_CLOSURE_REPORT.md)。
+
+## Phase 13 历史停止点
+
+2026-12-11 Phase 13 完整验收（综合收尾）已执行完毕：TC 合并口径 45 PASS / 0 FAIL / 1 BLOCKED（TC-37 Knife4j 在线调试，需负责人决定补装或接受缺口），首页、45/45 API、Chrome/Edge 108/108 格页面矩阵与 1 万订单性能均有本轮真实证据。**结论 PARTIAL，等待负责人对 Knife4j 缺口与最终交付作出决定；不自动进入其他阶段。** 隔离测试数据已收尾（功能库六表恢复 2/1/4/8/0/0 种子基线，JUnit/性能库 0 行，开发库 3306 未连接未修改），8080/5173/3319/8082 已停止；未执行 Git 写操作。详见[Phase 13 最终验收报告](../../reports/PHASE_13_FINAL_ACCEPTANCE_REPORT.md)。
 
 ## Phase 12 历史停止点
 

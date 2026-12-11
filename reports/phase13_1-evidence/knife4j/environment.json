@@ -1,0 +1,71 @@
+{
+  "runTag": "KJ20261211144537",
+  "node": "v24.20.0",
+  "platform": "win32 x64",
+  "base": "http://127.0.0.1:8080",
+  "docHtmlUrl": "http://127.0.0.1:8080/doc.html",
+  "openapiUrl": "http://127.0.0.1:8080/v3/api-docs",
+  "swaggerConfigUrl": "http://127.0.0.1:8080/v3/api-docs/swagger-config",
+  "evidenceOut": "D:\\study\\cake\\reports\\phase13_1-evidence\\knife4j",
+  "database": "127.0.0.1:3319/cake_order_system_phase13_1_test",
+  "browsers": [
+    {
+      "name": "chrome",
+      "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "exists": true
+    },
+    {
+      "name": "edge",
+      "executable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+      "exists": true
+    }
+  ],
+  "preflight": {
+    "node": "v24.20.0",
+    "base": "http://127.0.0.1:8080",
+    "out": "D:\\study\\cake\\reports\\phase13_1-evidence\\knife4j",
+    "browsers": {
+      "chrome": {
+        "executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "exists": true
+      },
+      "edge": {
+        "executable": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "exists": true
+      }
+    },
+    "passwordsProvided": {
+      "admin": true,
+      "merchant": true
+    },
+    "mysqlClient": {
+      "path": "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysql.exe",
+      "exists": true
+    },
+    "database": "127.0.0.1:3319/cake_order_system_phase13_1_test",
+    "probes": {
+      "apiMerchants": {
+        "status": 200,
+        "transportError": null
+      },
+      "docHtml": {
+        "status": 200,
+        "transportError": null,
+        "bytes": 1903,
+        "knife4jMarkers": true
+      },
+      "apiDocs": {
+        "status": 200,
+        "transportError": null,
+        "pathCount": 37
+      },
+      "swaggerConfig": {
+        "status": 200,
+        "transportError": null
+      }
+    }
+  },
+  "startedAt": "2026-12-11T14:45:37.425Z",
+  "finishedAt": "2026-12-11T14:47:29.993Z",
+  "durationMs": 112568
+}

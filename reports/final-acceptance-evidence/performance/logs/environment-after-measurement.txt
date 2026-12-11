@@ -1,0 +1,20 @@
+﻿capturedAt=2026-12-11 20:47:03.488 +08:00
+os=Microsoft Windows 11 专业工作站版 10.0.26200
+cpu=AMD Ryzen 9 7945HX with Radeon Graphics         cores=16 logical=32 loadPercentage=40
+memoryTotalKB=16450076 memoryFreeKB=5841724
+ports: 8080=True 8082=True 5173=True 3319=True
+process name,pid,cpuSeconds,workingSetMB,startTime
+java,18448,24.0,201.8,2026-12-11 20:36:24
+java,30000,24.0,241.6,2026-12-11 20:45:05
+node,4208,3.8,145.5,2026-12-11 20:42:43
+node,19728,0.2,2.1,2026-12-11 20:13:55
+node,20684,0.1,45.3,2026-12-11 20:42:43
+mysqld,5364,,0.1,n/a
+mysqld,6080,,8.8,n/a
+mysqld,10672,0.0,3.9,2026-12-11 20:35:01
+mysqld,24936,14.3,182.1,2026-12-11 20:35:01
+listening tcp ports (local):
+127.0.0.1:8082 owningPid=30000
+127.0.0.1:8080 owningPid=18448
+127.0.0.1:5173 owningPid=4208
+127.0.0.1:3319 owningPid=24936

@@ -1,0 +1,395 @@
+### FILE: cleanup-perf-data.ps1
+diff --git a/reports/final-acceptance-evidence/performance/scripts/cleanup-perf-data.ps1 b/reports/phase13_1-evidence/performance/scripts/cleanup-perf-data.ps1
+index 657e007..3466bd0 100644
+--- a/reports/final-acceptance-evidence/performance/scripts/cleanup-perf-data.ps1
++++ b/reports/phase13_1-evidence/performance/scripts/cleanup-perf-data.ps1
+@@ -1,16 +1,26 @@
+ #!/usr/bin/env pwsh
+-# Phase 13 NFR-01 perf dataset cleanup (ASCII-only script to stay PS 5.1 safe).
++# Phase 13.1 NFR-01 perf dataset cleanup (ASCII-only script to stay PS 5.1 safe).
+ # Deletes ONLY this batch (P13B1) rows located by fixed ID ranges plus prefixes, then verifies all six tables.
+-# Usage: powershell.exe -NoProfile -ExecutionPolicy Bypass -File cleanup-perf-data.ps1
++# DB connection parameters come from the Lead-provided isolated-instance env file
++# (%TEMP%\cake-phase13_1-acceptance\env.ps1); credentials stay in the process environment only.
++# The throwaway isolated MySQL instance also allows root with an empty password (non-secret; see cleanup.md).
++# Usage: powershell.exe -NoProfile -ExecutionPolicy Bypass -File cleanup-perf-data.ps1 [-EnvFile <path>]
++param(
++    [string]$EnvFile = (Join-Path $env:TEMP 'cake-phase13_1-acceptance\env.ps1')
++)
+ $ErrorActionPreference = 'Stop'
+-$mysql = 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe'
++if (-not (Test-Path $EnvFile)) { throw "isolated DB env file not found: $EnvFile" }
++. $EnvFile
++$dbName = if ($env:DB_PERF_NAME) { $env:DB_PERF_NAME } else { 'cake_order_system_phase13_1_perf' }
++$mysql = if ($env:MYSQL_EXE) { $env:MYSQL_EXE } else { 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' }
++$env:MYSQL_PWD = $env:DB_PASSWORD
+ $perfDir = Split-Path -Parent $PSScriptRoot
+ $logDir = Join-Path $perfDir 'logs'
+ New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+ $cleanupLog = Join-Path $logDir 'cleanup.log'
+-$mysqlArgs = @('-u', 'root', '--skip-password', '-h', '127.0.0.1', '-P', '3319',
+-    '--default-character-set=utf8mb4', '--database=cake_order_system_phase13_perf')
+-$mysqlArgsNoDb = @('-u', 'root', '--skip-password', '-h', '127.0.0.1', '-P', '3319',
++$mysqlArgs = @('-u', $env:DB_USERNAME, '-h', $env:DB_HOST, '-P', $env:DB_PORT,
++    '--default-character-set=utf8mb4', "--database=$dbName")
++$mysqlArgsNoDb = @('-u', $env:DB_USERNAME, '-h', $env:DB_HOST, '-P', $env:DB_PORT,
+     '--default-character-set=utf8mb4')
+ 
+ function Invoke-MySql([string[]]$arguments, [string]$context) {
+@@ -38,7 +48,7 @@ function Get-DbExists([string]$name) {
+     return (($v | Select-Object -First 1) -eq '1')
+ }
+ 
+-$db = 'cake_order_system_phase13_perf'
++$db = $dbName
+ if (-not (Get-DbExists $db)) {
+     Write-Output "target database $db does not exist; nothing to clean"
+     exit 0
+
+### FILE: generate-perf-data.mjs
+diff --git a/reports/final-acceptance-evidence/performance/scripts/generate-perf-data.mjs b/reports/phase13_1-evidence/performance/scripts/generate-perf-data.mjs
+index b195ef3..b8fec8e 100644
+--- a/reports/final-acceptance-evidence/performance/scripts/generate-perf-data.mjs
++++ b/reports/phase13_1-evidence/performance/scripts/generate-perf-data.mjs
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env node
+ /**
+- * Phase 13 NFR-01 性能测试数据生成器（1 万订单 / 隔离 perf 库）
++ * Phase 13.1 NFR-01 性能测试数据生成器（1 万订单 / 隔离 perf 库）
+  *
+- * 用途：为 cake_order_system_phase13_perf（127.0.0.1:3319）生成可复现的批量 INSERT SQL，
++ * 用途：为 cake_order_system_phase13_1_perf（127.0.0.1:3319）生成可复现的批量 INSERT SQL，
+  *       不通过 HTTP，不修改后端/DDL，不连接 3306。
+  *
+  * 数据规模：
+@@ -65,9 +65,10 @@ const PHONE_USER = {
+   customer2: '13950000005',
+   customer3: '13950000006',
+ };
+-// 任务给定的本地临时库 BCrypt 散列（不写入交付物明文密码）
+-const HASH_MERCHANT = '$2a$10$8kvkwanA07RfB9Jj/64af.TrIKwFnvihtqOE5GZ8PJTOzht2feZaO';
+-const HASH_ADMIN = '$2a$10$9WrVcO/43QtDGtQ6Rh6AJuBrPBEOJmchBQdnunRTNleLliGeJ6gmq';
++// Phase 13.1: HASH_ADMIN/HASH_MERCHANT replaced with this round's isolated-DB login hashes (see scripts/ADAPTATION.md).
++// Plaintext passwords are never written to deliverables; measurement passes them only via PERF_*_PASS process env.
++const HASH_MERCHANT = '$2a$10$6EhCtLSraG1lrqTm2CrvE..DW940lWSkEoE05FRzP4OVurri9BNYu';
++const HASH_ADMIN = '$2a$10$.9LmkQn/UProiAHWnoa56O3nz/8Z/LBSfbBRmBylsjs4oM7CL36F2';
+ 
+ const STATUS_COUNTS = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 };
+ const TYPE_COUNTS = { 1: 0, 2: 0 };
+@@ -342,7 +343,7 @@ function itemValues(order) {
+ 
+ function writeStaticSql(orders) {
+   const lines = [];
+-  lines.push(`-- ${BATCH} Phase 13 性能测试固定维表：1 ADMIN + 2 MERCHANT + 3 CUSTOMER，2 商家，8 分类，32 商品`);
++  lines.push(`-- ${BATCH} Phase 13.1 性能测试固定维表：1 ADMIN + 2 MERCHANT + 3 CUSTOMER，2 商家，8 分类，32 商品`);
+   lines.push(`-- 批次前缀 ${BATCH}-；清理脚本按固定 ID 段 + 前缀双重定位`);
+   lines.push('SET NAMES utf8mb4;');
+   lines.push('START TRANSACTION;');
+@@ -431,7 +432,7 @@ function main() {
+     batch: BATCH,
+     generatedAt: GEN_AT.toISOString(),
+     generatedAtShanghai: fmtMy(GEN_AT_MS),
+-    targetDatabase: 'cake_order_system_phase13_perf',
++    targetDatabase: 'cake_order_system_phase13_1_perf',
+     mysqlEndpoint: '127.0.0.1:3319',
+     generator: 'scripts/generate-perf-data.mjs',
+     design: {
+
+### FILE: import-perf-data.ps1
+diff --git a/reports/final-acceptance-evidence/performance/scripts/import-perf-data.ps1 b/reports/phase13_1-evidence/performance/scripts/import-perf-data.ps1
+index 35203e3..2af9be3 100644
+--- a/reports/final-acceptance-evidence/performance/scripts/import-perf-data.ps1
++++ b/reports/phase13_1-evidence/performance/scripts/import-perf-data.ps1
+@@ -1,20 +1,30 @@
+ #!/usr/bin/env pwsh
+-# Phase 13 NFR-01 perf dataset import (ASCII-only script to stay PS 5.1 safe).
++# Phase 13.1 NFR-01 perf dataset import (ASCII-only script to stay PS 5.1 safe).
+ # Bulk INSERT through the mysql CLI only: no HTTP, no 3306 connection.
+-# Precondition: cake_order_system_phase13_perf must be empty (checked before import).
+-# Usage: powershell.exe -NoProfile -ExecutionPolicy Bypass -File import-perf-data.ps1
++# DB connection parameters come from the Lead-provided isolated-instance env file
++# (%TEMP%\cake-phase13_1-acceptance\env.ps1); credentials stay in the process environment only.
++# The throwaway isolated MySQL instance also allows root with an empty password (non-secret; see dataset.md).
++# Precondition: cake_order_system_phase13_1_perf must be empty (checked before import).
++# Usage: powershell.exe -NoProfile -ExecutionPolicy Bypass -File import-perf-data.ps1 [-EnvFile <path>]
++param(
++    [string]$EnvFile = (Join-Path $env:TEMP 'cake-phase13_1-acceptance\env.ps1')
++)
+ $ErrorActionPreference = 'Stop'
+-$mysql = 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe'
++if (-not (Test-Path $EnvFile)) { throw "isolated DB env file not found: $EnvFile" }
++. $EnvFile
++$dbName = if ($env:DB_PERF_NAME) { $env:DB_PERF_NAME } else { 'cake_order_system_phase13_1_perf' }
++$mysql = if ($env:MYSQL_EXE) { $env:MYSQL_EXE } else { 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' }
++$env:MYSQL_PWD = $env:DB_PASSWORD
+ $perfDir = Split-Path -Parent $PSScriptRoot
+ $dataDir = Join-Path $perfDir 'data'
+ $logDir = Join-Path $perfDir 'logs'
+ New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+ $importLog = Join-Path $logDir 'import.log'
+ $manifestPath = Join-Path $dataDir 'manifest.json'
+-$mysqlArgs = @('-u', 'root', '--skip-password', '-h', '127.0.0.1', '-P', '3319',
+-    '--default-character-set=utf8mb4', '--database=cake_order_system_phase13_perf')
++$mysqlArgs = @('-u', $env:DB_USERNAME, '-h', $env:DB_HOST, '-P', $env:DB_PORT,
++    '--default-character-set=utf8mb4', "--database=$dbName")
+ 
+-# mysql 8.0.19 prints a fixed warning for --skip-password on stderr; rely on exit codes for failures.
++# stderr is captured per mysql call; failures are detected through exit codes.
+ function Invoke-MySql([string[]]$arguments, [string]$context) {
+     $stderrFile = [System.IO.Path]::GetTempFileName()
+     $previous = $ErrorActionPreference
+@@ -43,7 +53,7 @@ function Invoke-SqlScalar([string]$sql) {
+ $manifest = Get-Content $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+ Write-Output "== pre-import empty check =="
+ $emptyCheck = Invoke-SqlScalar "SELECT CONCAT((SELECT COUNT(*) FROM sys_user),',',(SELECT COUNT(*) FROM cake_merchant),',',(SELECT COUNT(*) FROM cake_category),',',(SELECT COUNT(*) FROM cake_product),',',(SELECT COUNT(*) FROM cake_order),',',(SELECT COUNT(*) FROM cake_order_item));"
+-if ($emptyCheck -ne '0,0,0,0,0,0') { throw "target database is not empty ($emptyCheck); refusing to import. Only allowed on an empty cake_order_system_phase13_perf." }
++if ($emptyCheck -ne '0,0,0,0,0,0') { throw "target database is not empty ($emptyCheck); refusing to import. Only allowed on an empty $dbName." }
+ Write-Output "empty=OK ($emptyCheck)"
+ 
+ $sw = [System.Diagnostics.Stopwatch]::StartNew()
+
+### FILE: measure-api.mjs
+diff --git a/reports/final-acceptance-evidence/performance/scripts/measure-api.mjs b/reports/phase13_1-evidence/performance/scripts/measure-api.mjs
+index 6ce6c8d..bf8350b 100644
+--- a/reports/final-acceptance-evidence/performance/scripts/measure-api.mjs
++++ b/reports/phase13_1-evidence/performance/scripts/measure-api.mjs
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env node
+ /**
+- * Phase 13 NFR-01 HTTP measurement runner (client-side wall clock, sequential single client).
++ * Phase 13.1 NFR-01 HTTP measurement runner (client-side wall clock, sequential single client).
+  *
+  * - Fixed scenarios defined in SCENARIO factory below; raw per-round timing is kept, never only averages.
+  * - Every measured response is validated (HTTP status, api code, totals/series/items/order fields) so a
+@@ -10,7 +10,7 @@
+  * - Threshold: max(totalMs) <= 2000 ms per scenario for the original requirement NFR-01/TC-34.
+  *
+  * Inputs : data/expectations.json (fixed expected values exported from the same DB), data/verification.json
+- * Outputs: raw-results.json, raw-results.md (in reports/final-acceptance-evidence/performance/)
++ * Outputs: raw-results.json, raw-results.md (in reports/phase13_1-evidence/performance/)
+  * Secrets: account passwords come from environment variables only, never written to output.
+  *
+  * Usage: node measure-api.mjs  (env: PERF_ADMIN_PASS, PERF_MERCHANT_PASS, PERF_CUSTOMER_PASS,
+@@ -436,7 +436,7 @@ async function main() {
+ 
+   const result = {
+     meta: {
+-      task: 'task-5 / Phase 13 NFR-01 万单性能测试',
++      task: 'task-5 / Phase 13.1 NFR-01 万单性能测试',
+       generatedAt: isoShanghai(),
+       baseUrl: BASE_URL,
+       rounds: ROUNDS,
+@@ -494,7 +494,7 @@ async function main() {
+ 
+   const md = [];
+   md.push('<!-- 本文件由 scripts/measure-api.mjs 从 raw-results.json 生成，勿手工编辑原始计时 -->');
+-  md.push('# Phase 13 NFR-01 万单性能测试原始结果');
++  md.push('# Phase 13.1 NFR-01 万单性能测试原始结果');
+   md.push('');
+   md.push(`- 生成时间：${result.meta.generatedAt}`);
+   md.push(`- 目标后端：${BASE_URL}（JAR 独立实例，dev profile，JDK 18.0.2.1）`);
+
+### FILE: query-plans.sql
+diff --git a/reports/final-acceptance-evidence/performance/scripts/query-plans.sql b/reports/phase13_1-evidence/performance/scripts/query-plans.sql
+index f156375..06be308 100644
+--- a/reports/final-acceptance-evidence/performance/scripts/query-plans.sql
++++ b/reports/phase13_1-evidence/performance/scripts/query-plans.sql
+@@ -1,5 +1,5 @@
+--- Phase 13 NFR-01 read-only query plan evidence (EXPLAIN only; no index/DDL change).
+--- Target: isolated MySQL 8.0.19 @127.0.0.1:3319 / cake_order_system_phase13_perf with 10000 orders / 25000 items.
++-- Phase 13.1 NFR-01 read-only query plan evidence (EXPLAIN only; no index/DDL change).
++-- Target: isolated MySQL 8.0.19 @127.0.0.1:3319 / cake_order_system_phase13_1_perf with 10000 orders / 25000 items.
+ -- Each EXPLAIN mirrors the SQL shape used by the measured API (mapper annotations in README/OrderMapper).
+ 
+ SELECT '--- [1] API-42 admin orders page 1 (default): order page + count ---' AS section;
+
+### FILE: run-measurement.ps1
+diff --git a/reports/final-acceptance-evidence/performance/scripts/run-measurement.ps1 b/reports/phase13_1-evidence/performance/scripts/run-measurement.ps1
+index 320248a..c7c499f 100644
+--- a/reports/final-acceptance-evidence/performance/scripts/run-measurement.ps1
++++ b/reports/phase13_1-evidence/performance/scripts/run-measurement.ps1
+@@ -1,18 +1,27 @@
+ #!/usr/bin/env pwsh
+-# Phase 13 NFR-01 measurement orchestration (ASCII-only script).
++# Phase 13.1 NFR-01 measurement orchestration (ASCII-only script).
+ # - Snapshots the isolated DB row counts/status before and after the HTTP run to prove no data mutation.
+ # - Captures same-machine load/process evidence before and after the run.
+ # - Runs scripts/measure-api.mjs (requires PERF_*_PASS environment variables; passwords never stored here).
++# DB connection parameters come from the Lead-provided isolated-instance env file
++# (%TEMP%\cake-phase13_1-acceptance\env.ps1); credentials stay in the process environment only.
+ # Usage:
+ #   $env:PERF_ADMIN_PASS=...; $env:PERF_MERCHANT_PASS=...; $env:PERF_CUSTOMER_PASS=...
+-#   powershell.exe -NoProfile -ExecutionPolicy Bypass -File run-measurement.ps1
++#   powershell.exe -NoProfile -ExecutionPolicy Bypass -File run-measurement.ps1 [-EnvFile <path>]
++param(
++    [string]$EnvFile = (Join-Path $env:TEMP 'cake-phase13_1-acceptance\env.ps1')
++)
+ $ErrorActionPreference = 'Stop'
+-$mysql = 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe'
++if (-not (Test-Path $EnvFile)) { throw "isolated DB env file not found: $EnvFile" }
++. $EnvFile
++$dbName = if ($env:DB_PERF_NAME) { $env:DB_PERF_NAME } else { 'cake_order_system_phase13_1_perf' }
++$mysql = if ($env:MYSQL_EXE) { $env:MYSQL_EXE } else { 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' }
++$env:MYSQL_PWD = $env:DB_PASSWORD
+ $perfDir = Split-Path -Parent $PSScriptRoot
+ $logsDir = Join-Path $perfDir 'logs'
+ New-Item -ItemType Directory -Force -Path $logsDir | Out-Null
+-$mysqlArgs = @('-u', 'root', '--skip-password', '-h', '127.0.0.1', '-P', '3319',
+-    '--default-character-set=utf8mb4', '--database=cake_order_system_phase13_perf')
++$mysqlArgs = @('-u', $env:DB_USERNAME, '-h', $env:DB_HOST, '-P', $env:DB_PORT,
++    '--default-character-set=utf8mb4', "--database=$dbName")
+ 
+ foreach ($name in @('PERF_ADMIN_PASS', 'PERF_MERCHANT_PASS', 'PERF_CUSTOMER_PASS')) {
+     if (-not (Test-Path Env:$name) -or [string]::IsNullOrEmpty([Environment]::GetEnvironmentVariable($name))) {
+
+### FILE: start-backend-8082.ps1
+diff --git a/reports/final-acceptance-evidence/performance/scripts/start-backend-8082.ps1 b/reports/phase13_1-evidence/performance/scripts/start-backend-8082.ps1
+index 4c980ff..ed7a118 100644
+--- a/reports/final-acceptance-evidence/performance/scripts/start-backend-8082.ps1
++++ b/reports/phase13_1-evidence/performance/scripts/start-backend-8082.ps1
+@@ -1,12 +1,15 @@
+ #!/usr/bin/env pwsh
+-# Phase 13 NFR-01 dedicated second backend instance on 127.0.0.1:8082 (ASCII-only script).
+-# - Uses the Lead-provided isolated MySQL env file (127.0.0.1:3319) and overrides DB_NAME to the perf database.
++# Phase 13.1 NFR-01 dedicated second backend instance on 127.0.0.1:8082 (ASCII-only script).
++# - Uses the Lead-provided isolated MySQL env file (%TEMP%\cake-phase13_1-acceptance\env.ps1) and points
++#   DB_NAME/DB_TEST_NAME at the Phase 13.1 perf database (DB_PERF_NAME, fallback cake_order_system_phase13_1_perf).
+ # - Timeout scan is disabled via documented Spring property overrides so background order cancellation
+ #   cannot mutate the synthetic pending-payment rows during measurement (recorded in environment.md).
++# - Records JAR size/SHA-256/last-write-time in logs/8082-start-info.txt so evidence proves which final JAR
++#   was measured (the JAR is rebuilt by the Lead before this run; this script takes no git action).
+ # - Generates a random 32-byte Base64 JWT secret in memory only; never written to disk or evidence.
+ # Usage: powershell.exe -NoProfile -ExecutionPolicy Bypass -File start-backend-8082.ps1 [-EnvFile <path>]
+ param(
+-    [string]$EnvFile = (Join-Path $env:TEMP 'cake-phase13-acceptance\db.env.ps1')
++    [string]$EnvFile = (Join-Path $env:TEMP 'cake-phase13_1-acceptance\env.ps1')
+ )
+ $ErrorActionPreference = 'Stop'
+ $perfDir = Split-Path -Parent $PSScriptRoot
+@@ -22,13 +25,17 @@ $envMeta = Join-Path $logsDir '8082-start-info.txt'
+ if (-not (Test-Path $EnvFile)) { throw "isolated DB env file not found: $EnvFile" }
+ if (-not (Test-Path $java)) { throw "JDK 18 not found: $java" }
+ if (-not (Test-Path $jar)) { throw "backend jar not found: $jar" }
++$jarItem = Get-Item -LiteralPath $jar
++$jarSha256 = (Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash
++$jarLastWrite = $jarItem.LastWriteTime.ToString('yyyy-MM-dd HH:mm:ss.fff zzz')
+ $inUse = (Test-NetConnection -ComputerName 127.0.0.1 -Port 8082 -WarningAction SilentlyContinue).TcpTestSucceeded
+ if ($inUse) { throw '127.0.0.1:8082 is already in use; refusing to start a second instance.' }
+ 
+ # Load isolated MySQL credentials (local temp instances only) and point this process at the dedicated perf DB.
+ . $EnvFile
+-$env:DB_NAME = 'cake_order_system_phase13_perf'
+-$env:DB_TEST_NAME = 'cake_order_system_phase13_perf'
++$dbName = if ($env:DB_PERF_NAME) { $env:DB_PERF_NAME } else { 'cake_order_system_phase13_1_perf' }
++$env:DB_NAME = $dbName
++$env:DB_TEST_NAME = $dbName
+ $env:SERVER_PORT = '8082'
+ $env:SERVER_ADDRESS = '127.0.0.1'
+ $env:SPRING_PROFILES_ACTIVE = 'dev'
+@@ -57,9 +64,13 @@ $meta = @(
+     "DB_HOST=$($env:DB_HOST)",
+     "DB_PORT=$($env:DB_PORT)",
+     "DB_NAME=$($env:DB_NAME)",
++    "ENV_FILE=$EnvFile",
+     "JAVA_HOME=$($env:JAVA_HOME)",
+     "JAVA_EXE=$java",
+     "JAR=$jar",
++    "JAR_BYTES=$($jarItem.Length)",
++    "JAR_SHA256=$jarSha256",
++    "JAR_LAST_WRITE_TIME=$jarLastWrite",
+     "TIMEOUT_SCAN_OVERRIDE=cake.order.timeout-initial-delay-ms=3600000,cake.order.timeout-scan-ms=3600000",
+     "stdoutLog=$outLog",
+     "stderrLog=$errLog"
+
+### FILE: stop-backend-8082.ps1
+diff --git a/reports/final-acceptance-evidence/performance/scripts/stop-backend-8082.ps1 b/reports/phase13_1-evidence/performance/scripts/stop-backend-8082.ps1
+index c647531..141beed 100644
+--- a/reports/final-acceptance-evidence/performance/scripts/stop-backend-8082.ps1
++++ b/reports/phase13_1-evidence/performance/scripts/stop-backend-8082.ps1
+@@ -1,16 +1,33 @@
+ #!/usr/bin/env pwsh
+-# Phase 13 NFR-01 stop the dedicated 8082 backend started by this task. ASCII-only script.
++# Phase 13.1 NFR-01 stop the dedicated 8082 backend started by this task. ASCII-only script.
++# Safety: only stops the PID recorded in logs/8082.pid after verifying that the PID is a java process whose
++# command line points at the expected backend JAR and that 127.0.0.1:8082 is owned by that same PID.
++# Anything else is refused and reported (never stops an unrelated process).
+ # Usage: powershell.exe -NoProfile -ExecutionPolicy Bypass -File stop-backend-8082.ps1
+ $ErrorActionPreference = 'Stop'
+ $perfDir = Split-Path -Parent $PSScriptRoot
+ $logsDir = Join-Path $perfDir 'logs'
+ $pidFile = Join-Path $logsDir '8082.pid'
++$expectedJar = 'cake-order-platform-0.0.1-SNAPSHOT.jar'
+ if (-not (Test-Path $pidFile)) { Write-Output 'no 8082.pid found; nothing to stop'; exit 0 }
+ $backendPid = [int]((Get-Content $pidFile -Raw).Trim())
+ $process = Get-Process -Id $backendPid -ErrorAction SilentlyContinue
+ if ($null -eq $process) {
+     Write-Output ("pid {0} is not running" -f $backendPid)
+ } else {
++    $cim = Get-CimInstance Win32_Process -Filter ("ProcessId={0}" -f $backendPid) -ErrorAction SilentlyContinue
++    $commandLine = if ($null -ne $cim) { [string]$cim.CommandLine } else { '' }
++    $jarMatch = $commandLine -like ("*{0}*" -f $expectedJar)
++    Write-Output ("pid {0} process={1}" -f $backendPid, $process.ProcessName)
++    Write-Output ("pid {0} commandLineMatchesBackendJar={1}" -f $backendPid, $jarMatch)
++    if (-not ($process.ProcessName -eq 'java' -and $jarMatch)) {
++        throw ("pid {0} is not the expected java backend process; refusing to stop it. commandLine=[{1}]" -f $backendPid, $commandLine)
++    }
++    $owners = @(Get-NetTCPConnection -LocalPort 8082 -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique)
++    Write-Output ("port 8082 owners before stop: {0}" -f ($owners -join ','))
++    if ($owners.Count -gt 0 -and -not ($owners -contains $backendPid)) {
++        throw ("127.0.0.1:8082 is owned by pid(s) {0}, not {1}; refusing to stop." -f ($owners -join ','), $backendPid)
++    }
+     Stop-Process -Id $backendPid -Force
+     Start-Sleep -Milliseconds 1000
+     $still = Get-Process -Id $backendPid -ErrorAction SilentlyContinue
+
+### FILE: verify-dataset.ps1
+diff --git a/reports/final-acceptance-evidence/performance/scripts/verify-dataset.ps1 b/reports/phase13_1-evidence/performance/scripts/verify-dataset.ps1
+index d6e884b..7db0fd3 100644
+--- a/reports/final-acceptance-evidence/performance/scripts/verify-dataset.ps1
++++ b/reports/phase13_1-evidence/performance/scripts/verify-dataset.ps1
+@@ -1,19 +1,27 @@
+ #!/usr/bin/env pwsh
+-# Phase 13 NFR-01 dataset verification + API measurement expectations export (ASCII-only script).
+-# Reads the isolated MySQL 127.0.0.1:3319 / cake_order_system_phase13_perf and writes:
++# Phase 13.1 NFR-01 dataset verification + API measurement expectations export (ASCII-only script).
++# Reads the isolated MySQL (DB_HOST/DB_PORT from the Lead env file) / cake_order_system_phase13_1_perf and writes:
+ #   data/verification.json   - row counts, distributions, integrity and boundary checks
+ #   data/expectations.json   - fixed expected values for the HTTP measurement scenarios
+-# Usage: powershell.exe -NoProfile -ExecutionPolicy Bypass -File verify-dataset.ps1
++# Usage: powershell.exe -NoProfile -ExecutionPolicy Bypass -File verify-dataset.ps1 [-EnvFile <path>]
++param(
++    [string]$EnvFile = (Join-Path $env:TEMP 'cake-phase13_1-acceptance\env.ps1')
++)
+ $ErrorActionPreference = 'Stop'
+-$mysql = 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe'
++if (-not (Test-Path $EnvFile)) { throw "isolated DB env file not found: $EnvFile" }
++. $EnvFile
++$dbName = if ($env:DB_PERF_NAME) { $env:DB_PERF_NAME } else { 'cake_order_system_phase13_1_perf' }
++$mysql = if ($env:MYSQL_EXE) { $env:MYSQL_EXE } else { 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' }
++$env:MYSQL_PWD = $env:DB_PASSWORD
+ $perfDir = Split-Path -Parent $PSScriptRoot
+ $dataDir = Join-Path $perfDir 'data'
+ $logDir = Join-Path $perfDir 'logs'
+ New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+ $verifyLog = Join-Path $logDir 'verify.log'
+-$mysqlArgs = @('-u', 'root', '--skip-password', '-h', '127.0.0.1', '-P', '3319',
+-    '--default-character-set=utf8mb4', '--database=cake_order_system_phase13_perf')
++$mysqlArgs = @('-u', $env:DB_USERNAME, '-h', $env:DB_HOST, '-P', $env:DB_PORT,
++    '--default-character-set=utf8mb4', "--database=$dbName")
+ 
++# stderr is captured per mysql call; failures are detected through exit codes.
+ function Invoke-MySqlRows([string]$sql) {
+     $stderrFile = [System.IO.Path]::GetTempFileName()
+     $previous = $ErrorActionPreference
+@@ -111,8 +119,8 @@ $api['16_public_merchants_total'] = [int](Get-Scalar 'SELECT COUNT(*) FROM cake_
+ $verification = [ordered]@{
+     verifiedAt = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss.fff zzz')
+     verifiedAtUtc = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+-    database = 'cake_order_system_phase13_perf'
+-    mysqlEndpoint = '127.0.0.1:3319'
++    database = $dbName
++    mysqlEndpoint = "$($env:DB_HOST):$($env:DB_PORT)"
+     sixTableCounts = $counts
+     expectedTableCounts = $manifest.expectedTableCounts
+     countsMatchManifest = (($counts['sys_user'] -eq [int]$manifest.expectedTableCounts.sys_user) -and ($counts['cake_merchant'] -eq [int]$manifest.expectedTableCounts.cake_merchant) -and ($counts['cake_category'] -eq [int]$manifest.expectedTableCounts.cake_category) -and ($counts['cake_product'] -eq [int]$manifest.expectedTableCounts.cake_product) -and ($counts['cake_order'] -eq [int]$manifest.expectedTableCounts.cake_order) -and ($counts['cake_order_item'] -eq [int]$manifest.expectedTableCounts.cake_order_item))
+
