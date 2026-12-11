@@ -92,6 +92,8 @@ export function createAppRouter(history = createWebHistory(import.meta.env.BASE_
         children: [
           { path: 'merchants', component: MerchantsView },
           { path: 'users', component: UsersView },
+          { path: 'orders', component: () => import('../views/admin/AdminOrdersView.vue') },
+          { path: 'dashboard', component: () => import('../views/admin/AdminDashboardView.vue') },
         ],
       },
       {

@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-11T19:08:14+08:00",
+  "command": "npm.cmd test (cwd=frontend)",
+  "files": 34,
+  "tests": 624,
+  "passed": 624,
+  "failed": 0,
+  "skipped": 0,
+  "note": "入场基线，于本轮任何修改前运行。该次 Shell 管道包装返回码不作为测试失败依据；测试汇总行为 34 passed / 624 passed。",
+  "after": "本轮净增 2 个文件、38 项测试，最终 36 文件 / 662 项通过，见 final-tests.json。"
+}

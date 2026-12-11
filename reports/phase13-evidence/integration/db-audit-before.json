@@ -1,0 +1,13 @@
+﻿{
+    "at":  "2026-12-11T19:15:21.7323108+08:00",
+    "database":  "cake_order_system_phase2_test",
+    "counts":  {
+                   "sys_user":  3,
+                   "cake_merchant":  1,
+                   "cake_category":  1,
+                   "cake_product":  2,
+                   "cake_order":  3,
+                   "cake_order_item":  3
+               },
+    "note":  "fixtures only: 3 accounts, 1 merchant, 1 category, 2 products, 3 expired unpaid orders; dev database untouched"
+}

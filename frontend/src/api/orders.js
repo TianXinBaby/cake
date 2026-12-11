@@ -16,14 +16,15 @@ export function createOrder(input) {
   })
 }
 
-export function listMyOrders(params = {}) {
+export function listMyOrders(params = {}, { signal, silentError = false } = {}) {
   return http.get('/orders', {
+    signal, silentError,
     params: query(params, ['page', 'size', 'orderNo', 'status', 'orderType', 'startTime', 'endTime']),
   })
 }
 
-export function getMyOrder(id) {
-  return http.get(`/orders/${encodeURIComponent(id)}`)
+export function getMyOrder(id, { signal, silentError = false } = {}) {
+  return http.get(`/orders/${encodeURIComponent(id)}`, { signal, silentError })
 }
 
 export function payMyOrder(id, result = 'success') {

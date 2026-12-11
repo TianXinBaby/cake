@@ -8,3 +8,16 @@ export function getMerchantSales({ granularity, startDate, endDate } = {}) {
 export function getMerchantHotProducts({ startDate, endDate } = {}) {
   return http.get('/merchant/stats/hot-products', { params: { startDate, endDate } })
 }
+
+// API-44/45：缺省 merchantId 查询全平台；仅传递已有统计契约字段。
+function merchantScope(merchantId) {
+  return merchantId === undefined || merchantId === null || merchantId === '' ? {} : { merchantId }
+}
+
+export function getAdminSales({ granularity, startDate, endDate, merchantId } = {}) {
+  return http.get('/admin/stats/sales', { params: { granularity, startDate, endDate, ...merchantScope(merchantId) } })
+}
+
+export function getAdminHotProducts({ startDate, endDate, merchantId } = {}) {
+  return http.get('/admin/stats/hot-products', { params: { startDate, endDate, ...merchantScope(merchantId) } })
+}

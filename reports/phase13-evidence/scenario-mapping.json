@@ -1,0 +1,158 @@
+{
+  "scope": "Phase 13 supplement: customer My Orders live refresh",
+  "note": "测试要求 1～18 在本轮均有前端自动化覆盖；其中 1/2/5/7/8/9/11/12/13/14/15 以浏览器真实联调验证，3/4/5/6/7/16/17/18 另有真实 HTTP/浏览器证据。",
+  "scenarios": [
+    {
+      "id": 1,
+      "requirement": "首次加载历史订单基线",
+      "tests": [
+        "orderRefresh: 首次建立基线不提醒已有订单；同一状态变化只提醒一次",
+        "ordersRefresh: 1. 首次进入以历史订单为基线"
+      ],
+      "realEvidence": "browser R1"
+    },
+    {
+      "id": 2,
+      "requirement": "每 3 秒自动刷新",
+      "tests": [
+        "ordersRefresh: 2. 每 3 秒自动刷新一次，未到周期不额外请求",
+        "merchant/orderMonitor.test.js: 3000ms 周期/单在途"
+      ],
+      "realEvidence": "browser R8/R9 network"
+    },
+    {
+      "id": 3,
+      "requirement": "商家接单后顾客状态更新",
+      "tests": [
+        "ordersRefresh: 3. 商家接单后顾客自动看到待制作"
+      ],
+      "realEvidence": "HTTP 7→1 accept；browser R2b/R3"
+    },
+    {
+      "id": 4,
+      "requirement": "制作状态更新",
+      "tests": [
+        "ordersRefresh: 4. 制作状态更新"
+      ],
+      "realEvidence": "HTTP 1→5；browser R4"
+    },
+    {
+      "id": 5,
+      "requirement": "配送及自提状态更新",
+      "tests": [
+        "ordersRefresh: 5. 配送与自提状态分别自动更新",
+        "ordersRefresh: 14. 详情时间线"
+      ],
+      "realEvidence": "HTTP 配送 2 / 自提 6；browser R4"
+    },
+    {
+      "id": 6,
+      "requirement": "订单完成状态更新",
+      "tests": [
+        "ordersRefresh: 6. 订单完成状态自动更新"
+      ],
+      "realEvidence": "HTTP 2/6→3；browser R4"
+    },
+    {
+      "id": 7,
+      "requirement": "订单取消和拒绝状态更新",
+      "tests": [
+        "ordersRefresh: 7. 订单取消/拒绝状态自动更新"
+      ],
+      "realEvidence": "HTTP 顾客取消 4；browser R11 40908 取消"
+    },
+    {
+      "id": 8,
+      "requirement": "同一状态变化只提醒一次",
+      "tests": [
+        "orderRefresh: 基线与去重",
+        "ordersRefresh: 8.",
+        "ordersRefresh: 21. ?created= 回归"
+      ],
+      "realEvidence": "browser R5 去重"
+    },
+    {
+      "id": 9,
+      "requirement": "页面隐藏暂停",
+      "tests": [
+        "ordersRefresh: 9.",
+        "merchant/orderMonitor.test.js: 页面隐藏"
+      ],
+      "realEvidence": "browser R7 hidden 4s"
+    },
+    {
+      "id": 10,
+      "requirement": "页面恢复立即刷新",
+      "tests": [
+        "ordersRefresh: 10.",
+        "merchant/orderMonitor.test.js: 恢复可见"
+      ],
+      "realEvidence": "browser R7 visible 5ms"
+    },
+    {
+      "id": 11,
+      "requirement": "请求竞争保护",
+      "tests": [
+        "ordersRefresh: 11.",
+        "merchant/orderMonitor.test.js: 单在途/取消/旧结果"
+      ],
+      "realEvidence": "browser R10 network audit"
+    },
+    {
+      "id": 12,
+      "requirement": "网络失败恢复",
+      "tests": [
+        "ordersRefresh: 12."
+      ],
+      "realEvidence": "browser R8 offline/online"
+    },
+    {
+      "id": 13,
+      "requirement": "分页筛选保留",
+      "tests": [
+        "ordersRefresh: 13."
+      ],
+      "realEvidence": "browser R6"
+    },
+    {
+      "id": 14,
+      "requirement": "订单详情保持打开",
+      "tests": [
+        "ordersRefresh: 14."
+      ],
+      "realEvidence": "browser R4 detail/timeline"
+    },
+    {
+      "id": 15,
+      "requirement": "退出登录清理定时器",
+      "tests": [
+        "ordersRefresh: 15."
+      ],
+      "realEvidence": "browser R13"
+    },
+    {
+      "id": 16,
+      "requirement": "40908 超时处理",
+      "tests": [
+        "ordersRefresh: 16."
+      ],
+      "realEvidence": "HTTP 40908 三连；browser R11"
+    },
+    {
+      "id": 17,
+      "requirement": "allowedActions 正确显示",
+      "tests": [
+        "ordersRefresh: 17."
+      ],
+      "realEvidence": "HTTP allowedActions 边界；browser R10"
+    },
+    {
+      "id": 18,
+      "requirement": "非本人订单访问拒绝",
+      "tests": [
+        "ordersRefresh: 18. 请求边界/安全错误"
+      ],
+      "realEvidence": "HTTP 40402/40302/40102；browser R12"
+    }
+  ]
+}

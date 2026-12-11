@@ -1,0 +1,816 @@
+{
+  "generatedAt": "2026-12-11T11:36:44.058Z",
+  "note": "本轮为 Phase 13 补充需求（顾客端我的订单实时更新）。受保护路径为原始 DOCX、既有后端源码、数据库脚本、依赖文件、公共文档与 Phase 0～12 历史报告；本轮未写入这些路径。历史报告 PHASE_10_REPORT.md 保持原文，未提前修改 PARTIAL 结论。",
+  "baseline": {
+    "branch": "lihaideyonghu-dev",
+    "head": "f3e679bb3781be3d7b916da8d79eacc44c74956c",
+    "entryWorktree": "入场时工作区已有 Phase 12 未提交改动（未被本轮覆盖或清理）",
+    "entryTests": {
+      "files": 34,
+      "tests": 624,
+      "command": "npm.cmd test",
+      "at": "2026-12-11T19:08:14+08:00"
+    }
+  },
+  "protectedPathCount": 186,
+  "protected": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "94D2210D7F0BF07C15B43F7BF6B6B4C106847E56D9802CEAC15942BADCD390FC"
+    },
+    {
+      "path": "README.md",
+      "sha256": "387655514DDF617D5DD70A0D86DC798702E8084659EC6447A30F2516311D89DD"
+    },
+    {
+      "path": "Web应用开发项目分析设计报告.docx",
+      "sha256": "FE08DC644A7E453ED6D433B7DC508EFDB61BAAA99D2E27D8CED94A3BF63D25AD"
+    },
+    {
+      "path": "backend/mvnw",
+      "sha256": "B1EF6CE14DF54E6F8552734080184B18F78B0A0C61ED80C08D7D78B254E44941"
+    },
+    {
+      "path": "backend/mvnw.cmd",
+      "sha256": "46EEDB8419BD14FE70D5BB2916D7B6F51806E51B39D5B76A42610384CA929C1C"
+    },
+    {
+      "path": "backend/pom.xml",
+      "sha256": "371E047F0B7856996C05A5F871CA60ECDC26F77B60D5FC637E92419EE1C6AF93"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/CakeOrderPlatformApplication.java",
+      "sha256": "F17E605D477E183E4A5E45BA1B0CB5FAD5133C353EE52EBF403494295CF1ED60"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/common/ApiResponse.java",
+      "sha256": "D52C5BEB1541D30C49D304209DD8E171DB1B0E20676B70308523DF3A4500F096"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/config/AuthenticationConfiguration.java",
+      "sha256": "B17467AE2A7F0EE3D45040BC35D1C11ACFAE518F679B5A34D97B0DC51B66C43C"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/config/DatabaseConnectionConfiguration.java",
+      "sha256": "2303F3125DB0CFBC9C7DF48116B95C464C7B5E1F3FD7A3A58C5B375EE94045B6"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/config/JacksonConfiguration.java",
+      "sha256": "32CA8C3244CB54A1E40C3D3001211374B5EB123E46B0FEF6419C9AE987812481"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/config/RequestTraceFilter.java",
+      "sha256": "5DB2D15735A8612D81E6D01A3887213DBB8F097B339443BCD3CC4ECE7E8EA9E6"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/config/SqlEventLog.java",
+      "sha256": "79470C706C05397067CE64185DCE07A9E3352E6E6A1B2F6579697F9C2DC00485"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/admin/AdminController.java",
+      "sha256": "C3DCA58C6D78A81BDFC83AB8281E8AB13581CC7B72619001AC55AA6C7F8BE359"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/auth/AuthController.java",
+      "sha256": "17F98F066E4B9689712582B981217225E89F95223B32B65C2B4A53828956967B"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/auth/AuthExceptionHandler.java",
+      "sha256": "7E64C06AF55A7A2DF8E7360D846EDD4FA3F7AC070845D538B30620B3A587DFED"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/catalog/MerchantCatalogController.java",
+      "sha256": "E6781859426E8FA2A92508E326902392614B896F7E5A51E3ABE5DCC81DF0345C"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/catalog/PublicCatalogController.java",
+      "sha256": "7972770CCBEF5A9C47A88BD43401CF1AE6C58DD38ABF98D722EF65DCEF612114"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/merchant/PublicMerchantController.java",
+      "sha256": "C30B827A8E248B61022CF6F5FE4BB1FC6C581119D054B57DE165BBE4DE213394"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/order/AdminOrderController.java",
+      "sha256": "B5F831447C728E1FAB2AD480A6A62ACB4C9DE06EFF1F10501559DA9C4413BB0A"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/order/CustomerOrderController.java",
+      "sha256": "26A45D8356779CA53925FBA754CC0699E62E5740CA3F1FD1AA9B757826FABB13"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/order/MerchantOrderController.java",
+      "sha256": "578B3C91EC108E56375193703EC04D8E204DC483C7F66EA6E1D8371B3DB5626F"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/stats/AdminStatisticsController.java",
+      "sha256": "4D17FE44071286D57F32C0033C1CF82FF1125C0ED87B989BB0B17700A175462A"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/stats/MerchantStatisticsController.java",
+      "sha256": "D7627331F64AFD4120308B10644C279842FE67C0BC85A541E94AF4A31C1D8DF4"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/controller/user/UserController.java",
+      "sha256": "C39FF591708BF925A1057179C0551355E1451BEF48182EB382C05DF37387DF37"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/dto/AdminOrderRequests.java",
+      "sha256": "A1755A886A09CBA9FDB00227B186260DA69A5609D408C293E041287A247C5A8B"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/dto/AdminRequests.java",
+      "sha256": "12057098EF80FF6A529E0CDCD74FE55511EBA3B262E399998D66243C1AB2B5E5"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/dto/AuthRequests.java",
+      "sha256": "57FB620EC75A8A68172818633A4DB9ED1D75F9FEE0922CE8C72BC1753634BD59"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/dto/CatalogRequests.java",
+      "sha256": "B63F2299536038BB8D3F2ADABCF0AF2CF4BE68A9D7B24CC611C79D17CF3EE587"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/dto/MerchantOrderRequests.java",
+      "sha256": "18AD0857E97AA4688184A35B2A9C2C2C2EEC0D7005B8DD24431792B069D108E3"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/dto/OrderRequests.java",
+      "sha256": "213E628DE305790265554D11C4CB7C09143A51DF6137B129DD9CDDE61E0977E5"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/dto/PublicMerchantRequests.java",
+      "sha256": "2668EC6190D22E6C7B56C1AFA20FC71FC2872FF37F0D352F19AE6936C842CE9A"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/dto/StatisticsRequests.java",
+      "sha256": "5D08839C48C4AF5EF0EE0989838902A5CF3D709D7A0A42809745C2378CAB4E58"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/AccountState.java",
+      "sha256": "732EEB35075CAE2392B2FC5951B9F1B1453A5BEAA2C35DEDDF43E6E8443AABEC"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/CategoryRecord.java",
+      "sha256": "199175F6022FC2D00C39BF4101BCCAE9640B8B181D8ECC77BB6CF7964B902E2B"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/IdempotencyRecord.java",
+      "sha256": "0503AC9F8826B2635DD222F9F28D591C5D565914B3C2A00A8A125555B0B19E7B"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/MerchantOrderLockRecord.java",
+      "sha256": "84AB6F8F5FBABD8862413D2424AF3EDBE4E97498F5D5F32BF691A63E19A055B0"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/MerchantOrderState.java",
+      "sha256": "FF3114534D3D830BF5E57937F7A87219AD16C19B4B9992BD388EE52F98F8C533"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/MerchantRecord.java",
+      "sha256": "645A03564E848FA4CF957E72DCEA4D80C7E9B0815D3913852B4DBE5BBD34C062"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/OrderItemRecord.java",
+      "sha256": "C83856120E7B084E8BEB2A6A23624566F1E3B6E75C8C6B3E369A452AA41E834F"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/OrderLockRecord.java",
+      "sha256": "D1B28E0673DF0B6C43615566DF9A70954795902C315A3F7E0D6A6F8E21DAD994"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/OrderRecord.java",
+      "sha256": "55A94BE3478E67DA38883F895BEA845691D84B95466C74B81EB8ACD4EDC1B7D1"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/ProductOrderRecord.java",
+      "sha256": "4173AD96C075458294F4FFE4EBE76AC426DBC40E2C391A8C378BF6C2ABD54C53"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/ProductRecord.java",
+      "sha256": "97DDBF5D7001A1CBBF37CCFC2A963F3524D408975603D30EF32566D783BC044B"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/ProductSkeleton.java",
+      "sha256": "F61A911220F6B1931B7204E94EC8C307C5A5AEE2F04EB7DC2A74F6A040E0B264"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/PublicMerchantRecord.java",
+      "sha256": "ECF3239EA6A368C39746A9F4C6CD7BD43C3E4676DC411E96F6F52F7D56BCDAB7"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/RestockRecord.java",
+      "sha256": "85BE1640006A96D8C280FCFFD35CD291A7D2E996968D21D8B97B510BA7C67313"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/StockRecord.java",
+      "sha256": "E4E2CCFCDC2A5F09B209003C44427853BED17842A03C259D11C6AA902E041C87"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/entity/UserAccount.java",
+      "sha256": "5BB5971C046B0A7AC2274EE1E1F107BFF663E9D4633B07F91733E9269D34E615"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/AdminErrorCode.java",
+      "sha256": "3478CD945BABD366BDF39A0C102BF2775989D594C5F1D2FB0EE4E2A1B928DF04"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/BusinessDataException.java",
+      "sha256": "8BB5EE1E06DCB48E4BE44144E5AAF795AA92CB4CCF2B226E895D222E8437E19F"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/BusinessException.java",
+      "sha256": "DB47A9A3A049BB7F7944F9E3506A3C8424FD10DA39E20015438C0BAF9589DE7B"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/CatalogErrorCode.java",
+      "sha256": "E62654CF98709F8D868E5381A8C012B700DC2AFF65ECC973AAF660924C97FAE6"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/CommonErrorCode.java",
+      "sha256": "35EFA8B8B17B6DB109B0F9326E77C019C632E7DD985BA6C45A919467888CADA9"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/ErrorCode.java",
+      "sha256": "BC888995A66E11A1B2D61B8F678DE0FDFF7ED807313EE877D9B2DA09955EE0D1"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/FieldValidationException.java",
+      "sha256": "F0027B3AAE1C7427598E724B5631D1FED57B12A9F7BBF6D575483F380B08AAEB"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/GlobalExceptionHandler.java",
+      "sha256": "0FEA64CF0295A7067788FAE42E71468872C08B3CC0E540F5F3A841C27F824C42"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/OrderErrorCode.java",
+      "sha256": "27C0C47132D4212F7184A8A3FA4748F58989E1BB559C3E97F732900FF0AF3DAF"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/ParameterErrorData.java",
+      "sha256": "23958F8D2E2680FC6E59763ECF5476A2B1399098BAC0C9CA26DA2E9B4F1BAF40"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/PublicMerchantErrorCode.java",
+      "sha256": "1DE7AFB52338A35FE3A504ECE8CA2337A4D3F7D79A2AE17DABEE97A25955A402"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/exception/ValidationErrorExtractor.java",
+      "sha256": "F91DCC62EECA85F9D0570FCBDC737547D58156DC13C3C50A7E5B8E8E924A5E19"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/mapper/AdminMapper.java",
+      "sha256": "63376E7D10862DA832164F959C95C946DA8D08D711476EE90A273D390E4AAEEE"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/mapper/CatalogMapper.java",
+      "sha256": "04FA9B29B28A91FBD1473C5A015C59A8062B560647792434BBD31BE3DC69BADC"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/mapper/OrderMapper.java",
+      "sha256": "CC5509A76F863144F95719F8BFA1A5EE06DD7BE651D89F706F9780FA2D694FB1"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/mapper/PublicMerchantMapper.java",
+      "sha256": "3547C55893198D96F672D04F2C60E000E502CC1F9502216E774D88BF9554A7FE"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/mapper/StatisticsMapper.java",
+      "sha256": "FDFBAE854058915A2DA971EBADA6E5A8D48C8C69FA64E315BDDDDB5E3FC5A073"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/mapper/UserAuthMapper.java",
+      "sha256": "CF895A653A6F92067BE7078BB30C53AB9FFDBB6B3657F029351B6AB9C95E080F"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/security/AuthErrorCode.java",
+      "sha256": "76A38949BBD7E0FB25B424C53D36ED82FFE0B475028A6A159D565F005E9B5656"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/security/AuthErrorResponses.java",
+      "sha256": "D52F07596FA75781BB76F98A98564DCA8637093B07D04F5B9094B48A22986F5B"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/security/AuthFailure.java",
+      "sha256": "80D7BDFC0D3DC64C558F1C562C7A3E57E37A8FEFA6C668ACBF54D8F0BAA968E4"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/security/AuthPrincipal.java",
+      "sha256": "5091C67822E430BB0678743775A3A317BF35D6799DC6C4A17C4A44CFA79B12B0"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/security/JwtAuthenticationFilter.java",
+      "sha256": "D805339FC4B5ACA4CD8B0C41C62EA0DEE15DD6C64FA2A9C407C317F4BC10E03E"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/security/JwtService.java",
+      "sha256": "4769B304AB9E5CC79E4C6A13D0907D7F17A8A24440BC4B33AA51C9732E93D6D5"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/admin/AdminService.java",
+      "sha256": "99C8AE9688DF0DEC1D6EB3904FE8393DFAE6E0BF60B598743075B5C0A3C64515"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/auth/AuthenticationService.java",
+      "sha256": "31EFC8BCE697FC8797473E3521103EA7768C38FE05E6EBE2289961205AC93549"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/catalog/MerchantCatalogService.java",
+      "sha256": "261228E539192A685F158E18C5753A587CE07E3A2966039E6EF4C919C3372098"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/catalog/PublicCatalogService.java",
+      "sha256": "2447BF3D5356A035E5AA31632F2ABF9ADA6E161F8BAF1A844DDFAE2AA2A94098"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/merchant/PublicMerchantService.java",
+      "sha256": "D592E51304B1C0D02E881C13AE81CDB69A59B1A2BC11CEB4DC300766B50E6440"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/order/AdminOrderService.java",
+      "sha256": "9668CFF36CAEAED88E2C386E431C51335A9E87A33459FFDA7B91FD5C537DF68D"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/order/MerchantOrderService.java",
+      "sha256": "308B4F4A63E684DC0FBE810BF71DF222D63987360352EAC1874A2B936EDE0ECF"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/order/OrderInventoryRestorer.java",
+      "sha256": "54873C20133DEA06F12DD5707A56B75F8B3DECE3A3757E4616E19E866E96ACF0"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/order/OrderService.java",
+      "sha256": "B8E48AC72EADF3DECFA988C4A4813DA9D9FF300E5A24E2BEFEAC05A42DE5F745"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/order/OrderTimeoutService.java",
+      "sha256": "E746DC85F206C44447D2E64FADB354FE463BCFCF3469F1287EC3EC5FB9D6CBEE"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/order/OrderTimeoutTask.java",
+      "sha256": "154190E61320EED62BFFE88E9AFD13B0420685BC95FF1DE0A2C5F09B2B213410"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/service/stats/StatisticsService.java",
+      "sha256": "025122862FABA1402AF7A4857CAA12E6C5EA42B3F0D825B4FFA8E6EAAB109D93"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/CategoryView.java",
+      "sha256": "3BA8539FE43235D3916037DC409DA2560CE25AB218EB93007F496FBFB7E3D6F3"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/DeletionView.java",
+      "sha256": "6ABD9F69C9842A894C236C9264A69B9F2DB4110A232B96E2EE694EE8BD9BCA95"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/HotProductsView.java",
+      "sha256": "D38B76DF0D51CBD71DB34B4885882F8D2817EDB0EE8C4526CB9A9FD1198562FB"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/MerchantCategoryView.java",
+      "sha256": "D056FC85C5F79E932E5D644C5AAF133010D222379F9523037F651D5E7F78DBF9"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/MerchantOrderDetailView.java",
+      "sha256": "3BDE43162D4B6C608E3C6AC627E49D0F46A81032D6B6DF4EF3F864A06848C79D"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/MerchantOrderSummaryView.java",
+      "sha256": "73D2A53116FBB0213E6A381539E75B71B7578CCBB2ABBCA7B3C8870F04EEB7CC"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/MerchantProductView.java",
+      "sha256": "85286943F8F030034F06A412BFB37F4888D25EBA3E53159A07D14A6337F5EDFD"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/MerchantView.java",
+      "sha256": "096B26039595B7A9740F21A0911AD19572A78CE680D65C45294DA76685D187F4"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/OrderDetailView.java",
+      "sha256": "688A9DAF3BB82A1DD5EAA98ABD91A296AE944E0DA38E369D3DD2BF0D6174A0B8"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/OrderItemView.java",
+      "sha256": "36C2EEC0D78F7FFA9D844375D993585E0D6F31F72D6885F4C417DA0D63C68BE0"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/OrderStatus.java",
+      "sha256": "C87125705426D3B734418EE1138242DA79776DE9AAF782F1D91D7D526CE75E60"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/OrderSummaryView.java",
+      "sha256": "6144115BBDBF84B52D07ACB10192758EECD6715F8F22C76A809CD5699D4024A4"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/PageView.java",
+      "sha256": "7D0EED43BF0847FFD38F74AC7A6AF60966EEA3773806566BF2FDDA222B0B294D"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/ProductView.java",
+      "sha256": "23B2DD9F4A8D646D02D9487404937EF2FD02DE901B315798F045A901CC25A96B"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/PublicMerchantView.java",
+      "sha256": "E3AAF72A9554AEAB0E4ECEB280EA3DB995F1D6851C033D13654BDFBD3CAD60A6"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/SalesView.java",
+      "sha256": "AF5D7A83F79E571AC81CAA65B140138EC7B717ACD5F2E1CB2467F50379E28C4B"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/StockView.java",
+      "sha256": "F641828EAFCCC3904A32318526C3AE4B413D05C9DB74784EA89168D017493C42"
+    },
+    {
+      "path": "backend/src/main/java/com/cake/platform/vo/UserView.java",
+      "sha256": "E61130B207C6B356B80D718DACC7B8484FCF0F99C4021034AA32C3F64F03A627"
+    },
+    {
+      "path": "backend/src/main/resources/application-dev.yml",
+      "sha256": "9D976ED0D2EBD8D269E8151638A43DC4865641BD857024FE3A7B9B84EE738CD7"
+    },
+    {
+      "path": "backend/src/main/resources/application-prod.yml",
+      "sha256": "0D853945A081CD25E2C8A51B74F700C1E1502E5E909B9EFBC2F86B4B1E55EE23"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sha256": "813414AE3F79D6A71C59CE7734D29B4E07674B8EB3A0A1735B0F595E3B154EC8"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/CakeOrderPlatformApplicationTests.java",
+      "sha256": "AC03C169FB5343593F43915699F48D7713A1C73386E26A5EAC9CC1AE9C311D11"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/admin/AdminHttpMySqlTests.java",
+      "sha256": "CC4EB01AC45DF9C82D37589A1BED4652AF06A5034C01A17FA4E22AC9AFDD1FBF"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/admin/AdminRequestsTests.java",
+      "sha256": "726BDDD771D06BE081A4C61C1BDFBF8CFEDA06FB17BFD8C00F256984EF9C95C9"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/catalog/CatalogHttpMySqlTests.java",
+      "sha256": "9C055F6250F3C4DBA61BDD4BA4D25FE4E9D14EB93B3090DB30F68970E370BD04"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/catalog/CatalogRequestsTests.java",
+      "sha256": "A20B4B4F0EDEB0792AAFF39401B9C690953C56E044978A47A82814E4660B1DEB"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/common/ApiResponseTests.java",
+      "sha256": "4BF80D0916E6E2AE1971E3D7A4F5978EFD9AFD200D53F8EF91264052E8261619"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/database/DatabaseInfrastructureTests.java",
+      "sha256": "76F943E5B3D267E42B88C9110F4E48FA905E4633AFCA0381A1F59597B8EC1215"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/database/MySqlDatabaseTests.java",
+      "sha256": "E9AE8D3A268300E3288879AD5FF2288984960E6BA5DA2DF1EFF20B42AF436897"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/exception/GlobalExceptionHandlerTests.java",
+      "sha256": "970E8609E0009F139FA72B374FA194A42D3C856375B27DBF2FD10871D6637EB6"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/exception/ParameterContractTests.java",
+      "sha256": "FD78A5A501EF82A12BFAA55A36DD3A0E2FC2A4CC8F2D19E3183205A8AE0001D1"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/exception/ValidationErrorExtractorTests.java",
+      "sha256": "5159187AB8EE8B29E26496B32121C0C61C3F000D7B7916B48D508E066AC0C501"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/merchant/PublicMerchantHttpMySqlTests.java",
+      "sha256": "A505CC2668D4EBFE52AE45E70954B9855DBAB68D22F57AFF2A59961CD79A328D"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/merchant/PublicMerchantRequestsTests.java",
+      "sha256": "766B515780DC91548029ACE592D0D48F7A585D9689D2F77E1F16F4C14E1EC333"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/order/AdminOrderControllerTests.java",
+      "sha256": "08592520E10177D5FA535EB7BED4B9930880904C150A4E62FC9668E6680F1065"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/order/AdminOrderMapperTests.java",
+      "sha256": "E8F14B09E4A33212E2729E3A081F84C160D217A9A35E0E27F7B11EF04ED73224"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/order/AdminOrderRequestsTests.java",
+      "sha256": "63FB79CF426D111AEAA27D643FFB5579174C2A6944020EF420F47E4B0E8BF268"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/order/AdminOrderServiceTests.java",
+      "sha256": "D19B2AF3EF6074CFB9AF6939DFE26F715267CE246E582F7ED4246B2960665789"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/order/AdminOrderTestData.java",
+      "sha256": "1EAB425B079A7C5A99BC914EF922CB73D5BDDFB890701B6E250374716037BF8F"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/order/MerchantOrderHttpMySqlTests.java",
+      "sha256": "59A1ABE4A66064A46911FF7D045335CD25379E2AFF834CC03D1B310FA0C674CC"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/order/MerchantOrderRequestsTests.java",
+      "sha256": "8A3596EA8C6C44330DCB2A44939B145925DD9DFF36683046A52C184CCF8D9F81"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/order/OrderHttpMySqlTests.java",
+      "sha256": "B78C03FF2B6D9EB148165B0B24E9D1F24682AA5DE5121DAB82A08B9FA0C5DD20"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/order/OrderRequestsTests.java",
+      "sha256": "85BFA88D615B40B02248F85CA7D54E5667FB3BE960D01EB1918EA0FEACE189B7"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/security/AuthHttpMySqlTests.java",
+      "sha256": "EBAC9C9480720123A86638FDA164E5A5D483C7F7640D8206B5BCBF16CFADAC45"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/security/AuthRequestsTests.java",
+      "sha256": "C8F6B294C4B036DACBB7BA2464A99525E1F93D43B0CC5AF1C4E1357217088CE2"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/security/JwtAuthenticationFilterTests.java",
+      "sha256": "D92002EC156EC46F97A1E061FF0851A194301380179643D1BC3729A878E67140"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/security/JwtServiceTests.java",
+      "sha256": "F07DB74481B6A052BB3EED650A503C2FB21B9C26BE5769345ED13327F36A4DEA"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/service/order/OrderInventoryRestorerTests.java",
+      "sha256": "BE572268ED22864BA79D7FAC371DA7267D5C616C2F00B6F2B4743A5DE356CB59"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/stats/StatisticsAndAdminOrdersHttpMySqlTests.java",
+      "sha256": "32EA7F0384CFB783FC1096BCAB1B58A772299EB01D96DB70AB64FC4A6531C879"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/stats/StatisticsControllerTests.java",
+      "sha256": "171C4A37F157D02462D4EBF171421E4E182B4106BC87DD7D73ACDF8E662F0837"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/stats/StatisticsMapperTests.java",
+      "sha256": "99218DA6606CDA1E9147DF2A5D7B76A9D94FBBC065C6EA7DA2A0EDDCDFA147B3"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/stats/StatisticsRequestsTests.java",
+      "sha256": "836E190FFCCD493D52450F0192CFE683219CFEC2E9155C3E5A66A1DBBD76EE86"
+    },
+    {
+      "path": "backend/src/test/java/com/cake/platform/stats/StatisticsServiceTests.java",
+      "sha256": "2AD5A1403CDEF2453388844FABDCDB051C09D1CF19E5E9E37B758E0B44AB3950"
+    },
+    {
+      "path": "backend/src/test/resources/application-mysql-test.yml",
+      "sha256": "6CBA4DBA57539088C451FD12F89261F4DBD0AA76243A39D3FE710D78C92B7CE9"
+    },
+    {
+      "path": "backend/src/test/resources/application-test.yml",
+      "sha256": "206548561E48632D3443A00A426E16A2BD5DDC6EBFE992D4ED7C0F0B9E47A0B4"
+    },
+    {
+      "path": "backend/src/test/resources/database/expected-columns.tsv",
+      "sha256": "9DDF66F3B29CC153BAE6D8188C0F418A2A4EB842FF5259AD658489224D8E09E8"
+    },
+    {
+      "path": "database/README.md",
+      "sha256": "61771EC21755B999E7B10A5E4E111308669AF9383F0716554490BD44A3B18F79"
+    },
+    {
+      "path": "database/constraints/03_data_constraints.sql",
+      "sha256": "5563BC46675E81B01DE4FF9CD9FBCD52AB8D83487670591011692BBF4F6FD6E4"
+    },
+    {
+      "path": "database/demo/05_local_demo.sql",
+      "sha256": "F651A5A9BC6E2B77708A8317B29125D033B4783C3BAEAB80A30E1D869247A71A"
+    },
+    {
+      "path": "database/demo/06_remove_local_demo.sql",
+      "sha256": "77D3A02C4B86F2344B9C41E99AC41C20AAB394CE08873B5EE6252DC97A441C30"
+    },
+    {
+      "path": "database/demo/README.md",
+      "sha256": "06332D62AB15824E9478F63381E0AF1038C46CFBE4C1DE5E99F050EC1AAF7C2B"
+    },
+    {
+      "path": "database/indexes/02_create_indexes.sql",
+      "sha256": "0B5706A06C8557180897E37224F348379A36EE8D2718D022CD9C28EB93544667"
+    },
+    {
+      "path": "database/schema/01_create_tables.sql",
+      "sha256": "CC558299FEBB3EBA315B095CB8D31115FEBFEA0D62001C01CA2C26E5E44B3902"
+    },
+    {
+      "path": "database/seed/04_initial_data.sql",
+      "sha256": "F09C74A5C0C364AE1134E0B0790DACC966A497E73F15800D51505A5497F5942D"
+    },
+    {
+      "path": "database/seed/05_demo_seed.sql",
+      "sha256": "2E2DC7D1544059AA839900FC0C3FE22F88C994A508DF8C7B7A4F8F7828EC9758"
+    },
+    {
+      "path": "database/seed/06_remove_demo_seed.sql",
+      "sha256": "22FD6743F5A685C42CC5E85551040B245A41C73168EF13357792F6C51EA19B7F"
+    },
+    {
+      "path": "database/seed/README.md",
+      "sha256": "412AE9EC49BB15759925973DA40BEE38C5DF11DFD9DF7B4E37AABABFAE00B6E4"
+    },
+    {
+      "path": "database/tools/DatabaseTool.java",
+      "sha256": "AADE646AE729C19E97D7B885E1B9EB75A063811CF1A9BC51B498A487C701710F"
+    },
+    {
+      "path": "docs/requirements/REQUIREMENTS_BASELINE.md",
+      "sha256": "78D7B31ED0A2C27C02D1E94BE0F0176E30295650E359AA8FDCD1FE3AFCDD6FC4"
+    },
+    {
+      "path": "docs/architecture/ARCHITECTURE_PLAN.md",
+      "sha256": "6BF8C47BE2D7F85BECF432782E9B0B9D7381FC8EF9C0CE710DBD39720ACA9E96"
+    },
+    {
+      "path": "docs/catalog/CATALOG_MANAGEMENT.md",
+      "sha256": "0A4F2F23D7CD4C4380AD883553E26DC105FB4A23E3B46FCBD5FB8A58953A8A2E"
+    },
+    {
+      "path": "docs/catalog/MEMBER_2_REPORT_CONTENT.md",
+      "sha256": "9A5759C5F5BC8F54FA254D4ADB69DF51791D61976A4FBFA70B76BBE222160403"
+    },
+    {
+      "path": "docs/database/DATABASE_DESIGN.md",
+      "sha256": "0CE90AEF1861FF79766019FFE4EB4092F9DC0C4A10E84351676AE0FC2BA46084"
+    },
+    {
+      "path": "docs/database/DATA_DICTIONARY.md",
+      "sha256": "624E2CE594EFEFB14C7CEDDB56E379D8A59390AEA73D225F0613C3D44786FA5D"
+    },
+    {
+      "path": "docs/database/INDEX_AND_CONSTRAINTS.md",
+      "sha256": "D06A7D08E7972E52A4D5B9964DA16F25D2B29A12ED4AF5728E1060F6B12E8A31"
+    },
+    {
+      "path": "docs/database/INITIALIZATION_GUIDE.md",
+      "sha256": "7AB64B50D3EF532B2C6D4A74666F310AD7B86D303F6655E297D3A02FFDFE6F90"
+    },
+    {
+      "path": "docs/frontend/DESIGN_SYSTEM.md",
+      "sha256": "803AC55D74AD21464478CB22FAC2D8B3E952ED2AC17432DE8205341298FB019E"
+    },
+    {
+      "path": "docs/order/ORDER_MANAGEMENT.md",
+      "sha256": "DCE12A6088D2C03FD2A21C07C36CD5423FEA9EAFDF5287A8947C18D9E42EAEEC"
+    },
+    {
+      "path": "docs/security/AUTHENTICATION_DESIGN.md",
+      "sha256": "1A55BF8CB6B1CF8D9AFA544F9AE7F35CDA269F81F54CACD4BF2A706CAFFC3899"
+    },
+    {
+      "path": "docs/security/AUTH_API_TESTS.md",
+      "sha256": "586FB36780687D19F6043F20B739BBA933DF10BA61FFD9374A86CD929307EA54"
+    },
+    {
+      "path": "docs/security/JWT_AND_PERMISSION.md",
+      "sha256": "7AB21C1D165246F1BC44299A89C77B7F814F846640A66A987833EECB4528BC2B"
+    },
+    {
+      "path": "docs/security/PASSWORD_SECURITY.md",
+      "sha256": "DE5591CFB5F474AD93349FFDEDCDCCBBFFC282B8D7B55D80D135D36305BEB4F4"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "AF9803E0FB863C0599367E905B701615F8C3E1641BA2B786F53E9B29EFEFABB0"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "976CB44A029CED289F5A09EA3E21D67A4663D828AC2D40B9FAA483A0A51E0ACC"
+    },
+    {
+      "path": "reports/PHASE_0_REPORT.md",
+      "sha256": "9C19E8988BF3F1E6DF2D2E5036E0C667644EC44FB5D4237435559E4EA8D63A17"
+    },
+    {
+      "path": "reports/PHASE_10_REPORT.md",
+      "sha256": "6589C2EC87374984BC8298AF50A4F9CF76CC6452EBF737158EBF4B2CC057ADDF"
+    },
+    {
+      "path": "reports/PHASE_11_REPORT.md",
+      "sha256": "32E02ECC5448537C6D4CCA4E4D5348BE0881F446FB1F421A2ADC4F85E8687DF7"
+    },
+    {
+      "path": "reports/PHASE_12_REPORT.md",
+      "sha256": "D710A6BDDAF39DB550E5FDD546CA3DFE0192C773B5B60B2DE03AB8AF088C1E51"
+    },
+    {
+      "path": "reports/PHASE_1_REPORT.md",
+      "sha256": "DBE9E19B7487CBE79CFBD3343214950C15DDBFD10475B15DC8B8EDFB1E105B4A"
+    },
+    {
+      "path": "reports/PHASE_2_REPORT.md",
+      "sha256": "2C740CD38BFEE71099DDB513E71E0B58A2C20816976CEBDA5284BCDDBBAA0E5B"
+    },
+    {
+      "path": "reports/PHASE_3_1_REPORT.md",
+      "sha256": "FB566660631C0FCCEE7B8295CB62F082021377399A2E13606E697264F6D7358D"
+    },
+    {
+      "path": "reports/PHASE_3_REPORT.md",
+      "sha256": "8D873C0D867F47BDA287B60CF74D18A8B778B9A903259CEE4ED23DD520830825"
+    },
+    {
+      "path": "reports/PHASE_4_REPORT.md",
+      "sha256": "FA7DA5D2474E479891D564412F45681ADBDCA282A2A2A702B568E4598EE7900A"
+    },
+    {
+      "path": "reports/PHASE_5_REPORT.md",
+      "sha256": "8B217361FE434452E815F7B6808703EF26B316BEF86A80F5288BDB4094EBA251"
+    },
+    {
+      "path": "reports/PHASE_6_REPORT.md",
+      "sha256": "30AD3DEFB821539D887D63D0222DD04528FE976B9B85D45744BB80A4A0154380"
+    },
+    {
+      "path": "reports/PHASE_7_REPORT.md",
+      "sha256": "FD5E4E838A8E2FB9CB8F369E6C2A89623AC8EBCAF20B7438BED089D66FC06940"
+    },
+    {
+      "path": "reports/PHASE_8_FINAL_ACCEPTANCE.md",
+      "sha256": "6A2B4DA709136B2A66E3DAAB54E5CD5320442BE48A6E7614A4009390049217A8"
+    },
+    {
+      "path": "reports/PHASE_8_REPORT.md",
+      "sha256": "637644BE12DF21B30481DFDC26A182EEACAD762A71760B16C71BB912091BC667"
+    },
+    {
+      "path": "reports/PHASE_9_1_REPORT.md",
+      "sha256": "FF8B417B135C3C5B6D8C4D21AA89270332060EF95F7E4E4D80D2DB43C7AB4EE3"
+    },
+    {
+      "path": "reports/PHASE_9_REPORT.md",
+      "sha256": "F3FFDC63AEBDE2AAB25DEAB55B6DA9772A2030AA10AA948B9F2C586BB9337133"
+    },
+    {
+      "path": "第5组+肖琳+蛋糕店订单管理系统需求说明书.docx",
+      "sha256": "6E2CA1BED2B6085A445C22BA8BFF1775FDC4E6D0C5EDD6B70FB8C1FE85B6DBE7"
+    }
+  ],
+  "changedByThisRound": [
+    {
+      "path": "frontend/src/views/shop/MyOrdersView.vue",
+      "sha256": "D557459A6306D930557F05A6D562ABFDC2431E507E9E02F51BFB223C6F4D95C8"
+    },
+    {
+      "path": "frontend/src/api/orders.js",
+      "sha256": "9FAB3411CCDAA28C8368A95468CB1F8309907A53D36EA0662A7A084A861CDDC0"
+    },
+    {
+      "path": "frontend/src/merchant/orderMonitor.js",
+      "sha256": "5FC20A988F518F1BFED6F5A3D761608732DEFC737925675E9519CBF681493A2E"
+    },
+    {
+      "path": "frontend/src/composables/orderMonitor.js",
+      "sha256": "F91DFC48018EB2720EA12F8AFDA38C033859F99A8B848CD059891CD1D1638F0A"
+    },
+    {
+      "path": "frontend/src/shop/orderRefresh.js",
+      "sha256": "50D5F01C7D26407CAFBC81B0BB46F109D13D9919323A1EBD93D4E181A2B70742"
+    },
+    {
+      "path": "frontend/src/shop/orderRefresh.test.js",
+      "sha256": "2D55B808E8108526CD438ACE2923073E5CF2C07AF0094C8E879C265856234AF6"
+    },
+    {
+      "path": "frontend/src/shop/ordersRefresh.test.js",
+      "sha256": "2D51935537B448A60C8F619CDCC72D7E7B3C136A1AFEA9784B671B6BB25D7DA1"
+    },
+    {
+      "path": "frontend/src/shop/phase13-browser.mjs",
+      "sha256": "6719856E0E5EBBEAEA6D9509E9710249F00D173A10AEFFB7162B5AF6A4A89586"
+    },
+    {
+      "path": "reports/PHASE_13_REPORT.md",
+      "sha256": "A0DB741AE5A2C43373CEB58444B1326DAE95EE773E9EFCEAB8171DDBA5BC4511"
+    },
+    {
+      "path": "PROJECT_STATUS.md",
+      "sha256": "CABBAD38EF87C63FFED99475F842A3EAD7E54A1BAA30FEBB54146B06C7338FAB"
+    },
+    {
+      "path": "TODO.md",
+      "sha256": "AD00F69765BAC88F6361A946C1447CF1D5B9D9DA54F5BB11F41A9769A927F2AC"
+    },
+    {
+      "path": "docs/plan/PHASE_PLAN.md",
+      "sha256": "6797C27AEE18F26F6DB2AB509BD254C6487E9E0694D95CECC2F1560BD592B3C7"
+    },
+    {
+      "path": "docs/requirements/TRACEABILITY_MATRIX.md",
+      "sha256": "FCA44B2DBF72E8127226C623AC15DA1A6E128B3ED5A5EDA852E2439D29053B0A"
+    }
+  ]
+}

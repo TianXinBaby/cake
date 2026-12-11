@@ -103,7 +103,7 @@ describe('平台管理员路由守卫', () => {
     await router.push('/admin/users')
     await ready(customer.nickname)
     expect(requests.filter((config) => config.url === '/users/me')).toHaveLength(2)
-    expect(Array.from(document.querySelectorAll('aside a')).map((link) => link.getAttribute('href'))).toEqual(['/admin/merchants', '/admin/users'])
+    expect(Array.from(document.querySelectorAll('aside a')).map((link) => link.getAttribute('href'))).toEqual(['/admin/merchants', '/admin/users', '/admin/orders', '/admin/dashboard'])
   })
 
   it('服务器禁用 ADMIN 不进入后台', async () => {
@@ -271,7 +271,7 @@ describe('UI-15 用户管理', () => {
     expect(requests.find((config) => config.method === 'patch').url).toBe(`/admin/users/${id}/status`)
     expect(requests.filter((config) => config.url === '/admin/users')).toHaveLength(2)
     expect(document.body.textContent).toContain('保留历史订单')
-    expect(Array.from(document.querySelectorAll('.admin-table button')).map((item) => item.textContent.trim())).toEqual(['停用'])
+    expect(Array.from(document.querySelectorAll('.admin-table button')).map((item) => item.textContent.trim())).toEqual(['详情', '停用'])
   })
 
   it('列表请求401使用原有统一失效处理，退出到登录页', async () => {

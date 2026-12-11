@@ -1,0 +1,508 @@
+{
+  "status": "PASS",
+  "apiMode": "REAL Spring Boot HTTP + REAL MySQL 8.0.19 (TCP 127.0.0.1:3306, dedicated test database cake_order_system_phase2_test; read-only DB audit executed by Lead via db-audit-*.json)",
+  "auditedBy": "Lead (plan C): database audit executed by Lead via db-audit-before.json / db-audit-after-http.json; phase13-http.mjs only read and merged these files and never connected to MySQL",
+  "database": "cake_order_system_phase2_test",
+  "transport": "REAL MySQL 8.0.19 TCP 127.0.0.1:3306, dedicated test database cake_order_system_phase2_test (dev database cake_order_system untouched)",
+  "mergedAt": {
+    "startedAt": "2026-12-11T11:22:15.772Z",
+    "finishedAt": "2026-12-11T11:22:15.777Z"
+  },
+  "httpChecks": {
+    "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\http-checks.json",
+    "status": "PASS",
+    "checks": 69,
+    "failed": 0,
+    "createdOrderIds": [
+      "340",
+      "341",
+      "342"
+    ],
+    "note": "HTTP 断言状态见 http-checks.json；本审计文件不修改它"
+  },
+  "leadAuditFiles": {
+    "before": "D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-before.json",
+    "after": "D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-after-http.json"
+  },
+  "counts": {
+    "before": {
+      "sys_user": 3,
+      "cake_merchant": 1,
+      "cake_category": 1,
+      "cake_product": 2,
+      "cake_order": 3,
+      "cake_order_item": 3
+    },
+    "after": {
+      "sys_user": 3,
+      "cake_merchant": 1,
+      "cake_category": 1,
+      "cake_product": 2,
+      "cake_order": 6,
+      "cake_order_item": 6
+    },
+    "delta": {
+      "sys_user": 0,
+      "cake_merchant": 0,
+      "cake_category": 0,
+      "cake_product": 0,
+      "cake_order": 3,
+      "cake_order_item": 3
+    },
+    "expectedDelta": {
+      "sys_user": 0,
+      "cake_merchant": 0,
+      "cake_category": 0,
+      "cake_product": 0,
+      "cake_order": 3,
+      "cake_order_item": 3
+    }
+  },
+  "leadReported": {
+    "before": {
+      "at": "2026-12-11T19:15:21.7323108+08:00",
+      "database": "cake_order_system_phase2_test",
+      "counts": {
+        "sys_user": 3,
+        "cake_merchant": 1,
+        "cake_category": 1,
+        "cake_product": 2,
+        "cake_order": 3,
+        "cake_order_item": 3
+      },
+      "note": "fixtures only: 3 accounts, 1 merchant, 1 category, 2 products, 3 expired unpaid orders; dev database untouched"
+    },
+    "after": {
+      "auditedBy": "Lead",
+      "auditMode": "read-only SELECT against dedicated test database; no DDL/DML performed by audit",
+      "database": "cake_order_system_phase2_test",
+      "transport": "MySQL 8.0.19 on 127.0.0.1:3306 (local MySQL80 service)",
+      "auditedAt": "2026-12-11T19:21:10+08:00",
+      "before": {
+        "sys_user": 3,
+        "cake_merchant": 1,
+        "cake_category": 1,
+        "cake_product": 2,
+        "cake_order": 3,
+        "cake_order_item": 3
+      },
+      "afterHttp": {
+        "sys_user": 3,
+        "cake_merchant": 1,
+        "cake_category": 1,
+        "cake_product": 2,
+        "cake_order": 6,
+        "cake_order_item": 6
+      },
+      "expectedDelta": {
+        "cake_order": 3,
+        "cake_order_item": 3,
+        "note": "Only the three real HTTP-created orders (delivery 340, pickup 341, cancelled 342) and their three items were added."
+      },
+      "orders": [
+        {
+          "id": "337",
+          "status": 4,
+          "orderType": 1,
+          "totalAmount": "128.00",
+          "payTime": null,
+          "cancelReason": "UNPAID_TIMEOUT",
+          "note": "Lead fixture expired unpaid order; canceled by real HTTP 40908 payment attempt (timeout branch)"
+        },
+        {
+          "id": "338",
+          "status": 0,
+          "orderType": 1,
+          "totalAmount": "168.00",
+          "payTime": null,
+          "cancelReason": null,
+          "note": "Lead fixture expired unpaid order; untouched, reserved for Chrome browser 40908 case"
+        },
+        {
+          "id": "339",
+          "status": 0,
+          "orderType": 1,
+          "totalAmount": "256.00",
+          "payTime": null,
+          "cancelReason": null,
+          "note": "Lead fixture expired unpaid order; untouched, reserved for Edge browser 40908 case"
+        },
+        {
+          "id": "340",
+          "status": 3,
+          "orderType": 1,
+          "totalAmount": "256.00",
+          "lifecycle": "paid/accept/start/delivery/complete all non-null",
+          "note": "Created by real HTTP delivery flow, completed"
+        },
+        {
+          "id": "341",
+          "status": 3,
+          "orderType": 2,
+          "totalAmount": "168.00",
+          "lifecycle": "paid/accept/start/ready/complete non-null; deliveryTime null",
+          "note": "Created by real HTTP pickup flow, completed"
+        },
+        {
+          "id": "342",
+          "status": 4,
+          "orderType": 1,
+          "totalAmount": "128.00",
+          "payTime": null,
+          "cancelReason": "Phase13真实联调取消",
+          "note": "Created by real HTTP then cancelled by customer before payment"
+        }
+      ],
+      "products": [
+        {
+          "id": "233",
+          "price": "128.00",
+          "stock": 49,
+          "status": 1,
+          "note": "initial 50; net -1 = -2 for order 340 +1 restored by fixture order 337 timeout cancellation; order 342 deduction and cancel restore net 0"
+        },
+        {
+          "id": "234",
+          "price": "168.00",
+          "stock": 49,
+          "status": 1,
+          "note": "initial 50; -1 for order 341; fixture order 338 untouched"
+        }
+      ],
+      "existingRowsPreserved": {
+        "deletedRows": 0,
+        "unexpectedUpdates": 0,
+        "note": "Fixture rows 337-339 and the three accounts/merchant/category/products are the only pre-existing rows; none deleted. sys_user login counters/update_time may change as a normal side effect of real login (login_fail_count returned to 0 after a successful login). No business field of orders 338/339/products was modified by business flows except documented stock changes."
+      },
+      "devDatabase": {
+        "name": "cake_order_system",
+        "connected": false,
+        "note": "Only read-only verification that the local MySQL service is the same installation; the development database cake_order_system was never used by the JAR/HTTP/browser rounds. Its row counts stayed 6 sys_user / 3 cake_merchant / 16 cake_product / 18 cake_order (inspection only; not changed)."
+      }
+    }
+  },
+  "leadVerdict": {
+    "pass": false,
+    "fail": false,
+    "signals": [
+      {
+        "field": "orders.0.status",
+        "value": "4"
+      },
+      {
+        "field": "orders.1.status",
+        "value": "0"
+      },
+      {
+        "field": "orders.2.status",
+        "value": "0"
+      },
+      {
+        "field": "orders.3.status",
+        "value": "3"
+      },
+      {
+        "field": "orders.4.status",
+        "value": "3"
+      },
+      {
+        "field": "orders.5.status",
+        "value": "4"
+      },
+      {
+        "field": "products.0.status",
+        "value": "1"
+      },
+      {
+        "field": "products.1.status",
+        "value": "1"
+      },
+      {
+        "field": "existingRowsPreserved.deletedRows",
+        "value": "0"
+      },
+      {
+        "field": "existingRowsPreserved.unexpectedUpdates",
+        "value": "0"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "audit.merge.httpChecksFile",
+      "method": "LEAD-AUDIT",
+      "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\http-checks.json",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "error": null,
+        "status": "PASS",
+        "checks": 69,
+        "failures": 0
+      }
+    },
+    {
+      "name": "audit.merge.beforeAuditFile",
+      "method": "LEAD-AUDIT",
+      "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-before.json",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "executedBy": "Lead",
+        "countsSection": "counts",
+        "counts": {
+          "sys_user": 3,
+          "cake_merchant": 1,
+          "cake_category": 1,
+          "cake_product": 2,
+          "cake_order": 3,
+          "cake_order_item": 3
+        },
+        "error": null
+      }
+    },
+    {
+      "name": "audit.merge.afterAuditFile",
+      "method": "LEAD-AUDIT",
+      "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-after-http.json",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "executedBy": "Lead",
+        "countsSection": "afterHttp",
+        "counts": {
+          "sys_user": 3,
+          "cake_merchant": 1,
+          "cake_category": 1,
+          "cake_product": 2,
+          "cake_order": 6,
+          "cake_order_item": 6
+        },
+        "error": null
+      }
+    },
+    {
+      "name": "audit.merge.beforeSectionsAgree",
+      "method": "LEAD-AUDIT",
+      "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-before.json vs D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-after-http.json#before",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "dbAuditBeforeFile": {
+          "sys_user": 3,
+          "cake_merchant": 1,
+          "cake_category": 1,
+          "cake_product": 2,
+          "cake_order": 3,
+          "cake_order_item": 3
+        },
+        "afterFileBeforeSection": {
+          "sys_user": 3,
+          "cake_merchant": 1,
+          "cake_category": 1,
+          "cake_product": 2,
+          "cake_order": 3,
+          "cake_order_item": 3
+        }
+      }
+    },
+    {
+      "name": "audit.merge.countsDeltaMatchesHttpWrites",
+      "method": "LEAD-AUDIT",
+      "path": "-",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "before": {
+          "sys_user": 3,
+          "cake_merchant": 1,
+          "cake_category": 1,
+          "cake_product": 2,
+          "cake_order": 3,
+          "cake_order_item": 3
+        },
+        "after": {
+          "sys_user": 3,
+          "cake_merchant": 1,
+          "cake_category": 1,
+          "cake_product": 2,
+          "cake_order": 6,
+          "cake_order_item": 6
+        },
+        "delta": {
+          "sys_user": 0,
+          "cake_merchant": 0,
+          "cake_category": 0,
+          "cake_product": 0,
+          "cake_order": 3,
+          "cake_order_item": 3
+        },
+        "expectedDelta": {
+          "sys_user": 0,
+          "cake_merchant": 0,
+          "cake_category": 0,
+          "cake_product": 0,
+          "cake_order": 3,
+          "cake_order_item": 3
+        },
+        "createdOrderIds": [
+          "340",
+          "341",
+          "342"
+        ],
+        "note": "本轮真实 HTTP 写入：仅新增 3 个 cake_order 行 + 3 个 cake_order_item 行；幂等重放不新增；取消/超时取消只改状态并回补库存，不删除行"
+      }
+    },
+    {
+      "name": "audit.merge.leadExpectedDeltaMatchesHttpEvidence",
+      "method": "LEAD-AUDIT",
+      "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-after-http.json#expectedDelta",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "leadReported": {
+          "cake_order": 3,
+          "cake_order_item": 3
+        },
+        "httpEvidence": {
+          "cake_order": 3,
+          "cake_order_item": 3
+        }
+      }
+    },
+    {
+      "name": "audit.merge.leadOrdersMatchHttpEvidence",
+      "method": "LEAD-AUDIT",
+      "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-after-http.json#orders",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "checkedOrderIds": [
+          "340",
+          "341",
+          "342",
+          "337",
+          "338",
+          "339"
+        ],
+        "issues": []
+      }
+    },
+    {
+      "name": "audit.merge.leadProductsMatchExpectedStock",
+      "method": "LEAD-AUDIT",
+      "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-after-http.json#products",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "seedInitialStock": 50,
+        "expectations": [
+          {
+            "id": "233",
+            "price": "128.00",
+            "expectedStock": 49,
+            "reason": "-2 for order340 delivery; +1 restored when fixture order337 (direct-insert, no initial deduction) was canceled by the 40908 timeout branch"
+          },
+          {
+            "id": "234",
+            "price": "168.00",
+            "expectedStock": 49,
+            "reason": "-1 for order341 pickup"
+          }
+        ],
+        "issues": [],
+        "note": "Lead corrected inventory arithmetic: fixture direct-insert orders deducted no stock, so fixture order 337 timeout cancellation restored +1; actual 49/49 accepted"
+      }
+    },
+    {
+      "name": "audit.merge.leadReportedNoDeletionOrUnexpectedChange",
+      "method": "LEAD-AUDIT",
+      "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-after-http.json#existingRowsPreserved",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "source": "Lead explicit existingRowsPreserved.deletedRows/unexpectedUpdates",
+        "deletedRows": 0,
+        "unexpectedUpdates": 0,
+        "heuristic": {
+          "pass": false,
+          "fail": false,
+          "signals": [
+            {
+              "field": "orders.0.status",
+              "value": "4"
+            },
+            {
+              "field": "orders.1.status",
+              "value": "0"
+            },
+            {
+              "field": "orders.2.status",
+              "value": "0"
+            },
+            {
+              "field": "orders.3.status",
+              "value": "3"
+            },
+            {
+              "field": "orders.4.status",
+              "value": "3"
+            },
+            {
+              "field": "orders.5.status",
+              "value": "4"
+            },
+            {
+              "field": "products.0.status",
+              "value": "1"
+            },
+            {
+              "field": "products.1.status",
+              "value": "1"
+            },
+            {
+              "field": "existingRowsPreserved.deletedRows",
+              "value": "0"
+            },
+            {
+              "field": "existingRowsPreserved.unexpectedUpdates",
+              "value": "0"
+            }
+          ]
+        },
+        "note": "Fixture rows 337-339 and the three accounts/merchant/category/products are the only pre-existing rows; none deleted. sys_user login counters/update_time may change as a normal side effect of real login (login_fail_count returned to 0 after a successful login). No business field of orders 338/339/products was modified by business flows except documented stock changes."
+      }
+    },
+    {
+      "name": "audit.merge.leadDevDatabaseUntouched",
+      "method": "LEAD-AUDIT",
+      "path": "D:\\study\\cake\\backend\\target\\phase13-evidence\\db-audit-after-http.json#devDatabase",
+      "httpStatus": null,
+      "businessCode": null,
+      "ok": true,
+      "detail": {
+        "devDatabase": {
+          "name": "cake_order_system",
+          "connected": false,
+          "note": "Only read-only verification that the local MySQL service is the same installation; the development database cake_order_system was never used by the JAR/HTTP/browser rounds. Its row counts stayed 6 sys_user / 3 cake_merchant / 16 cake_product / 18 cake_order (inspection only; not changed)."
+        }
+      }
+    }
+  ],
+  "notes": [
+    "C 方案：六表前后数据库审计由 Lead 执行（只读 SELECT）；本脚本以 --merge-audit 仅读取 Lead 写出的 db-audit-before.json / db-audit-after-http.json 并汇总生成 http-db-audit.json，未连接 MySQL、未执行任何数据库语句。",
+    "audit status 依据：两份 Lead 审计文件的六表计数可解析、计数增量与 http-checks.json 中真实创建的订单/明细一致、Lead 报告的订单/商品/无删除/无既有数据异常结论与 HTTP 证据自洽、dev 库声明未连接。",
+    "http-checks.json 的 HTTP 断言状态单独记录在 httpChecks 字段，不被审计合并覆盖或改写。",
+    "库存按 Lead 校正后的真实审计值校验：seed 初始 50；商品 233 = 50 - 2(订单340) + 1(过期单337 被 40908 超时取消时回补；该订单为 Lead 直插、建单时未扣库) = 49；商品 234 = 50 - 1(订单341) = 49。",
+    "dev 库 cake_order_system 未被本联调使用（Lead 只读核对未变），本文件不包含任何数据库密码或 JWT。"
+  ]
+}

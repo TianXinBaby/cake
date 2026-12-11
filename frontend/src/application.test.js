@@ -57,7 +57,7 @@ describe('Vue 基础初始化', () => {
     expect(router.currentRoute.value.path).toBe('/')
     expect(router.currentRoute.value.query.phase).toBe('1')
     expect(router.getRoutes().map((route) => route.path).sort())
-      .toEqual(['/', '/admin', '/admin/merchants', '/admin/users', '/checkout', '/login', '/merchant',
+      .toEqual(['/', '/admin', '/admin/dashboard', '/admin/merchants', '/admin/orders', '/admin/users', '/checkout', '/login', '/merchant',
         '/merchant/categories', '/merchant/dashboard', '/merchant/orders', '/merchant/products', '/merchants', '/merchants/:id', '/orders/mine', '/profile', '/register', '/shop/:merchantId',
         '/shop/products/:id'])
   })

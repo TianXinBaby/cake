@@ -1,0 +1,4051 @@
+{
+  "result": "PASS",
+  "apiMode": "REAL HTTP backend + REAL MySQL isolated test DB; no mock adapter",
+  "siteUrl": "http://127.0.0.1:5173",
+  "backendUrl": "http://127.0.0.1:8080",
+  "browser": "Chrome/158.0.8127.108",
+  "startedAt": "2026-12-11T11:32:17.547Z",
+  "finishedAt": "2026-12-11T11:33:15.262Z",
+  "checks": [
+    "R1: 顾客1 通过真实登录表单输入手机号与密码",
+    "R1: 顾客1 真实 UI 登录成功并进入 /merchants",
+    "R1: 商家列表展示联调商家",
+    "R1: 顾客公共会话栏存在退出登录入口",
+    "R1: 从商家列表进入联调店铺详情页",
+    "R1: 进入本店商品列表并找到 fixture 商品",
+    "R1: 打开 fixture 商品详情页",
+    "R1: 加入选购后进入 /checkout",
+    "R1: 填写配送联系人、电话与地址",
+    "R2: 商家真实 UI 登录并进入 /merchant/orders",
+    "R2: 商家自动刷新 DOM 契约齐全（toggle/last-updated/waiting-count）",
+    "R2: 商家首轮自动刷新建立待接单基线",
+    "R1: 提交订单后跳转 /orders/mine?created=<订单ID>",
+    "R1: 订单卡 data-order-id 与 created 参数一致",
+    "R1: 顾客自动刷新 DOM 契约齐全（refresh-status/last-updated/refresh-orders/order-card/status）",
+    "R1: 已从 Network.requestWillBeSent 捕获真实 Authorization Bearer",
+    "R1: 新订单后端详情 HTTP 200 / code 200",
+    "R1: 订单卡显示后端返回的金额",
+    "R1: 新订单后端状态 0/待付款",
+    "R1: 订单卡状态块显示后端 statusName 待付款",
+    "R1: 模拟支付确认弹窗出现",
+    "R1: 后端支付后状态 7/待接单",
+    "R1: 顾客订单卡显示后端 statusName「待接单」",
+    "R10: 支付成功后订单卡不再包含「模拟支付」「取消订单」按钮",
+    "R10: 支付成功未触发全局错误消息",
+    "R2: 商家 3 秒自动刷新发现顾客刚支付的待接单订单",
+    "R2: 商家发现耗时已记录（毫秒）",
+    "R2: 商家待接单数量增加",
+    "R2: 商家新待接单提醒出现且唯一",
+    "R2: 接单确认弹窗出现",
+    "R3: 商家接单完成到顾客 DOM 更新耗时已记录",
+    "R3: 顾客页 ≤6 秒自动变为待制作",
+    "R3: 顾客页恰好 1 条该订单状态更新提醒",
+    "R3: 提醒状态为后端 statusName 待制作",
+    "R3: 提醒文本含「待制作」与「商家已接单」语义",
+    "R3: 顾客页未发生任何手动操作（仅等待自动刷新）",
+    "R4: 商家开始制作后顾客 ≤6 秒自动显示「制作中」",
+    "R4: 开始制作后累计 2 条提醒（每次变化 1 条，无重复）",
+    "R4: 制作中提醒文本含后端 statusName 与商家开始制作语义",
+    "R4: dispatch 之前「查看明细」已打开",
+    "R4: 商家确认配送后顾客 ≤6 秒自动显示「配送中」",
+    "R4: dispatch 后订单明细仍保持打开",
+    "R4: 明细时间线出现「开始配送」事件",
+    "R4: 「开始配送」事件包含服务器时间",
+    "R4: 确认配送后累计 3 条提醒（每次变化 1 条，无重复）",
+    "R4: 配送中提醒文本含开始配送语义",
+    "R4: 商家确认送达后顾客 ≤6 秒自动显示「已完成」",
+    "R4: 完成后累计 4 条提醒（accept/start/dispatch/complete 各 1 条）",
+    "R4: 完成提醒文本含后端 statusName 与订单已完成语义",
+    "R4: complete 后订单明细仍保持打开",
+    "R4: 明细时间线出现「订单完成」事件",
+    "R5: 完成后 ≥5 秒该订单提醒仍为每个状态变化 1 条（累计 4 条）",
+    "R5: 四次状态变化 1/5/2/3 各提醒恰好 1 次",
+    "R5: 「已完成」提醒唯一且文本正确",
+    "R5: 完成后订单卡保持已完成状态",
+    "R6: 状态筛选已设为「已完成」",
+    "R6: 筛选查询产生真实 GET /api/orders",
+    "R6: 筛选查询携带 status=3",
+    "R6: ≥2 个轮询周期后自动刷新请求仍携带 status=3",
+    "R6: 等待后筛选控件值未变",
+    "R6: 等待后 URL 未被重置",
+    "R6: 恢复「全部状态」后查询请求不含 status",
+    "R6: 筛选控件已恢复「全部状态」",
+    "R6: 恢复后自动轮询同样保持全部状态",
+    "R6: 恢复后 URL 仍未被重置",
+    "R7: 页面上下文模拟 document.visibilityState=hidden（DOM 模拟，非操作系统切窗）",
+    "R7: [data-refresh-status] 体现自动刷新已暂停",
+    "R7: 隐藏后 4 秒内无新的 GET /api/orders 轮询请求",
+    "R7: 恢复 document.visibilityState=visible",
+    "R7: 恢复 visible 后 1.5 秒内出现新的 GET /api/orders 请求",
+    "R7: 恢复后 [data-last-updated] 文本更新",
+    "R8: CDP 离线后出现行内自动刷新错误提示 [data-refresh-error]",
+    "R8: 行内错误提示包含刷新失败语义",
+    "R8: 行内刷新错误提示唯一（无重复元素）",
+    "R8: 离线期间全局错误消息 ≤1 条（未重复弹全局 el-message）",
+    "R8: 恢复在线后 ≤6 秒行内错误消失且最近更新时间继续更新",
+    "R8: 断网期间无未捕获 JavaScript 异常",
+    "R8: 断网期间无未处理的 Promise 拒绝",
+    "R8: 恢复后仍停留 /orders/mine 且会话保持",
+    "R9: 点击 [data-refresh-orders] 产生真实 GET /api/orders",
+    "R9: 手动刷新后 [data-last-updated] 变化",
+    "R9: 手动刷新触发新的列表读取",
+    "R10: 已完成订单卡状态 3/已完成",
+    "R10: 订单卡不再出现「模拟支付」「取消订单」按钮",
+    "R10: 顾客端下单写请求仅 1 次",
+    "R10: 顾客端支付写请求仅 1 次且来自真实 UI 点击",
+    "R10: 顾客端无取消写请求",
+    "R10: 顾客端无 PATCH 改状态写请求",
+    "R10: 支付后轮询未产生任何写请求",
+    "R10: 商家写请求全部来自真实 UI 操作（accept 1 + status 3）",
+    "R10: 商家写请求均命中本订单",
+    "R11: fixture 超时未付订单卡存在且初始为待付款",
+    "R11: 页面上下文携带真实 Bearer 请求超时订单支付返回 HTTP 409",
+    "R11: 超时支付业务 code 为 40908",
+    "R11: 40908 响应不返回订单支付成功数据",
+    "R11: 手动刷新后超时订单卡显示「已取消」",
+    "R11: 已取消订单卡无「模拟支付」按钮",
+    "R11: 40908 后 GET 详情 status=4",
+    "R11: 40908 后 cancelReason=UNPAID_TIMEOUT",
+    "R11: 40908 后 allowedActions 为空",
+    "R11: 未发起第二次支付请求（仅本次 40908 探针）",
+    "R11: 40908 场景无未捕获 JavaScript 异常",
+    "R12: customer2 在第二个真实浏览器标签页完成 UI 登录",
+    "R12: customer2 访问 customer1 订单详情返回 HTTP 404",
+    "R12: 越权详情业务 code 为 40402",
+    "R12: 越权详情响应无订单数据",
+    "R12: customer2 的订单列表不显示 customer1 订单",
+    "R12: customer1 订单卡与后端本人订单完全一致",
+    "R12: customer1 页面不出现 customer2 手机号或昵称",
+    "R14: 390x844 顾客订单页仍渲染订单卡",
+    "R13: 公共退出登录后回到 /login",
+    "R13: 退出登录后静置 4 秒无新的 GET /api/orders 请求",
+    "R13: 退出前后请求计数已记录",
+    "R13: 退出后订单数据已从页面移除",
+    "R14: 无未捕获 JavaScript 异常",
+    "R14: 无未处理的 Promise 拒绝",
+    "R14: 无 Vue/组件 console warning 或 error",
+    "R14: 所有 /api 请求均经真实 Vite 代理（127.0.0.1:5173）",
+    "R14: 双端 Network 记录已采集（顾客+商家）",
+    "R14: 真实 API 模式已声明"
+  ],
+  "failures": [],
+  "timingsMs": {
+    "scenario_R1a-customer-login-select-checkout_ms": 2110,
+    "merchantBaselineWaiting": 0,
+    "scenario_R2a-merchant-login-baseline_ms": 1565,
+    "customerSubmitToPaidMs": 612,
+    "scenario_R1b-submit-order-payment_ms": 777,
+    "merchantDiscoveryAfterCustomerPayMs": 2194,
+    "merchantAcceptToCustomerDomMs": 1636,
+    "merchantAcceptDetectionMinusMerchantMs": 1634,
+    "scenario_R2b-R3-merchant-discovery-and-accept_ms": 4471,
+    "merchantStartToCustomerDomMs": 697,
+    "merchantDispatchToCustomerDomMs": 1217,
+    "merchantCompleteToCustomerDomMs": 310,
+    "scenario_R4-merchant-lifecycle-and-detail_ms": 7062,
+    "noticeDedupeWaitMs": 6503,
+    "scenario_R5-notice-dedupe_ms": 6679,
+    "scenario_R6-filter-retention_ms": 12196,
+    "hiddenWindowMs": 4000,
+    "visibleResumeRequestMs": 5,
+    "scenario_R7-visibility-pause-resume_ms": 5839,
+    "offlineErrorVisibleMs": 1064,
+    "offlineRecoveryMs": 326,
+    "scenario_R8-network-offline-recovery_ms": 5412,
+    "manualRefreshMs": 658,
+    "scenario_R9-manual-refresh_ms": 811,
+    "scenario_R10-allowed-actions-write-audit_ms": 157,
+    "expiredPaymentResponseMs": 15,
+    "scenario_R11-expired-payment-40908_ms": 1350,
+    "scenario_R12-non-owner-isolation_ms": 2807,
+    "scenario_R14-responsive-390_ms": 1284,
+    "logoutQuietWindowMs": 4200,
+    "scenario_R13-logout-cleanup_ms": 4436,
+    "scenario_R14-final-error-and-network-checks_ms": 2
+  },
+  "screenshots": [
+    "chrome-R1a-login-form.png",
+    "chrome-R1a-login-filled.png",
+    "chrome-R1a-merchants-list.png",
+    "chrome-R1a-merchant-detail.png",
+    "chrome-R1a-shop-products.png",
+    "chrome-R1a-product-detail.png",
+    "chrome-R1a-checkout-filled.png",
+    "chrome-R2a-merchant-baseline.png",
+    "chrome-R1b-order-created.png",
+    "chrome-R1b-payment-confirm-dialog.png",
+    "chrome-R1b-order-paid.png",
+    "chrome-R2b-merchant-waiting-order.png",
+    "chrome-R2b-merchant-accept-dialog.png",
+    "chrome-R3-customer-accepted.png",
+    "chrome-R4-merchant-start-dialog.png",
+    "chrome-R4-customer-making.png",
+    "chrome-R4-customer-detail-before-dispatch.png",
+    "chrome-R4-merchant-dispatch-dialog.png",
+    "chrome-R4-customer-dispatching-detail.png",
+    "chrome-R4-merchant-complete-dialog.png",
+    "chrome-R4-customer-completed-detail.png",
+    "chrome-R4-merchant-completed-row.png",
+    "chrome-R5-customer-dedupe.png",
+    "chrome-R6-customer-filter-completed.png",
+    "chrome-R6-customer-filter-restored.png",
+    "chrome-R7-customer-hidden-simulated.png",
+    "chrome-R7-customer-visible-resumed.png",
+    "chrome-R8-customer-offline.png",
+    "chrome-R8-customer-recovered.png",
+    "chrome-R9-customer-manual-refresh.png",
+    "chrome-R10-customer-allowed-actions.png",
+    "chrome-R11-customer-expired-cancelled.png",
+    "chrome-R12-customer2-orders.png",
+    "chrome-R14-customer-orders-390x844.png",
+    "chrome-R13-login-after-logout.png"
+  ],
+  "network": [
+    {
+      "page": "customer",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/auth/login",
+      "status": 200,
+      "failed": false,
+      "authorized": false,
+      "ts": "2026-12-11T11:32:18.904Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchants?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:18.993Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchants/663",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:19.122Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/categories?merchantId=663",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:19.130Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/products?merchantId=663&page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:19.130Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/products?merchantId=663&page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:19.306Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/categories?merchantId=663",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:19.306Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchants/663",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:19.306Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/products/233",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:19.521Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/users/me",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:19.704Z"
+    },
+    {
+      "page": "merchant",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/auth/login",
+      "status": 200,
+      "failed": false,
+      "authorized": false,
+      "ts": "2026-12-11T11:32:21.431Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/users/me",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.496Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.529Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.556Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.556Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.557Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.557Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.574Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.574Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.574Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.574Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.588Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/338",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.589Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.601Z"
+    },
+    {
+      "page": "customer",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/orders",
+      "status": 201,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:21.988Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/users/me",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.016Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.039Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.078Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.081Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.082Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.082Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.086Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.102Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.102Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.102Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.102Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.125Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.128Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.149Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.150Z"
+    },
+    {
+      "page": "customer",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/orders/348/payment",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.487Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.510Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.526Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.526Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.526Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.526Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.546Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.546Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.546Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.546Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.569Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.569Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.572Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:22.585Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.603Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.618Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.629Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.640Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.650Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.660Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.671Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.682Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.692Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.702Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.712Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.723Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:24.734Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.173Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.183Z"
+    },
+    {
+      "page": "merchant",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348/accept",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.395Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.414Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.425Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.425Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.426Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.426Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.445Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.445Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.445Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.445Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.464Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:25.464Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.031Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.043Z"
+    },
+    {
+      "page": "merchant",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348/status",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.514Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.533Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.546Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.546Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.546Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.546Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.562Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.562Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.562Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.563Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.582Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.582Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.609Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.619Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.628Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.637Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.647Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.657Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.667Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.678Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.688Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.697Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.707Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:27.715Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:28.177Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:28.193Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:28.471Z"
+    },
+    {
+      "page": "merchant",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348/status",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:29.998Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.018Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.030Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.030Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.030Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.030Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.048Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.048Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.048Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.048Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.065Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.065Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.606Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.616Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.626Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.636Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.645Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.655Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.664Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.673Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.682Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.692Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.701Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:30.712Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:31.183Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:31.195Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:31.208Z"
+    },
+    {
+      "page": "merchant",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348/status",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.719Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.740Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.755Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.755Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.755Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.756Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.773Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.773Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.773Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.773Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.790Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:32.791Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.033Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.046Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.059Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.613Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.625Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.635Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.645Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.657Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.667Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.677Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.687Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.697Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.707Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.717Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:33.730Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:34.170Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:34.183Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:34.196Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.610Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.683Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.693Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.703Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.713Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.723Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.733Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.743Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.754Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.765Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.776Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:36.786Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:37.174Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:37.186Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:37.196Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:38.046Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:38.058Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:38.069Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.603Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.612Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.622Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.631Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.641Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.651Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.660Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.670Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.680Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.689Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.699Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:39.708Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:40.168Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:40.180Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:40.189Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10&status=3",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:41.120Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:41.131Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:41.132Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:41.132Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:41.132Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:41.148Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.611Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.625Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.636Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.647Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.657Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.667Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.677Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.689Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.699Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.710Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.720Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:42.730Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10&status=3",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:43.174Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:43.183Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.605Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.614Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.622Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.630Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.637Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.645Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.653Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.661Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.668Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.676Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.683Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:45.691Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10&status=3",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:46.167Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:46.177Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.614Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.624Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.634Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.644Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.655Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.666Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.674Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.677Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.686Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.691Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.691Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.691Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.691Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.698Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.707Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.717Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.717Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.717Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.717Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.717Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.730Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.740Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.740Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.755Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.766Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:48.777Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:49.174Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:49.184Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:49.197Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.602Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.614Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.625Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.636Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.646Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.657Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.666Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.676Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.686Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.695Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.705Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:51.715Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:52.166Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:52.177Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:52.187Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.045Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.058Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.070Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.616Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.627Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.639Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.649Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.659Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.669Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.680Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.690Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.699Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.709Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.719Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:54.729Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.608Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.618Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.627Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.637Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.646Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.655Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.664Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.674Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.683Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.693Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.702Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:57.711Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:58.716Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:58.728Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:32:58.738Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": null,
+      "failed": true,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.037Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.613Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.623Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.633Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.643Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.653Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.664Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.675Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.685Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.694Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.703Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.713Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:00.723Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": null,
+      "failed": true,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:01.179Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.611Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.620Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.627Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.635Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.644Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.652Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.660Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.668Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.677Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.685Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.693Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:03.701Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:04.172Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:04.182Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:04.192Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:04.419Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:04.428Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:04.437Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.041Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.050Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.059Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/338",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.380Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/337",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.389Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.397Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.406Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.414Z"
+    },
+    {
+      "page": "customer",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/orders/346/payment",
+      "status": 409,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.424Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.452Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.463Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.472Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:05.551Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.608Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.617Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.626Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.635Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.643Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.652Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.726Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.726Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.727Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.727Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.728Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:06.728Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:07.171Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:07.180Z"
+    },
+    {
+      "page": "customer2",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/auth/login",
+      "status": 200,
+      "failed": false,
+      "authorized": false,
+      "ts": "2026-12-11T11:33:07.750Z"
+    },
+    {
+      "page": "customer2",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchants?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:07.829Z"
+    },
+    {
+      "page": "customer2",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 404,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:08.122Z"
+    },
+    {
+      "page": "customer2",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/users/me",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:08.184Z"
+    },
+    {
+      "page": "customer2",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:08.202Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.525Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.606Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.614Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.622Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.631Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.639Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.647Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.656Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.664Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.673Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.681Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.689Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:09.697Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:10.165Z"
+    },
+    {
+      "page": "customer",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:10.175Z"
+    },
+    {
+      "page": "customer",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/auth/logout",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:10.835Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=10",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.608Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.619Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/347",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.626Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/344",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.633Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/343",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.642Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/342",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.650Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/341",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.657Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/340",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.665Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/346",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.672Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/345",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.680Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/339",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.687Z"
+    },
+    {
+      "page": "merchant",
+      "method": "GET",
+      "url": "http://127.0.0.1:5173/api/merchant/orders?page=1&size=100&status=7",
+      "status": 200,
+      "failed": false,
+      "authorized": true,
+      "ts": "2026-12-11T11:33:12.694Z"
+    }
+  ],
+  "writes": [
+    {
+      "page": "customer",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/auth/login",
+      "status": 200,
+      "ts": "2026-12-11T11:32:18.904Z",
+      "body": null
+    },
+    {
+      "page": "merchant",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/auth/login",
+      "status": 200,
+      "ts": "2026-12-11T11:32:21.431Z",
+      "body": null
+    },
+    {
+      "page": "customer",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/orders",
+      "status": 201,
+      "ts": "2026-12-11T11:32:21.988Z",
+      "body": null
+    },
+    {
+      "page": "customer",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/orders/348/payment",
+      "status": 200,
+      "ts": "2026-12-11T11:32:22.487Z",
+      "body": {
+        "result": "success"
+      }
+    },
+    {
+      "page": "merchant",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348/accept",
+      "status": 200,
+      "ts": "2026-12-11T11:32:25.395Z",
+      "body": {
+        "expectedStatus": 7
+      }
+    },
+    {
+      "page": "merchant",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348/status",
+      "status": 200,
+      "ts": "2026-12-11T11:32:27.514Z",
+      "body": {
+        "status": 5,
+        "expectedStatus": 1
+      }
+    },
+    {
+      "page": "merchant",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348/status",
+      "status": 200,
+      "ts": "2026-12-11T11:32:29.998Z",
+      "body": {
+        "status": 2,
+        "expectedStatus": 5
+      }
+    },
+    {
+      "page": "merchant",
+      "method": "PATCH",
+      "url": "http://127.0.0.1:5173/api/merchant/orders/348/status",
+      "status": 200,
+      "ts": "2026-12-11T11:32:32.719Z",
+      "body": {
+        "status": 3,
+        "expectedStatus": 2
+      }
+    },
+    {
+      "page": "customer",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/orders/346/payment",
+      "status": 409,
+      "ts": "2026-12-11T11:33:05.424Z",
+      "body": {
+        "result": "success"
+      }
+    },
+    {
+      "page": "customer2",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/auth/login",
+      "status": 200,
+      "ts": "2026-12-11T11:33:07.750Z",
+      "body": null
+    },
+    {
+      "page": "customer",
+      "method": "POST",
+      "url": "http://127.0.0.1:5173/api/auth/logout",
+      "status": 200,
+      "ts": "2026-12-11T11:33:10.835Z",
+      "body": null
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "logs": [
+    {
+      "page": "customer",
+      "source": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "page": "customer",
+      "source": "log-network",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "page": "customer",
+      "source": "log-network",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "page": "customer",
+      "source": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 409 (Conflict)"
+    },
+    {
+      "page": "customer2",
+      "source": "log-network",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "notes": [
+    "R7: 隐藏窗口 2026-12-11T11:32:54.828Z ~ 2026-12-11T11:32:58.828Z，visibilityState 为页面内 DOM 模拟",
+    "R11: fixture.expiredOrderIds[1] 已被前置任务取消，回退使用超时订单 346"
+  ],
+  "coverage": {
+    "R1": {
+      "requirement": "R1",
+      "description": "顾客真实 UI 登录→选店选品→结算下单→模拟支付→待接单",
+      "passedChecks": 20,
+      "failed": false
+    },
+    "R2": {
+      "requirement": "R2",
+      "description": "商家真实 UI 登录→3 秒自动刷新发现待接单→接单确认",
+      "passedChecks": 8,
+      "failed": false
+    },
+    "R3": {
+      "requirement": "R3",
+      "description": "顾客页无手动操作 ≤6 秒自动变待制作且恰好 1 条提醒",
+      "passedChecks": 6,
+      "failed": false
+    },
+    "R4": {
+      "requirement": "R4",
+      "description": "商家 start/dispatch/complete 逐步履约，顾客自动更新，明细与时间线保持打开",
+      "passedChecks": 15,
+      "failed": false
+    },
+    "R5": {
+      "requirement": "R5",
+      "description": "同一状态变化提醒去重（完成后 ≥5 秒仍 1 条）",
+      "passedChecks": 4,
+      "failed": false
+    },
+    "R6": {
+      "requirement": "R6",
+      "description": "分页/状态筛选保留，自动刷新请求携带 status=3",
+      "passedChecks": 10,
+      "failed": false
+    },
+    "R7": {
+      "requirement": "R7",
+      "description": "页面隐藏 DOM 模拟暂停轮询，恢复 visible ≤1.5 秒立即刷新",
+      "passedChecks": 6,
+      "failed": false
+    },
+    "R8": {
+      "requirement": "R8",
+      "description": "CDP 离线异常行内提示唯一，恢复 ≤6 秒消失且继续更新",
+      "passedChecks": 8,
+      "failed": false
+    },
+    "R9": {
+      "requirement": "R9",
+      "description": "手动刷新按钮触发真实 GET /api/orders 并更新时间",
+      "passedChecks": 3,
+      "failed": false
+    },
+    "R10": {
+      "requirement": "R10",
+      "description": "支付后 allowedActions 无支付/取消按钮且轮询不产生写请求",
+      "passedChecks": 11,
+      "failed": false
+    },
+    "R11": {
+      "requirement": "R11",
+      "description": "真实后端 40908 超时支付，刷新后显示已取消且无支付按钮",
+      "passedChecks": 11,
+      "failed": false
+    },
+    "R12": {
+      "requirement": "R12",
+      "description": "customer2 访问 customer1 订单返回 40402 且页面不泄露他人订单",
+      "passedChecks": 7,
+      "failed": false
+    },
+    "R13": {
+      "requirement": "R13",
+      "description": "退出登录后 4 秒无新的 /api/orders 请求",
+      "passedChecks": 4,
+      "failed": false
+    },
+    "R14": {
+      "requirement": "R14",
+      "description": "证据边界、浏览器版本、390x844 响应式与无未捕获异常",
+      "passedChecks": 7,
+      "failed": false
+    }
+  },
+  "fixture": {
+    "merchantId": "663",
+    "productId": "233",
+    "orderId": "348",
+    "expiredOrderId": "346",
+    "phoneSuffixes": {
+      "customer1": "1001",
+      "customer2": "1002",
+      "merchant": "1003"
+    }
+  },
+  "environment": {
+    "viewport": "1366x768",
+    "mobileViewport": "390x844",
+    "realBrowser": "Chrome/158.0.8127.108",
+    "fixtureTransport": "127.0.0.1:3306 dedicated test database (dev DB untouched)",
+    "fixtureDatabase": "cake_order_system_phase2_test",
+    "visibilitySimulation": "document.visibilityState/document.hidden 由页面上下文 Object.defineProperty 覆盖并派发 visibilitychange（DOM 模拟，非操作系统切窗）",
+    "devServerReloadGuard": "拦截 Vite vite-ping WebSocket / SharedWorker，避免 dev server 自动 reload 清空仅存内存的登录会话（只影响开发服务器重连，不影响业务请求）",
+    "cacheDisabledViaCDP": true,
+    "pollingIntervalMs": 3000
+  }
+}
