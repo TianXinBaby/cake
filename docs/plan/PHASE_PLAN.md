@@ -1,5 +1,41 @@
 # Phase 0 至 Phase 13 开发计划
 
+## 实际开发成果与原计划对照（2026-12-12 文档增补）
+
+本计划面向校园与社区的多店订购场景。顾客从一家店选购并模拟支付，商家独立处理本店的制作、配送或自提，平台统一管理店铺与顾客，只读查询订单和统计。实际交付保留五模块、20 项功能、45 个接口、六张核心表和 UI-01～17，另有独立首页，共 18 页。
+
+**阅读顺序**　下文各阶段的“本轮”“当前”和停止点均按原日期理解。原计划的开发顺序和归属见“阶段与接口、页面归属总览”，实际 Phase 8 和 9.1 的跨阶段交付见“实际执行进度与原计划映射”。本节只增补交付差异和验收条件，历史测试均未在本次审查重跑。逐项状态见[完整性审查报告](../../reports/PROJECT_PLAN_COMPLETENESS_AUDIT.md)。
+
+### 阶段交付与技术架构
+
+| 原阶段 | 实际交付及追踪依据 |
+| --- | --- |
+| Phase 0～2 | [需求说明书](../../第5组+肖琳+蛋糕店订单管理系统需求说明书.docx)第 9.2 节登记变更，[分析设计报告](../../Web应用开发项目分析设计报告.docx)第 3～8 章说明实现。前后端分开启动，Vite 代理 `/api`，Spring MVC 控制器经服务和 Mapper 访问 InnoDB。六表、74 列及同店约束由 TC-37 重建核验，正式账号初始化另列。 |
+| Phase 3～8 | 认证、店铺与顾客管理、公开目录、库存、下单、模拟支付、履约和统计按原接口表交付。实际 Phase 8 补齐商家查询和履约，9.1 补齐平台查询及统计。订单按创建时间查询，销售仅按已完成订单的完成时间统计。 |
+| Phase 9～12 | 三端复用公共布局、状态、时间线及图表容器。顾客及共用 9 页、商家 4 页、平台 4 页已接入。早期 UI-06/16/17 待办由 Phase 11、12 承接。Phase 10～12 原报告保留 PARTIAL，真实接口、数据库与页面联调见后续 Phase 13。 |
+| Phase 13 与 13.1 | 先交付 UI-03 补充和独立首页，再完成系统联调。Knife4j 原属 Phase 1 技术准备和 Phase 13 验收，实际由 13.1 补齐。首页和订单提醒扩展交互，不增设 API 或编号页面。 |
+
+[验收环境记录](../../reports/phase13_1-evidence/environment/environment-baseline.md)对应 JDK 18.0.2.1、Node.js 24.20.0（ENV-01）、npm 11.19.0、MySQL 8.0.19。前端以 [package.json](../../frontend/package.json) 和 [application.js](../../frontend/src/application.js) 为准，Vue 3、Vite、Vue Router、Pinia、Element Plus 与 Axios 支撑页面，[statisticsCharts.js](../../frontend/src/merchant/statisticsCharts.js) 接入 ECharts 折线图、柱状图。后端以 [pom.xml](../../backend/pom.xml) 与 Maven Wrapper 为准，Spring Boot 3.5.16、Spring MVC、Spring Security、JWT 和 MyBatis-Plus 3.5.18 承担接口、鉴权及持久化。接口文档版本见下方 Phase 13.1 执行表。
+
+### 补充任务与验收条件
+
+| 任务及入口 | 验收时核对的行为 | 实现与历史验收 |
+| --- | --- | --- |
+| Phase 13 独立首页 `/` | 品牌 Banner、顾客导航、服务介绍、店铺与页脚齐全。推荐和搜索均读 API-33 的启用店铺，能进入详情，空结果、失败、重试可区分。移动端菜单、搜索、卡片可用，保留角色入口和权限提示。 | [路由](../../frontend/src/router/index.js)、[HomeView.vue](../../frontend/src/views/shop/HomeView.vue)、[HomeView.test.js](../../frontend/src/views/shop/HomeView.test.js)；[首页专项](../../reports/HOME_PAGE_REPORT.md)与最终矩阵的首页六格。 |
+| Phase 13 补充 UI-03 `/orders/mine` | 默认每 3 秒只读调用 API-23/24。顾客打开详情后，商家接单，列表、详情、状态及时间线应随下轮读取同步。同一订单同一状态转换只提醒一次，退出后停止，不覆盖筛选、分页或支付取消草稿。 | [MyOrdersView.vue](../../frontend/src/views/shop/MyOrdersView.vue)、[变化去重](../../frontend/src/shop/orderRefresh.js)、[页面测试](../../frontend/src/shop/ordersRefresh.test.js)；[顾客专项](../../reports/PHASE_13_REPORT.md)。 |
+| Phase 11 UI-05 `/merchant/orders` | 默认每 3 秒刷新本店订单。独立分页读取状态 7，首轮静默，此后按订单 ID 提醒一次。提示音须主动开启，音频不可用仍显示文字。后台读取保留拒单原因和自提核对草稿。 | [OrdersView.vue](../../frontend/src/views/merchant/OrdersView.vue)、[待接单队列](../../frontend/src/merchant/orderMonitor.js)、[提示音](../../frontend/src/merchant/orderSound.js)、[刷新测试](../../frontend/src/merchant/orderRefresh.test.js)；[商家报告](../../reports/PHASE_11_REPORT.md)。 |
+| Phase 8 专项及 Phase 11 UI-04 | 库存调整使用 `delta` 与 `expectedStock`。40911 后重读最新库存，读取失败不能沿用旧值重提。履约取消回补超限按 DEC-01 整笔回滚。 | [ProductsView.vue](../../frontend/src/views/merchant/ProductsView.vue)、[库存测试](../../frontend/src/merchant/merchantCatalog.test.js)；[履约验收](../../reports/PHASE_8_FINAL_ACCEPTANCE.md)、TC-11/24。 |
+| Phase 12 UI-14～17 | 商家账号和店铺一起创建，店铺启停与 CUSTOMER 启停分开。平台订单列表与详情始终 `allowedActions=[]`，保留下单店名及商品快照。全平台或指定店铺可查日月销售、订单量及热销前十，停店保留历史。 | [平台页面](../../frontend/src/views/admin)、[只读封装](../../frontend/src/api/adminOrders.js)、[后端只读服务](../../backend/src/main/java/com/cake/platform/service/order/AdminOrderService.java)；[平台报告](../../reports/PHASE_12_REPORT.md)、TC-18/29～32/39～42/46。 |
+
+两端订单页共用 [orderMonitor.js](../../frontend/src/composables/orderMonitor.js)。HTTP 只读轮询以 3 秒为默认周期，隐藏暂停，恢复可见立即刷新，离页或退出清理定时器。取消在途请求并校验响应版本，避免旧数据覆盖。轮询可能漏掉短暂状态，未提供 WebSocket/SSE 推送或跨页原子快照。
+
+### 接口文档、验收与交付边界
+
+- **Phase 13.1 兼容处理**　[兼容配置](../../backend/src/main/java/com/cake/platform/docs/Knife4jCompatibilityConfiguration.java)说明 Knife4j 4.5.0 期望 `getGroupConfigs()` 返回 List，springdoc 2.9.1 返回 Set。排除旧版后替换不兼容的定制钩子，跳过分组扩展元数据，避免 `NoSuchMethodError` 导致文档 500。保留标准 OpenAPI 与 JWT 在线调试。验收同时核对 [45 个操作](../../reports/phase13_1-evidence/knife4j/api-matrix.md)、[生产配置关闭记录](../../reports/phase13_1-evidence/environment/prod-closure-http.json)和[专项报告](../../reports/PHASE_13_1_KNIFE4J_REPORT.md)。升级后移除补偿仍是待办。
+- **测试口径**　下表的最终数字取自 2026-12-11。由[通用场景](../../reports/phase13_1-evidence/acceptance/run-summary.md)合并 [TC-34 万单计时](../../reports/phase13_1-evidence/performance/summary.md)、[TC-36 浏览器矩阵](../../reports/phase13_1-evidence/browser/summary.md)和 TC-37 专项。三种视口为 1366×768、1920×1080、390×844。历史报告建议课程验收 PASS，待负责人审核。矩阵不能证明真机、系统切窗或逐页响应后 1 秒反馈，后者独立计时证据不足。
+- **已确认口径**　按[批准记录](../../reports/PHASE_9_1_REPORT.md)与 [StatisticsMapper](../../backend/src/main/java/com/cake/platform/mapper/StatisticsMapper.java)，REQ-Q08 仅排行店名取当前值，商品名和规格取区间内最新完成明细。REQ-Q04 超时优先，DEC-01 长期容量不足为已接受边界。ACCEPTED-POLICY-01 适用于下单电话，不新增大陆手机号正则，保留数据库约束和注册规则。
+- **待交付**　[TODO](../../TODO.md) 中的分包优化、分页一致性、轮询限制和 KN-04 商家账号启停决策继续保留。正式数据库、账号种子、域名、HTTPS 证书、生产密钥注入及正式部署尚无完成依据。此次仅同步文档，等待负责人审核。
+
 ## 当前执行授权与停止点：Phase 13.1 最终闭环（2026-12-11）
 
 负责人本轮授权补齐 TC-37 的 Knife4j/OpenAPI 在线接口调试，并在最终版本上完成完整回归与文档闭环。授权范围：最小范围修改 `backend/pom.xml`（knife4j/springdoc 依赖）、接口文档配置与 45 个接口的文档注解、安全配置中的文档路径、应用配置中的文档开关及对应测试；不重新开发首页或已有业务功能，不改六表/业务规则/前端业务代码，不执行生产部署、不安装无关依赖、不执行 Git 写操作。代码基线 `main` @ `b2c12304b7a890b06e22268f1cddd738fd73c218`；本轮全程只读 Git。原计划 Phase 0～13 编号与页面归属保留。
