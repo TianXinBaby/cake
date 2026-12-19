@@ -1,47 +1,151 @@
--- 课程演示种子（可提交，非生产数据）。
--- 前置：MySQL 8.0.x，已按 database/schema、indexes、constraints 初始化六张表。
--- 演示账号：13900000001（MERCHANT）。密码不写入仓库，由项目负责人在小组内单独提供。
--- 账号密码使用 BCrypt 哈希存储；请勿把本文件用于公网或生产环境。
--- 若演示账号已存在，本脚本会在第一条插入处失败并停止，不会覆盖已有数据。
+-- 本地演示库演示数据重置脚本（可提交，非生产数据）。
+-- 适用于已按 database/schema、database/indexes、database/constraints 初始化的本地 MySQL 8.0 数据库。
+-- 注意：本脚本会先清空全部六张业务表并重置自增主键，再写入本套演示数据；仅用于本地演示库。
+-- 账号（账号=手机号）：18100000001 平台管理员；18100000002-18100000003 用户；
+-- 18100000004-18100000006 商家，其中 18100000006 账号及其店铺、分类、商品停用/下架。
+-- 六个账号统一使用约定的演示密码；本脚本仅保存六份不同的 BCrypt 散列，不保存明文密码。
+-- 数据规模：6 个账号、3 家店铺、9 个分类、18 个商品、15 个订单、21 条订单明细。
+-- 商品图片均引用项目自带图片：/images/cake-01.png 至 /images/cake-08.png。
+-- 未完成订单的创建时间和事件时间以执行脚本时的数据库时间往前推算，保持状态时序可演示。
+-- 若需仅删除本套演示数据，使用配套的 06_remove_demo_seed.sql。
 
 SET NAMES utf8mb4;
+SET time_zone = '+08:00';
+
+-- 清空全部现有业务数据并重置自增主键；仅在本地演示库执行。
+SET @OLD_FOREIGN_KEY_CHECKS = @@FOREIGN_KEY_CHECKS;
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE cake_order_item;
+TRUNCATE TABLE cake_order;
+TRUNCATE TABLE cake_product;
+TRUNCATE TABLE cake_category;
+TRUNCATE TABLE cake_merchant;
+TRUNCATE TABLE sys_user;
+SET FOREIGN_KEY_CHECKS = @OLD_FOREIGN_KEY_CHECKS;
+
+-- 待付款和进行中订单使用执行时刻，避免演示数据刚写入就跨过支付截止时间。
+SET @seed_now = CURRENT_TIMESTAMP(3);
+SET @o1_create = DATE_SUB(@seed_now, INTERVAL 5 MINUTE);
+SET @o1_expire = DATE_ADD(@o1_create, INTERVAL 30 MINUTE);
+SET @o2_create = DATE_SUB(@seed_now, INTERVAL 35 MINUTE);
+SET @o2_expire = DATE_ADD(@o2_create, INTERVAL 30 MINUTE);
+SET @o2_pay = DATE_ADD(@o2_create, INTERVAL 2 MINUTE);
+SET @o3_create = DATE_SUB(@seed_now, INTERVAL 120 MINUTE);
+SET @o3_expire = DATE_ADD(@o3_create, INTERVAL 30 MINUTE);
+SET @o3_pay = DATE_ADD(@o3_create, INTERVAL 2 MINUTE);
+SET @o3_accept = DATE_ADD(@o3_create, INTERVAL 15 MINUTE);
+SET @o4_create = DATE_SUB(@seed_now, INTERVAL 180 MINUTE);
+SET @o4_expire = DATE_ADD(@o4_create, INTERVAL 30 MINUTE);
+SET @o4_pay = DATE_ADD(@o4_create, INTERVAL 2 MINUTE);
+SET @o4_accept = DATE_ADD(@o4_create, INTERVAL 10 MINUTE);
+SET @o4_start = DATE_ADD(@o4_create, INTERVAL 30 MINUTE);
+SET @o5_create = DATE_SUB(@seed_now, INTERVAL 240 MINUTE);
+SET @o5_expire = DATE_ADD(@o5_create, INTERVAL 30 MINUTE);
+SET @o5_pay = DATE_ADD(@o5_create, INTERVAL 2 MINUTE);
+SET @o5_accept = DATE_ADD(@o5_create, INTERVAL 10 MINUTE);
+SET @o5_start = DATE_ADD(@o5_create, INTERVAL 30 MINUTE);
+SET @o5_delivery = DATE_ADD(@o5_create, INTERVAL 120 MINUTE);
+SET @o6_create = DATE_SUB(@seed_now, INTERVAL 300 MINUTE);
+SET @o6_expire = DATE_ADD(@o6_create, INTERVAL 30 MINUTE);
+SET @o6_pay = DATE_ADD(@o6_create, INTERVAL 2 MINUTE);
+SET @o6_accept = DATE_ADD(@o6_create, INTERVAL 10 MINUTE);
+SET @o6_start = DATE_ADD(@o6_create, INTERVAL 30 MINUTE);
+SET @o6_ready = DATE_ADD(@o6_create, INTERVAL 180 MINUTE);
+
 START TRANSACTION;
 
-INSERT INTO sys_user (username, password, nickname, phone, role, status, token_version, login_fail_count)
-VALUES ('13900000001',
-        '$2a$10$Dx4UAGa6u0O3wyKXMUcwUOTG52BH.DwQBjmYYG48CJDSfBrnEpt9e',
-        '奶油星球店主', '13900000001', 'MERCHANT', 1, 0, 0);
-SET @uid = LAST_INSERT_ID();
+-- 六个账号：1 平台管理员、2 个用户、3 个商家（最后一个账号及其店铺禁用/停用）。
+INSERT INTO sys_user (id, username, password, nickname, phone, role, status, token_version, login_fail_count, locked_until, create_time, update_time) VALUES
+(1, '18100000001', '$2a$10$CU.I5Jro3yay7VdKhS.dXeDCV2C4hEsY0Mm8AkW.dWv1bc5XH6GbO', '平台管理员', '18100000001', 'ADMIN', 1, 0, 0, NULL, '2026-12-01 09:00:00.000', '2026-12-01 09:00:00.000'),
+(2, '18100000002', '$2a$10$KmyPbS8rLrDlWYq1r/SAJ.wHv/RiUlTh72tOt8P/sX0wA0LH6i1yC', '林小满', '18100000002', 'CUSTOMER', 1, 0, 0, NULL, '2026-12-01 09:00:00.000', '2026-12-01 09:00:00.000'),
+(3, '18100000003', '$2a$10$ixg0z5A6BF0K/oBvlTlZCeguAGQKVTxsgxs5G/f7sfFyBVHmeIuQS', '周可可', '18100000003', 'CUSTOMER', 1, 0, 0, NULL, '2026-12-01 09:00:00.000', '2026-12-01 09:00:00.000'),
+(4, '18100000004', '$2a$10$mhfRmqPF3HYS7Sp4FtbePu8QN4uNtFOF/fIhuriu/lM426PiadnR.', '奶油星球店主', '18100000004', 'MERCHANT', 1, 0, 0, NULL, '2026-12-01 09:00:00.000', '2026-12-01 09:00:00.000'),
+(5, '18100000005', '$2a$10$aYQ2k5095lIJruB3Bisoc.Zz5fVxhI2ytzI9Jeq2br2fWof1nHA8a', '麦香小筑店主', '18100000005', 'MERCHANT', 1, 0, 0, NULL, '2026-12-01 09:00:00.000', '2026-12-01 09:00:00.000'),
+(6, '18100000006', '$2a$10$FwIATwdMg5o8N5cL9H4SxO6hPomhU39ypEkyXc9LYOmM.bdlCoZ3S', '甜度研究所店主', '18100000006', 'MERCHANT', 0, 0, 0, NULL, '2026-12-01 09:00:00.000', '2026-12-19 09:30:00.000');
 
-INSERT INTO cake_merchant (user_id, name, phone, address, description, status)
-VALUES (@uid, '奶油星球', '18800188800', '星空',
-        '主打创意动物奶油蛋糕，坚持每日新鲜现做，打造舌尖上的甜蜜小星球。', 1);
-SET @shop = LAST_INSERT_ID();
+INSERT INTO cake_merchant (id, user_id, name, phone, address, description, status, create_time, update_time) VALUES
+(1, 4, '奶油星球', '18100000004', '杭州市西湖区文三路88号', '主打动物奶油蛋糕，坚持每日新鲜现做，记录每一个甜蜜时刻。', 1, '2026-12-01 09:05:00.000', '2026-12-01 09:05:00.000'),
+(2, 5, '麦香小筑', '18100000005', '杭州市拱墅区湖墅南路126号', '社区手作烘焙店，用心制作每日新鲜蛋糕与下午茶甜点。', 1, '2026-12-01 09:05:00.000', '2026-12-01 09:05:00.000'),
+(3, 6, '甜度研究所', '18100000006', '杭州市滨江区江南大道520号', '低糖慕斯与季节限定甜品工作室，门店升级中，暂停营业。', 0, '2026-12-01 09:05:00.000', '2026-12-19 09:30:00.000');
 
-INSERT INTO cake_category (merchant_id, name, sort, status) VALUES
-(@shop, '奶油蛋糕', 0, 1),
-(@shop, '慕斯蛋糕', 1, 1),
-(@shop, '芝士蛋糕', 2, 1),
-(@shop, '节日限定', 3, 1);
+INSERT INTO cake_category (id, merchant_id, name, sort, status, create_time, update_time) VALUES
+(1, 1, '奶油蛋糕', 0, 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(2, 1, '慕斯蛋糕', 1, 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(3, 1, '芝士蛋糕', 2, 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(4, 1, '节日限定', 3, 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(5, 2, '鲜奶蛋糕', 0, 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(6, 2, '慕斯芝士', 1, 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(7, 2, '手工千层', 2, 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(8, 3, '低糖慕斯', 0, 0, '2026-12-01 09:15:00.000', '2026-12-19 09:30:00.000'),
+(9, 3, '季节限定', 1, 0, '2026-12-01 09:15:00.000', '2026-12-19 09:30:00.000');
 
-SET @cream = (SELECT id FROM cake_category WHERE merchant_id = @shop AND name = '奶油蛋糕');
-SET @mousse = (SELECT id FROM cake_category WHERE merchant_id = @shop AND name = '慕斯蛋糕');
-SET @cheese = (SELECT id FROM cake_category WHERE merchant_id = @shop AND name = '芝士蛋糕');
-SET @festival = (SELECT id FROM cake_category WHERE merchant_id = @shop AND name = '节日限定');
+INSERT INTO cake_product (id, merchant_id, category_id, name, spec, price, stock, image, description, status, create_time, update_time) VALUES
+(1, 1, 1, '经典草莓奶油蛋糕', '6寸', '128.00', 32, '/images/cake-01.png', '新鲜草莓搭配动物淡奶油，口感清甜不腻', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(2, 1, 1, '巧克力熔岩蛋糕', '4寸', '68.00', 15, '/images/cake-02.png', '浓郁黑巧流心，入口绵密，甜而不腻', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(3, 1, 2, '芒果慕斯蛋糕', '6寸', '138.00', 24, '/images/cake-03.png', '新鲜芒果果茸制作，轻盈慕斯入口即化', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(4, 1, 2, '提拉米苏', '4寸', '78.00', 18, '/images/cake-04.png', '经典意式风味，咖啡香气与马斯卡彭奶酪交融', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(5, 1, 3, '原味重芝士蛋糕', '6寸', '118.00', 0, '/images/cake-05.png', '醇厚芝士香，口感绵密浓郁', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(6, 1, 1, '红丝绒蛋糕', '6寸', '148.00', 10, '/images/cake-06.png', '红丝绒蛋糕胚搭配奶油芝士霜，颜值与口感兼具', 0, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(7, 1, 4, '圣诞姜饼限定蛋糕', '6寸', '168.00', 5, '/images/cake-07.png', '节日限定，姜饼风味奶油与松软蛋糕胚', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(8, 1, 1, '荔浦芋泥麻薯千层', '6寸', '138.00', 28, '/images/cake-08.png', '绵密芋泥与软糯麻薯夹心，层次丰富', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(9, 2, 5, '草莓鲜奶蛋糕', '6寸', '108.00', 20, '/images/cake-01.png', '当季草莓与轻盈鲜奶油，清甜柔滑', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(10, 2, 5, '红丝绒鲜奶蛋糕', '6寸', '138.00', 12, '/images/cake-06.png', '招牌红丝绒胚，搭配细腻鲜奶油', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(11, 2, 6, '芒果慕斯蛋糕', '6寸', '128.00', 16, '/images/cake-03.png', '芒果果香浓郁，慕斯口感细腻', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(12, 2, 6, '意式提拉米苏', '4寸', '72.00', 14, '/images/cake-04.png', '咖啡与奶酪的经典搭配，入口即化', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(13, 2, 6, '纽约重芝士蛋糕', '6寸', '108.00', 9, '/images/cake-05.png', '浓郁奶酪香气，绵密扎实', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(14, 2, 7, '芋泥麻薯千层', '6寸', '128.00', 11, '/images/cake-08.png', '手工煎制千层皮，芋泥香甜，麻薯Q弹', 1, '2026-12-01 09:15:00.000', '2026-12-01 09:15:00.000'),
+(15, 3, 8, '莓果低糖慕斯', '4寸', '118.00', 8, '/images/cake-03.png', '低糖配方，酸甜莓果与轻盈慕斯', 0, '2026-12-01 09:15:00.000', '2026-12-19 09:30:00.000'),
+(16, 3, 8, '红丝绒低糖蛋糕', '6寸', '138.00', 10, '/images/cake-06.png', '减糖配方，保留红丝绒的细腻口感', 0, '2026-12-01 09:15:00.000', '2026-12-19 09:30:00.000'),
+(17, 3, 8, '黑巧熔岩蛋糕', '4寸', '68.00', 12, '/images/cake-02.png', '浓郁黑巧夹心，微苦回甘', 0, '2026-12-01 09:15:00.000', '2026-12-19 09:30:00.000'),
+(18, 3, 9, '圣诞莓果限定蛋糕', '6寸', '158.00', 6, '/images/cake-07.png', '节日限定装饰，适合分享的冬日甜点', 0, '2026-12-01 09:15:00.000', '2026-12-19 09:30:00.000');
 
-INSERT INTO cake_product (merchant_id, category_id, name, spec, price, stock, image, description, status) VALUES
-(@shop, @cream,    '经典草莓奶油蛋糕', '6寸',  128.00, 32, '/images/cake-01.png', '新鲜草莓搭配动物淡奶油，口感清甜不腻', 1),
-(@shop, @cream,    '巧克力熔岩蛋糕',   '4寸',   68.00, 15, '/images/cake-02.png', '浓郁黑巧流心，加热后口感更佳', 1),
-(@shop, @mousse,   '芒果慕斯蛋糕',     '6寸',  138.00, 24, '/images/cake-03.png', '新鲜芒果果茸制作，入口即化解腻', 1),
-(@shop, @mousse,   '提拉米苏',         '4寸',   78.00, 18, '/images/cake-04.png', '意式经典配方，咖啡酒香搭配马斯卡彭奶酪', 1),
-(@shop, @cheese,   '原味重芝士蛋糕',   '6寸',  118.00,  0, '/images/cake-05.png', '新西兰进口芝士，口感绵密浓郁', 1),
-(@shop, @cream,    '红丝绒蛋糕',       '6寸',  148.00, 10, '/images/cake-06.png', '红丝绒胚搭配奶油芝士霜，高颜值人气款', 0),
-(@shop, @festival, '圣诞姜饼限定蛋糕', '6寸',  168.00,  5, '/images/cake-07.png', '节日专属款，姜饼风味奶油顶', 1),
-(@shop, @cream,    '荔浦芋泥麻薯千层', '6寸',  138.00, 28, '/images/cake-08.png', '手工现煎千层皮，搭配绵密荔浦芋泥与Q弹麻薯', 1);
+-- 15 个订单覆盖全部 8 种状态；已完成/已取消订单使用固定日期，待付款和进行中订单相对执行时间。
+INSERT INTO cake_order (id, merchant_id, merchant_name, order_no, user_id, request_id, request_hash, total_amount, status, order_type, receiver, phone, address, remark, create_time, expire_time, pay_time, accept_time, start_time, delivery_time, ready_time, complete_time, cancel_time, cancel_reason, update_time) VALUES
+(1, 1, '奶油星球', 'CK202612190001', 2, '00000000-0000-4000-8000-000000000001', 'dbd49ec134f3333b925323357a3e5ff63c5652d50302a53089d17f19816068eb', '128.00', 0, 1, '林小满', '18100000002', '杭州市西湖区文三路108号2幢301室', '生日聚会用，请写生日快乐牌', @o1_create, @o1_expire, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, @o1_create),
+(2, 1, '奶油星球', 'CK202612190002', 2, '00000000-0000-4000-8000-000000000002', 'fa9b7bdd84701db58bb4a4d0bc69d8bba4b1e86e965ce781b55205a46da933fc', '138.00', 7, 2, '林小满', '18100000002', NULL, NULL, @o2_create, @o2_expire, @o2_pay, NULL, NULL, NULL, NULL, NULL, NULL, NULL, @o2_pay),
+(3, 2, '麦香小筑', 'CK202612190003', 3, '00000000-0000-4000-8000-000000000003', '3de6a982997ddcfd53de995cd44cfc7b717f8f8a1365d92db9ebe1da2837d8c2', '246.00', 1, 1, '周可可', '18100000003', '杭州市拱墅区湖墅南路66号1幢502室', '少糖，谢谢', @o3_create, @o3_expire, @o3_pay, @o3_accept, NULL, NULL, NULL, NULL, NULL, NULL, @o3_accept),
+(4, 2, '麦香小筑', 'CK202612190004', 2, '00000000-0000-4000-8000-000000000004', 'cc710d98fe1eb0cf72154d81be4b73dbb879a2e87628d557cb149808a235db88', '128.00', 5, 2, '林小满', '18100000002', NULL, '到店自提请提前电话联系', @o4_create, @o4_expire, @o4_pay, @o4_accept, @o4_start, NULL, NULL, NULL, NULL, NULL, @o4_start),
+(5, 1, '奶油星球', 'CK202612190005', 3, '00000000-0000-4000-8000-000000000005', 'e5c28626e187203f6d63ac7e6a17e24e54df2b7d2b7cb726b313956ae1821915', '206.00', 2, 1, '周可可', '18100000003', '杭州市拱墅区湖墅南路66号1幢502室', '送到小区门卫即可', @o5_create, @o5_expire, @o5_pay, @o5_accept, @o5_start, @o5_delivery, NULL, NULL, NULL, NULL, @o5_delivery),
+(6, 1, '奶油星球', 'CK202612190006', 2, '00000000-0000-4000-8000-000000000006', '0be75e16ba31f2a7da0253c687a866cfa15ecf4b6bc851848a44cfaafd7a9ae8', '306.00', 6, 2, '林小满', '18100000002', NULL, NULL, @o6_create, @o6_expire, @o6_pay, @o6_accept, @o6_start, NULL, @o6_ready, NULL, NULL, NULL, @o6_ready),
+(7, 1, '奶油星球', 'CK202612190007', 2, '00000000-0000-4000-8000-000000000007', '9f715acffe6d98557c5cc13296c7c9a7c0f3eff93cdaefcab8998f0da96b83d5', '128.00', 3, 2, '林小满', '18100000002', NULL, '周末家庭聚会', '2026-12-15 11:00:00.000', '2026-12-15 11:30:00.000', '2026-12-15 11:02:00.000', '2026-12-15 11:05:00.000', '2026-12-15 11:10:00.000', NULL, '2026-12-15 11:35:00.000', '2026-12-15 11:50:00.000', NULL, NULL, '2026-12-15 11:50:00.000'),
+(8, 1, '奶油星球', 'CK202612190008', 3, '00000000-0000-4000-8000-000000000008', '4c2489b7272543e04283693e1920b154707f244ea8dfaedb385e84fdfb8d2002', '216.00', 3, 1, '周可可', '18100000003', '杭州市拱墅区湖墅南路66号1幢502室', NULL, '2026-12-17 14:00:00.000', '2026-12-17 14:30:00.000', '2026-12-17 14:02:00.000', '2026-12-17 14:05:00.000', '2026-12-17 14:10:00.000', '2026-12-17 14:40:00.000', NULL, '2026-12-17 15:10:00.000', NULL, NULL, '2026-12-17 15:10:00.000'),
+(9, 2, '麦香小筑', 'CK202612190009', 2, '00000000-0000-4000-8000-000000000009', 'e2e6b47c3a451f4fccbc306c69b2c4eff791902aaef52209802f2d898b9bddd1', '246.00', 3, 2, '林小满', '18100000002', NULL, NULL, '2026-12-17 16:10:00.000', '2026-12-17 16:40:00.000', '2026-12-17 16:12:00.000', '2026-12-17 16:15:00.000', '2026-12-17 16:20:00.000', NULL, '2026-12-17 16:40:00.000', '2026-12-17 16:55:00.000', NULL, NULL, '2026-12-17 16:55:00.000'),
+(10, 2, '麦香小筑', 'CK202612190010', 3, '00000000-0000-4000-8000-000000000010', '045eae316697d3f46a756a34b4f8288f4d63ef206b8a0bbd1a17cbe7966c80ed', '256.00', 3, 1, '周可可', '18100000003', '杭州市拱墅区湖墅南路66号1幢502室', '下午茶分享装', '2026-12-18 09:30:00.000', '2026-12-18 10:00:00.000', '2026-12-18 09:32:00.000', '2026-12-18 09:35:00.000', '2026-12-18 09:40:00.000', '2026-12-18 10:05:00.000', NULL, '2026-12-18 10:45:00.000', NULL, NULL, '2026-12-18 10:45:00.000'),
+(11, 2, '麦香小筑', 'CK202612190011', 2, '00000000-0000-4000-8000-000000000011', '781bb87222c3db60da5b65ca156ae3c1776ab6fdc0e3af01e4b7e669e8e8c042', '236.00', 3, 1, '林小满', '18100000002', '杭州市西湖区文三路108号2幢301室', NULL, '2026-12-18 14:30:00.000', '2026-12-18 15:00:00.000', '2026-12-18 14:32:00.000', '2026-12-18 14:35:00.000', '2026-12-18 14:40:00.000', '2026-12-18 15:05:00.000', NULL, '2026-12-18 15:40:00.000', NULL, NULL, '2026-12-18 15:40:00.000'),
+(12, 1, '奶油星球', 'CK202612190012', 3, '00000000-0000-4000-8000-000000000012', '56514020ad8817bc4519a46ce898bbc5de4d6bd206b8d9b1da18d52b0b508767', '168.00', 4, 1, '周可可', '18100000003', '杭州市拱墅区湖墅南路66号1幢502室', '临时改期，先取消', '2026-12-16 10:00:00.000', '2026-12-16 10:30:00.000', NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-16 10:07:00.000', '行程有变，暂时不需要了', '2026-12-16 10:07:00.000'),
+(13, 2, '麦香小筑', 'CK202612190013', 2, '00000000-0000-4000-8000-000000000013', 'e87c0dd712745588951a35b0c7fed34b2c12ced9d16542ff69275cd165d1c1e2', '128.00', 4, 2, '林小满', '18100000002', NULL, NULL, '2026-12-18 12:00:00.000', '2026-12-18 12:30:00.000', '2026-12-18 12:02:00.000', NULL, NULL, NULL, NULL, NULL, '2026-12-18 12:07:00.000', '商家原料不足，协商取消', '2026-12-18 12:07:00.000'),
+(14, 1, '奶油星球', 'CK202612190014', 3, '00000000-0000-4000-8000-000000000014', '9a427c09a60d1f801a98d70af10814d52fa618922ae90c86cdb36a170cd6ed8a', '78.00', 3, 1, '周可可', '18100000003', '杭州市拱墅区湖墅南路66号1幢502室', NULL, '2026-12-14 16:00:00.000', '2026-12-14 16:30:00.000', '2026-12-14 16:02:00.000', '2026-12-14 16:05:00.000', '2026-12-14 16:10:00.000', '2026-12-14 16:40:00.000', NULL, '2026-12-14 17:15:00.000', NULL, NULL, '2026-12-14 17:15:00.000'),
+(15, 2, '麦香小筑', 'CK202612190015', 2, '00000000-0000-4000-8000-000000000015', 'b7a86b9fb98eabfbdf4fc0ee62bb0888e2b1869882499838c8f1d8c73a2780d5', '108.00', 3, 2, '林小满', '18100000002', NULL, '到店自提', '2026-12-19 10:00:00.000', '2026-12-19 10:30:00.000', '2026-12-19 10:02:00.000', '2026-12-19 10:05:00.000', '2026-12-19 10:10:00.000', NULL, '2026-12-19 10:30:00.000', '2026-12-19 10:45:00.000', NULL, NULL, '2026-12-19 10:45:00.000');
+
+INSERT INTO cake_order_item (id, order_id, product_id, product_name, product_spec, price, quantity, subtotal, create_time) VALUES
+(1, 1, 1, '经典草莓奶油蛋糕', '6寸', '128.00', 1, '128.00', @o1_create),
+(2, 2, 3, '芒果慕斯蛋糕', '6寸', '138.00', 1, '138.00', @o2_create),
+(3, 3, 9, '草莓鲜奶蛋糕', '6寸', '108.00', 1, '108.00', @o3_create),
+(4, 3, 10, '红丝绒鲜奶蛋糕', '6寸', '138.00', 1, '138.00', @o3_create),
+(5, 4, 11, '芒果慕斯蛋糕', '6寸', '128.00', 1, '128.00', @o4_create),
+(6, 5, 1, '经典草莓奶油蛋糕', '6寸', '128.00', 1, '128.00', @o5_create),
+(7, 5, 4, '提拉米苏', '4寸', '78.00', 1, '78.00', @o5_create),
+(8, 6, 3, '芒果慕斯蛋糕', '6寸', '138.00', 1, '138.00', @o6_create),
+(9, 6, 7, '圣诞姜饼限定蛋糕', '6寸', '168.00', 1, '168.00', @o6_create),
+(10, 7, 1, '经典草莓奶油蛋糕', '6寸', '128.00', 1, '128.00', '2026-12-15 11:00:00.000'),
+(11, 8, 3, '芒果慕斯蛋糕', '6寸', '138.00', 1, '138.00', '2026-12-17 14:00:00.000'),
+(12, 8, 4, '提拉米苏', '4寸', '78.00', 1, '78.00', '2026-12-17 14:00:00.000'),
+(13, 9, 9, '草莓鲜奶蛋糕', '6寸', '108.00', 1, '108.00', '2026-12-17 16:10:00.000'),
+(14, 9, 10, '红丝绒鲜奶蛋糕', '6寸', '138.00', 1, '138.00', '2026-12-17 16:10:00.000'),
+(15, 10, 14, '芋泥麻薯千层', '6寸', '128.00', 2, '256.00', '2026-12-18 09:30:00.000'),
+(16, 11, 11, '芒果慕斯蛋糕', '6寸', '128.00', 1, '128.00', '2026-12-18 14:30:00.000'),
+(17, 11, 13, '纽约重芝士蛋糕', '6寸', '108.00', 1, '108.00', '2026-12-18 14:30:00.000'),
+(18, 12, 7, '圣诞姜饼限定蛋糕', '6寸', '168.00', 1, '168.00', '2026-12-16 10:00:00.000'),
+(19, 13, 11, '芒果慕斯蛋糕', '6寸', '128.00', 1, '128.00', '2026-12-18 12:00:00.000'),
+(20, 14, 4, '提拉米苏', '4寸', '78.00', 1, '78.00', '2026-12-14 16:00:00.000'),
+(21, 15, 13, '纽约重芝士蛋糕', '6寸', '108.00', 1, '108.00', '2026-12-19 10:00:00.000');
 
 COMMIT;
 
-SELECT @shop AS merchant_id, @uid AS user_id,
-       (SELECT COUNT(*) FROM cake_product WHERE merchant_id = @shop) AS product_count,
-       (SELECT COUNT(*) FROM cake_category WHERE merchant_id = @shop) AS category_count,
-       (SELECT COUNT(*) FROM cake_product WHERE merchant_id = @shop AND status = 1) AS on_sale_count;
+-- 执行结果概览（不包含密码散列）。
+SELECT (SELECT COUNT(*) FROM sys_user) AS users, (SELECT COUNT(*) FROM cake_merchant) AS merchants,
+       (SELECT COUNT(*) FROM cake_category) AS categories, (SELECT COUNT(*) FROM cake_product) AS products,
+       (SELECT COUNT(*) FROM cake_order) AS orders, (SELECT COUNT(*) FROM cake_order_item) AS order_items;
+SELECT u.id, u.username, u.nickname, u.role, u.status AS account_status, m.id AS merchant_id,
+       m.name AS shop_name, m.status AS shop_status
+FROM sys_user u LEFT JOIN cake_merchant m ON m.user_id = u.id ORDER BY u.id;

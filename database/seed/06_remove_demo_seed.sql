@@ -1,20 +1,52 @@
--- 删除 05_demo_seed.sql 建立的演示账号、店铺、分类、商品及其演示订单。
--- 只按固定演示账号 13900000001 清理，不触碰其他账号或店铺；禁止在共享/生产环境执行。
+-- 删除 05_demo_seed.sql 建立的六个演示账号及其店铺、分类、商品、订单和明细。
+-- 只按固定演示账号清理，不触碰其他账号或店铺；仅用于本地演示库。
 
 SET NAMES utf8mb4;
 START TRANSACTION;
 
-SET @uid = (SELECT id FROM sys_user WHERE username = '13900000001' AND role = 'MERCHANT');
-SET @shop = (SELECT id FROM cake_merchant WHERE user_id = @uid);
+DELETE oi FROM cake_order_item oi
+JOIN cake_order o ON o.id = oi.order_id
+WHERE o.user_id IN (
+        SELECT id FROM sys_user WHERE username IN ('18100000002', '18100000003')
+    )
+    OR o.merchant_id IN (
+        SELECT m.id FROM cake_merchant m
+        JOIN sys_user u ON u.id = m.user_id
+        WHERE u.username IN ('18100000004', '18100000005', '18100000006')
+    );
 
-DELETE FROM cake_order_item
-WHERE order_id IN (SELECT id FROM cake_order WHERE merchant_id = @shop);
-DELETE FROM cake_order WHERE merchant_id = @shop;
-DELETE FROM cake_product WHERE merchant_id = @shop;
-DELETE FROM cake_category WHERE merchant_id = @shop;
-DELETE FROM cake_merchant WHERE id = @shop;
-DELETE FROM sys_user WHERE id = @uid;
+DELETE o FROM cake_order o
+WHERE o.user_id IN (
+        SELECT id FROM sys_user WHERE username IN ('18100000002', '18100000003')
+    )
+    OR o.merchant_id IN (
+        SELECT m.id FROM cake_merchant m
+        JOIN sys_user u ON u.id = m.user_id
+        WHERE u.username IN ('18100000004', '18100000005', '18100000006')
+    );
+
+DELETE p FROM cake_product p
+JOIN cake_merchant m ON m.id = p.merchant_id
+JOIN sys_user u ON u.id = m.user_id
+WHERE u.username IN ('18100000004', '18100000005', '18100000006');
+
+DELETE c FROM cake_category c
+JOIN cake_merchant m ON m.id = c.merchant_id
+JOIN sys_user u ON u.id = m.user_id
+WHERE u.username IN ('18100000004', '18100000005', '18100000006');
+
+DELETE m FROM cake_merchant m
+JOIN sys_user u ON u.id = m.user_id
+WHERE u.username IN ('18100000004', '18100000005', '18100000006');
+
+DELETE FROM sys_user
+WHERE username IN ('18100000001', '18100000002', '18100000003', '18100000004', '18100000005', '18100000006');
 
 COMMIT;
 
-SELECT @uid AS removed_user_id, @shop AS removed_merchant_id;
+SELECT (SELECT COUNT(*) FROM sys_user) AS remaining_users,
+       (SELECT COUNT(*) FROM cake_merchant) AS remaining_merchants,
+       (SELECT COUNT(*) FROM cake_category) AS remaining_categories,
+       (SELECT COUNT(*) FROM cake_product) AS remaining_products,
+       (SELECT COUNT(*) FROM cake_order) AS remaining_orders,
+       (SELECT COUNT(*) FROM cake_order_item) AS remaining_order_items;
